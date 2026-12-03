@@ -771,10 +771,6 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 
 /* Nov 9: sefer detail shows its sections */
 .sf-tohil{margin:16px auto 4px;display:block;padding:12px 22px;border-radius:999px;font-weight:700}
-.sf-nextsec{margin:36px auto 12px;text-align:center}
-.sf-nextbtn{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--gold);background:#fffaf0;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
-.sf-nextbtn:hover{background:#fff3dc}
-.sf-nextbtn .sf-nx-he{color:var(--gold);font-weight:800;direction:rtl;unicode-bidi:isolate}
 /* Nov 12: Sefarim book is summary-only (no hilchot tabs), so drop the space the tabs used */
 #lvl1 .sf-book.open{padding-right:52px!important;max-width:340px!important}
 #lvl1 .sf-book.open .bk-pages{min-height:200px!important}
@@ -2306,6 +2302,254 @@ body.no-hevoice .say{display:none!important}
  #page-home .levels-sm .level-sm.lv-on{transform:scale(1.05);box-shadow:0 0 0 2px var(--gold,#b08d57),0 12px 28px rgba(17,24,39,.18);opacity:1;z-index:2}
 }
 </style>
+<style>/* Dec 3 (Josh): three fixes.
+   (1) On the Mitzvot page the full-card views (Show all, the matching
+   test, the ordering test) squeezed their cards into a narrow column
+   at the left of the fitted stage, leaving the middle of the page
+   empty. Like the ordering view since Dec 1b, the fitted no-scroll
+   stage now lets go whenever the full set of cards is showing: the
+   mitzvot page returns to the normal flow with the test panel
+   standing beside it, and the window scrolls.
+   (2) Show all is no longer horizontal rows of five across. It is a
+   VERTICAL list: one wide card per row, centred in the column and
+   using its width, stacked top to bottom in mitzvah order (the cards
+   are already in the Rambam's order in the DOM), each row carrying
+   its place number at the start and a big, clear picture beside it.
+   The matching and ordering tests share the same list, so they read
+   the same way; the ordering rows pick up the same wide centred
+   shape instead of the old 600px cap.
+   (3) "Put Them in Order" (the 14 sefarim): each row's place number
+   is now a big, gold-ringed marker, so the rows read clearly
+   1 to 14 from top to bottom — every sefer's correct place is
+   numbered. (The badges renumber live as cards are dragged, so the
+   numbers always belong to the places, not the cards.) */
+#page-mitzvot .mz-stage:has(.mz-grid.all){height:auto}
+#page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage{position:static;inset:auto;flex:1 1 auto;width:auto;height:auto;min-height:0;overflow:visible}
+#page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-flex{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;height:auto;min-height:0;overflow:visible}
+#page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-flex .mz-back{flex:1 1 100%}
+#page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-flex .hm-card{flex:1 1 0;width:auto;min-width:0;height:auto;min-height:0}
+#page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-panel{position:sticky;top:12px;align-self:flex-start;flex:0 0 200px;width:200px;height:auto;max-height:none;overflow:visible}
+#page-mitzvot .mz-stage:has(.mz-grid.all) .mz-pager{flex:none;min-height:0}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;height:auto;flex:none;align-items:stretch;gap:12px}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic{display:flex;flex-direction:row;align-items:center;gap:16px;width:100%;max-width:760px;height:auto;max-height:none;min-height:0;aspect-ratio:auto;justify-self:center;padding:12px 18px}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-im{flex:0 0 160px;width:160px;height:160px;min-height:0}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-fb{height:100%;aspect-ratio:auto}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-n{position:static;flex:0 0 auto;min-width:36px;height:36px;padding:0 7px;font-size:1rem}
+@media (max-width:620px){
+ #page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-flex{flex-direction:column;flex-wrap:nowrap}
+ #page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-flex .hm-card{flex:none;width:100%}
+ #page-mitzvot .mz-stage:has(.mz-grid.all) .mz-mzpage .mz-panel{position:static;flex:none;width:100%;max-width:600px;margin:0 auto}
+ #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic{padding:10px 12px;gap:12px}
+ #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-im{flex-basis:112px;width:112px;height:112px}
+ #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-n{min-width:30px;height:30px;font-size:.9rem}
+}
+.rc-list .rc-tile{padding:10px 12px 10px 58px;min-height:58px}
+.rc-list .rc-tile .rc-pos{left:10px;width:36px;height:36px;min-width:36px;font-size:16px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold)}
+</style>
+<style>/* Dec 3b (Josh): the bookshelf goes back to looking 3D, as it did before
+   the flat pass — real depth instead of flat coloured rectangles.
+   (1) The case is a wooden cabinet again: warm wood gradient, a deep
+   offset shadow, a lit top edge and a shaded base. The shelf interior
+   is dark and recessed (deep inset shadows on every side), and both
+   shelf boards — the middle one painted into .sh-row's background and
+   the bottom .sh-board — are thick planks with a lit top edge, a wood
+   face and a shaded underside that throws a shadow into the row below.
+   (2) Every spine reads as a rounded book spine, not a flat card:
+   a cylindrical light gradient runs across it (dark edge, bright
+   highlight just off the left edge, dark right edge), raised bands
+   cross it near the top and bottom, inner edge shading plus a drop
+   shadow seat it on the shelf, and a cream page block shows on top
+   (::before, skewed like the book covers' page edges) so each book
+   has a visible top. The number badge gains a navy ring and a shadow,
+   and the Hebrew name sits on a lit, embossed plaque. The varied
+   spine heights from before Nov 27 are back (bottoms stay flush on
+   the boards: the rows bottom-align, and --lh tracks the tallest
+   spine so the middle board stays under the first row). The hovered /
+   current spine keeps its lift, now with a deeper shadow under it.
+   (3) The hover preview under the shelf shows the WHOLE sefer — its
+   front cover in its own colour, built exactly like the covers in the
+   vertical list (spine strip, number badge, round picture, Hebrew
+   plaque, page edges) — not the sefer's picture on its own. */
+.sf-case{background:#7c4f22;background-image:linear-gradient(180deg,#a8743c 0%,#8b5a2b 34%,#7a4c22 78%,#68401a 100%);border:3px solid #1f2a44;border-radius:12px 12px 6px 6px;box-shadow:8px 8px 0 #1f2a44,0 22px 38px rgba(31,24,12,.30),inset 0 2px 0 rgba(255,235,200,.45),inset 0 -8px 14px rgba(0,0,0,.35);padding:14px 12px 0}
+.sh-row{align-items:flex-end;column-gap:7px;background-color:#4a2d12;background-image:linear-gradient(180deg,transparent calc(8px + var(--lh)),#241608 calc(8px + var(--lh)),#241608 calc(11px + var(--lh)),#eec088 calc(11px + var(--lh)),#eec088 calc(13px + var(--lh)),#c58b4f calc(13px + var(--lh)),#c58b4f calc(20px + var(--lh)),#8a5a28 calc(20px + var(--lh)),#8a5a28 calc(22px + var(--lh)),#241608 calc(22px + var(--lh)),#241608 calc(25px + var(--lh)),transparent calc(25px + var(--lh))),linear-gradient(180deg,#3d2510 0%,#5e3a18 55%,#4e3011 100%);box-shadow:inset 0 16px 20px rgba(0,0,0,.55),inset 0 -10px 14px rgba(0,0,0,.35),inset 12px 0 18px rgba(0,0,0,.32),inset -12px 0 18px rgba(0,0,0,.32)}
+.sh-bk{position:relative;flex:0 0 calc((100% - 42px) / 7)!important;border:2.5px solid #1f2a44;border-bottom:0;border-radius:5px 5px 0 0;background-image:linear-gradient(180deg,transparent 0 13px,rgba(255,255,255,.38) 13px 15px,rgba(0,0,0,.28) 15px 18px,transparent 18px calc(100% - 21px),rgba(255,255,255,.32) calc(100% - 21px) calc(100% - 19px),rgba(0,0,0,.30) calc(100% - 19px) calc(100% - 16px),transparent calc(100% - 16px)),linear-gradient(90deg,rgba(0,0,0,.36) 0%,rgba(0,0,0,.13) 14%,rgba(255,255,255,.30) 32%,rgba(255,255,255,.07) 56%,rgba(0,0,0,.10) 80%,rgba(0,0,0,.42) 100%);box-shadow:inset 2px 0 3px rgba(255,255,255,.22),inset -3px 0 5px rgba(0,0,0,.30),3px 4px 6px rgba(0,0,0,.38)}
+.sh-bk::before{content:"";position:absolute;top:-8px;left:3px;right:-2px;height:7px;background:#fffaf0 repeating-linear-gradient(180deg,#fffaf0 0 2px,#a2936f 2px 3px);border:2px solid #1f2a44;border-bottom:0;border-radius:3px 3px 0 0;transform:skewX(-42deg);transform-origin:left bottom;z-index:0}
+.sh-bk .sh-n{position:relative;z-index:1;border:2px solid #1f2a44;box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.14)}
+.sh-bk .sh-he{position:relative;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.13));border:1px solid rgba(255,255,255,.38);border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.32);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.sh-bk:nth-child(3n){--sh:104px}.sh-bk:nth-child(4n+1){--sh:88px}.sh-bk:nth-child(5n+2){--sh:100px}
+.sh-row{--lh:104px}
+.sh-board{height:14px;background:linear-gradient(180deg,#eec088 0 2px,#c58b4f 2px 9px,#8a5a28 9px 14px);box-shadow:0 7px 10px rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.25)}
+.sf-case .sh-bk.on{box-shadow:inset 2px 0 3px rgba(255,255,255,.25),inset -3px 0 5px rgba(0,0,0,.30),0 14px 20px rgba(0,0,0,.45)}
+@media (min-width:700px){
+ .sh-bk:nth-child(3n){--sh:130px}.sh-bk:nth-child(4n+1){--sh:110px}.sh-bk:nth-child(5n+2){--sh:124px}
+ .sh-row{--lh:130px}
+}
+@media (min-width:1000px){
+ .sh-bk{--sh:148px}
+ .sh-bk:nth-child(3n){--sh:158px}.sh-bk:nth-child(4n+1){--sh:138px}.sh-bk:nth-child(5n+2){--sh:152px}
+ .sh-row{--lh:158px}
+}
+/* hover preview: the whole sefer cover, as in the vertical list */
+.sf-preview{max-width:640px;gap:20px;padding:16px 20px 16px 18px;overflow:visible}
+.sf-preview .sf-pv-book{flex:0 0 auto;margin:4px 8px 6px 2px}
+.sf-preview .sf-pv-book .bk-cover{width:128px;height:168px;box-shadow:6px 6px 0 #1f2a44}
+.sf-preview .sf-pv-book .bk-pic{width:62px;height:62px}
+.sf-preview .sf-pv-book .bk-fn{width:24px;height:24px;font-size:.78rem}
+.sf-preview .sf-pv-book .bk-fhe{font-size:.95rem}
+.sf-preview .sf-pv-book .bk-fen{font-size:.7rem}
+.sf-preview .bk-pic img{width:100%;height:100%;flex:none;border-radius:0;object-fit:cover;background:transparent}
+@media (max-width:480px){
+ .sf-preview{gap:14px}
+ .sf-preview .sf-pv-book .bk-cover{width:104px;height:138px}
+ .sf-preview .sf-pv-book .bk-pic{width:50px;height:50px}
+ .sf-preview .sf-pv-book .bk-fhe{font-size:.82rem}
+}
+</style>
+<style>/* Dec 3c (Josh): the bookshelf moves LEFT and each sefer's description
+   sits on the RIGHT, beside the shelf — visible without scrolling.
+   On wide screens the Books page widens (the same breakout pattern the
+   Hilchot and Mitzvot pages use) and #sfShelfView becomes two columns:
+   the shelf stage in the left column, the hover description panel in
+   the right column, and the "Show all 14" row under the shelf. Inside
+   the side panel the whole-sefer cover stands on top with the
+   description centred under it. The panel starts on the current sefer
+   and keeps the last hovered sefer when the mouse leaves the shelf
+   (see the mouseleave wiring in renderLevel), so the right side is
+   never an empty hole. Narrow screens keep the stacked layout:
+   shelf on top, description underneath it. */
+@media (min-width:1020px){
+ body:has(#page-books.active) .wrap{max-width:1180px}
+ #page-books .level-page{max-width:1120px}
+ #sfShelfView{display:grid;grid-template-columns:minmax(0,600px) minmax(320px,1fr);grid-template-areas:"stage preview" "showall preview";column-gap:24px;align-items:start}
+ #sfShelfView #sfStage{grid-area:stage;width:100%;max-width:none;margin:0}
+ #sfShelfView .sf-preview{grid-area:preview;width:100%;max-width:none;margin:0;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:20px 20px 18px}
+ #sfShelfView .sf-pv-main{text-align:center}
+ #sfShelfView .sf-pv-th{max-width:340px;margin-left:auto;margin-right:auto}
+ #sfShelfView .sf-showall-row{grid-area:showall;justify-content:flex-start;max-width:none;margin:10px 0 0}
+}
+</style>
+<style>/* Dec 3e (Josh): in the "Show all 14 sefarim" vertical list, a sefer
+   is shown larger IN PLACE — the very same row (same front cover in
+   its colour, same Hebrew and English names, same description), just
+   bigger and bolder. There is no separate section to click through
+   to, no closed book to click again, and no second, slightly
+   different description. Dec 3g (Josh): the enlarged showing is
+   click-only and sticky — clicking a row pins the enlarged showing
+   (click it again to shrink it back, or click another sefer to move
+   the enlargement there); hovering a row does NOT enlarge it. */
+#sfAllHost.sf-listmode .sf-tile{transition:padding .25s ease,gap .25s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+#sfAllHost.sf-listmode .mc-book .bk-cover{transition:width .25s ease,height .25s ease,transform .2s ease}
+#sfAllHost.sf-listmode .sf-tile.sf-big{flex-direction:column;align-items:center;text-align:center;padding:24px 20px 26px;gap:14px;border:2px solid var(--gold,#b08d57);background:linear-gradient(180deg,#fffdf8,#f8f1e4);box-shadow:0 12px 28px rgba(17,24,39,.12)}
+#sfAllHost.sf-listmode .sf-tile.sf-big .mc-book .bk-cover{width:168px;height:220px}
+#sfAllHost.sf-listmode .sf-tile.sf-big .mc-book .bk-pic{width:84px;height:84px}
+#sfAllHost.sf-listmode .sf-tile.sf-big .mc-book .bk-fn{width:28px;height:28px;font-size:.85rem}
+#sfAllHost.sf-listmode .sf-tile.sf-big .mc-book .bk-fhe{font-size:1.15rem}
+#sfAllHost.sf-listmode .sf-tile.sf-big .mc-book .bk-fen{font-size:.78rem}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-vinfo{align-items:center;text-align:center;gap:4px}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-vhe{font-size:1.9rem;font-weight:900}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-ven{font-size:1.05rem;font-weight:900}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-vth{display:block;font-size:.98rem;line-height:1.45}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-varr{transform:rotate(-90deg)}
+#sfAllHost.sf-listmode .sf-varr{transition:transform .25s ease}
+/* Dec 3g kept the enlargement click-only; Dec 3h (in the last style
+   block) brings hovering back for the list too, but only while no
+   row is clicked-big — once a row is pinned big, hovering the other
+   rows no longer enlarges them. */
+</style>
+<style>/* Dec 3f (Josh): each sefer's description is broken down into
+   bite-size bullet points — a short lead line, then a list of its
+   distinctive contents, one per line — so what each sefer covers
+   reads at a glance instead of as one long sentence. The list is
+   built by seferPointsHTML (span-based, so it stays valid inside
+   the button tiles and book covers that carry it) and shows in
+   every place the description is displayed: the shelf side panel
+   (.sf-pv-th), the vertical list rows (.sf-vth), the open book's
+   summary (.bk-sum) and the flashcard backs (.fc-note). In centred
+   contexts the list block centres as a whole while its points stay
+   left-aligned and readable; in the compact vertical-list row the
+   points sit in two tidy columns, opening to one clear column in
+   the enlarged / hovered row. Quiz questions and answer options
+   keep the plain theme sentence — they are tests, not descriptions. */
+.sf-pts-lead{display:block;font-weight:800;color:var(--ink);margin-bottom:3px}
+.sf-pts{display:block;text-align:left}
+.sf-pt{display:block;position:relative;padding-left:17px;line-height:1.4;margin-top:2px}
+.sf-pt::before{content:"•";position:absolute;left:3px;top:0;color:var(--gold,#b08d57);font-weight:900}
+.sf-pv-th .sf-pts-lead{font-size:.92rem}
+.sf-pv-th .sf-pt{font-size:.9rem}
+#sfShelfView .sf-pv-th .sf-pts{display:inline-block;text-align:left}
+#sfShelfView .sf-pv-main{text-align:center}
+#sfAllHost.sf-listmode .sf-vth .sf-pts{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-vth .sf-pts{display:inline-block;grid-template-columns:none}
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-vth .sf-pts-lead{text-align:center}
+.bk-sum .sf-pts-lead{color:#1f2a44}
+.fc-note .sf-pts{display:inline-block;text-align:left}
+.fc-note .sf-pts-lead{text-align:center;color:#374151}
+@media (max-width:480px){#sfAllHost.sf-listmode .sf-vth .sf-pts{grid-template-columns:1fr 1fr}}
+</style>
+<style>/* Dec 3h (Josh): hovering is back — but only while NOTHING is
+   selected. On the bookshelf, moving the mouse over the spines
+   previews each sefer in the side panel (whole front cover and
+   bullet description) for as long as no sefer has been clicked.
+   Clicking a spine PINS that sefer: the pinned spine gets a gold
+   ring and a gold number badge, the side panel gets a gold outline,
+   and hovering over other spines then changes nothing. The pin
+   moves only when a different sefer is clicked, and clicking the
+   pinned sefer itself releases it — hovering takes over again.
+   The "Show all 14" vertical list follows the same rule: while no
+   row is clicked-big (.has-big is absent), the row under the mouse
+   (or keyboard focus) grows in place exactly like the clicked-big
+   row; once a row is clicked, it stays big and hovering the other
+   rows no longer enlarges them, until the big row is clicked again
+   to release it. (Wiring: pinnedK / paintPinned in renderLevel.) */
+.sf-case .sh-bk.pinned{outline:3px solid var(--gold,#b08d57);outline-offset:-3px}
+.sf-case .sh-bk.pinned .sh-n{background:var(--gold,#b08d57);color:#fff}
+.sf-preview.is-pinned{border-color:var(--gold,#b08d57);box-shadow:0 0 0 2px rgba(176,141,87,.45),0 8px 22px rgba(17,24,39,.08)}
+@media (hover:hover){
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover{flex-direction:column;align-items:center;text-align:center;padding:24px 20px 26px;gap:14px;border:2px solid var(--gold,#b08d57);background:linear-gradient(180deg,#fffdf8,#f8f1e4);box-shadow:0 12px 28px rgba(17,24,39,.12)}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .mc-book .bk-cover{width:168px;height:220px}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .mc-book .bk-pic{width:84px;height:84px}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .mc-book .bk-fn{width:28px;height:28px;font-size:.85rem}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .mc-book .bk-fhe{font-size:1.15rem}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .mc-book .bk-fen{font-size:.78rem}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-vinfo{align-items:center;text-align:center;gap:4px}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-vhe{font-size:1.9rem;font-weight:900}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-ven{font-size:1.05rem;font-weight:900}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-vth{display:block;font-size:.98rem;line-height:1.45}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-varr{transform:rotate(-90deg)}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-vth .sf-pts{display:inline-block;grid-template-columns:none}
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-vth .sf-pts-lead{text-align:center}
+}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible{flex-direction:column;align-items:center;text-align:center;padding:24px 20px 26px;gap:14px;border:2px solid var(--gold,#b08d57);background:linear-gradient(180deg,#fffdf8,#f8f1e4);box-shadow:0 12px 28px rgba(17,24,39,.12)}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .mc-book .bk-cover{width:168px;height:220px}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .mc-book .bk-pic{width:84px;height:84px}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .sf-vinfo{align-items:center;text-align:center;gap:4px}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .sf-vhe{font-size:1.9rem;font-weight:900}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .sf-ven{font-size:1.05rem;font-weight:900}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .sf-vth{display:block;font-size:.98rem;line-height:1.45}
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .sf-varr{transform:rotate(-90deg)}
+</style>
+<style>/* Dec 3i (Josh): the "Show all 14 sefarim — vertical list" button is
+   replaced by a two-option selector in the same style as the
+   Hebrew–English selector (.lang-toggle): a gold-outlined pill with
+   two segments, the current view filled navy. One segment is
+   "Bookshelf", the other "Vertical list". The same selector sits
+   under the shelf (where the Show-all button was) and at the top of
+   the vertical list (where the "‹ Back to the shelf" button was —
+   that button is gone; the selector itself is the way between the
+   two views, in both directions). showBooksState keeps the pressed
+   segment in sync wherever the state changes, including returning
+   from a popped sefer. Separately, the popped single-sefer view's
+   back button is labelled by origin in popBook: "‹ Back to the
+   list" when the sefer was opened from the vertical list,
+   "‹ Back to the shelf" when it was opened from the shelf — and it
+   already returns to that origin (popOrigin in the popBack wiring). */
+.view-toggle{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1.5px solid var(--gold,#b08d57);background:var(--panel);box-shadow:0 1px 3px rgba(17,24,39,.08)}
+.view-toggle .vt-opt{border:0;background:transparent;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:800;color:var(--muted);line-height:1.25;cursor:pointer}
+.view-toggle .vt-opt:hover{color:var(--ink)}
+.view-toggle .vt-opt[aria-pressed="true"]{background:var(--navy);color:#fff}
+.view-toggle .vt-opt[aria-pressed="true"]:hover{color:#fff}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2589,6 +2833,32 @@ var SHOW_PHONE = false;
 if (SHOW_PHONE) document.body.classList.add("show-phone");
 /* Nov 12: very short opening summaries for the Sefarim book page (Josh, 6:59 AM). The longer b.theme text is kept and still used by the games. */
 var SF_BRIEF = {"1": "Sefer Madda, the Book of Knowledge: the core beliefs and character traits needed to serve God.", "2": "Sefer Ahavah, the Book of Love: daily mitzvot of serving Hashem, like Shema, tefillah, tefillin and tzitzit.", "3": "Sefer Zemanim, the Book of Times: Shabbat, the festivals, fast days, Chanukah and Purim.", "4": "Sefer Nashim, the Book of Women: marriage, divorce, yibbum and chalitzah.", "5": "Sefer Kedushah, the Book of Holiness: forbidden relationships, forbidden foods and shechitah.", "6": "Sefer Haflaah, the Book of Utterances: the power of words, through oaths, vows, nazirut and pledges.", "7": "Sefer Zeraim, the Book of Seeds: mitzvot of the land, like gifts to the poor, tithes and shemittah.", "8": "Sefer Avodah, the Book of Temple Service: the Beit HaMikdash, its vessels and the daily service.", "9": "Sefer Korbanot, the Book of Offerings: the different korbanot and how each one is brought.", "10": "Sefer Taharah, the Book of Purity: tumah and taharah, and how one becomes pure again.", "11": "Sefer Nezikin, the Book of Damages: harm to others, like theft, robbery, injury and murder.", "12": "Sefer Kinyan, the Book of Acquisition: buying, selling, gifts, neighbors and partners, and how ownership passes.", "13": "Sefer Mishpatim, the Book of Judgments: money between people, like loans, deposits, claims and inheritance.", "14": "Sefer Shoftim, the Book of Judges: courts, the Sanhedrin, witnesses, mourning, kings and war."};
+/* Dec 3f (Josh): each sefer's description as bite-size bullet points —
+   a short lead line plus its distinctive contents, one per point, drawn
+   only from what b.theme and SF_BRIEF already name. seferPointsHTML
+   renders it (span-based, valid inside buttons) for every place the
+   description is displayed; b.theme stays as-is for the games. */
+var SF_LEAD = { 1: "Foundations of belief:", 2: "Daily mitzvot of love and service of Hashem:", 3: "All about sacred time:", 4: "Marriage and the family:", 5: "Holiness in daily life:", 6: "The power of speech:", 7: "Mitzvot of the land:", 8: "The Beit HaMikdash:", 9: "The korbanot — offerings:", 10: "Purity and impurity:", 11: "Harm to others:", 12: "Buying and owning:", 13: "Money between people:", 14: "Leading the nation:" };
+var SF_POINTS = {
+ 1: ["Knowing Hashem", "Good character", "Torah learning", "Rejecting idolatry", "Teshuvah"],
+ 2: ["Shema", "Tefillah — prayer", "Tefillin", "Tzitzit"],
+ 3: ["Shabbat", "The festivals", "Fast days", "Chanukah", "Purim"],
+ 4: ["Marriage — how it begins", "Divorce", "Yibbum", "Chalitzah"],
+ 5: ["Forbidden relationships", "Forbidden foods", "Shechitah"],
+ 6: ["Vows", "Oaths", "Nazirut", "Pledges"],
+ 7: ["Gifts to the poor", "Tithes", "Shemittah", "Yovel"],
+ 8: ["How the Beit HaMikdash is built", "Its vessels", "The daily Temple service"],
+ 9: ["The different korbanot", "How each one is brought"],
+ 10: ["Tumah — impurity", "Taharah — purity", "How one becomes pure again"],
+ 11: ["Damages", "Injury", "Theft", "Robbery", "Murder", "Protecting life and property"],
+ 12: ["Buying and selling", "Gifts", "Neighbors", "Agents and partners", "How ownership passes"],
+ 13: ["Claims", "Loans", "Deposits", "Servants", "Inheritance"],
+ 14: ["Courts and judges", "The Sanhedrin", "Testimony — witnesses", "Mourning", "Kings", "War"]
+};
+function seferPointsHTML(b) {
+  var pts = SF_POINTS[b.n] || [];
+  return '<span class="sf-pts-lead">' + esc(SF_LEAD[b.n] || "") + '</span><span class="sf-pts">' + pts.map(function (pt) { return '<span class="sf-pt">' + esc(pt) + "</span>"; }).join("") + "</span>";
+}
 /* Nov 27 (Josh): Fill in the Blanks — the two words taken out of each sefer's summary
    (SF_BRIEF, the summary shown in the learning section) that the learner has to supply.
    Each word appears once, in this order, in its summary. */
@@ -3948,7 +4218,7 @@ function cardFor(lvl, item) {
     b = seferOf(item);
     return {
       front: '<div class="fc-num">' + b.n + '</div><img class="fc-img" src="' + b.img + '" alt="Picture for sefer ' + b.n + '"><div class="fc-big heb" dir="rtl">' + esc(b.hebrew) + "</div>",
-      back: '<div class="fc-big heb" dir="rtl">' + esc(b.hebrew) + '</div><div class="fc-en">' + esc(b.translit) + " · " + esc(b.english) + '</div><p class="fc-note">' + esc(b.theme) + "</p>" + sayBtn(b.hebrew)
+      back: '<div class="fc-big heb" dir="rtl">' + esc(b.hebrew) + '</div><div class="fc-en">' + esc(b.translit) + " · " + esc(b.english) + '</div><p class="fc-note">' + seferPointsHTML(b) + "</p>" + sayBtn(b.hebrew)
     };
   }
   if (lvl === 2) {
@@ -4441,12 +4711,10 @@ function renderHM(lvl) {
        window resize; the CSS grid is the first-paint fallback. */
     function mzFitGridEl(grid) {
       if (!grid || !grid.classList.contains("all")) return;
-      /* Dec 1: while the ordering test runs, the grid is a single vertical
-         column (see the Dec 1b style block) — never the 5-across fit. */
-      if (grid.classList.contains("mz-ordering")) { grid.style.gridTemplateColumns = "minmax(0,1fr)"; return; }
-      var n = grid.children.length; if (!n) return;
-      var best = Math.min(5, n);
-      grid.style.gridTemplateColumns = "repeat(" + best + ",minmax(0,1fr))";
+      /* Dec 3: every full-card view (Show all, matching, ordering) is a
+         single vertical column — one card per row, top to bottom in
+         mitzvah order (see the Dec 3 style block). Never columns across. */
+      grid.style.gridTemplateColumns = "minmax(0,1fr)";
     }
     function mzFitGrid() { mzFitGridEl($(".mz-grid", host)); }
     requestAnimationFrame(mzFitGrid);
@@ -4536,8 +4804,8 @@ function renderLevel(lvl) {
     (lvl === 2 && SHOW_PHONE ? '<button type="button" class="help-btn" id="phoneHelp" aria-label="How the phone number works">?</button>' : "") + "</div>" +
     (lvl === 1 ? "" : introBox("level" + lvl, info.intro)) +
     (lvl === 1 ? '<div class="sf-bar" id="sfBar"></div>' : "") +
-    (lvl === 1 ? '<div class="sf-grid" id="sfGrid">' + BOOKS.map(function (b, k) { return '<button type="button" class="sf-tile mc-tile' + (k < p ? ' sf-learned' : '') + '" data-k="' + k + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + '"><span class="sf-chk" aria-hidden="true">✓</span><span class="mc-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt="" loading="lazy"></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span></span><span class="sf-vinfo"><span class="sf-vhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-ven">' + b.n + ' of 14 · ' + esc(b.translit) + ' — ' + esc(b.english) + '</span><span class="sf-vth">' + esc(b.theme) + '</span></span><span class="sf-varr" aria-hidden="true">›</span></button>'; }).join("") + '</div>' : "") +
-    (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Click a sefer to take it off the shelf</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div><div class="sf-dots" id="sfDots"></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><button type="button" class="sf-showall-btn" id="sfShowAll">☰ Show all 14 sefarim — vertical list</button></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><button type="button" class="sf-showall-btn" id="sfHideAll">‹ Back to the shelf</button></div></div></div>' : "") +
+    (lvl === 1 ? '<div class="sf-grid" id="sfGrid">' + BOOKS.map(function (b, k) { return '<button type="button" class="sf-tile mc-tile' + (k < p ? ' sf-learned' : '') + '" data-k="' + k + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + '"><span class="sf-chk" aria-hidden="true">✓</span><span class="mc-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt="" loading="lazy"></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span></span><span class="sf-vinfo"><span class="sf-vhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-ven">' + b.n + ' of 14 · ' + esc(b.translit) + ' — ' + esc(b.english) + '</span><span class="sf-vth">' + seferPointsHTML(b) + '</span></span><span class="sf-varr" aria-hidden="true">›</span></button>'; }).join("") + '</div>' : "") +
+    (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Hover to preview · Click a sefer to keep it on the side</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div><div class="sf-dots" id="sfDots"></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="true">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="false">Vertical list</button></div></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="false">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="true">Vertical list</button></div></div></div></div>' : "") +
     (lvl === 1 ? practiceBox(1) : "") +
     '<div' + (lvl === 1 ? ' hidden' : '') + '>' + '<button type="button" class="continue-btn" id="lvlGo"><span class="cb-label">' + (done ? "Go through it again" : (p ? "Continue" : "Start")) + '</span><span class="cb-sub">' + esc(nextTxt) + "</span></button>" +
     '<button type="button" class="link-btn" id="lvlBrowse">Browse the cards</button>' +
@@ -4555,7 +4823,7 @@ function renderLevel(lvl) {
     dots.innerHTML = BOOKS.map(function (b, k) { return '<button type="button" class="sf-dot" data-k="' + k + '" aria-label="Sefer ' + b.n + '"></button>'; }).join("");
     function show(k, dir) {
       cur = (k + 14) % 14; var b = BOOKS[cur];
-      card.innerHTML = '<span class="sf-num">' + b.n + ' <small>of 14</small></span><button type="button" class="sf-book" aria-label="Open the book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span><span class="bk-pages"><span class="bk-ph" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-sum">' + esc(SF_BRIEF[b.n] || b.theme) + '</span><span class="instant-row"><span class="instant-btn" role="button" tabindex="0" data-test-sefer="' + b.n + '">⚡ Test this sefer now</span></span></span></button><span class="sf-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-en">' + esc(b.english) + '</span>';
+      card.innerHTML = '<span class="sf-num">' + b.n + ' <small>of 14</small></span><button type="button" class="sf-book" aria-label="Open the book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span><span class="bk-pages"><span class="bk-ph" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-sum">' + seferPointsHTML(b) + '</span><span class="instant-row"><span class="instant-btn" role="button" tabindex="0" data-test-sefer="' + b.n + '">⚡ Test this sefer now</span></span></span></button><span class="sf-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-en">' + esc(b.english) + '</span>';
       card.classList.remove("in-l", "in-r"); void card.offsetWidth; if (dir) card.classList.add(dir > 0 ? "in-r" : "in-l");
       $$(".sf-dot", dots).forEach(function (d, i) { d.classList.toggle("on", i === cur); });
       var shf = $("#sfShelf", host); if (shf) $$(".sh-bk", shf).forEach(function (s, i) { s.classList.toggle("on", i === cur); });
@@ -4564,9 +4832,40 @@ function renderLevel(lvl) {
     var stage = $("#sfStage", host);
     var popOrigin = "shelf";
     var booksState = "shelf";
-    function popBook(k) { popOrigin = booksState === "list" ? "list" : "shelf"; var pv = $("#sfPreview", host); if (pv) pv.hidden = true; var shf = $("#sfShelf", host); if (shf) { shf.classList.add("picked"); shf.style.display = "none"; } if (stage) stage.classList.add("sf-pop"); show(k, k > cur ? 1 : -1); }
-    function putBookBack() { var shf = $("#sfShelf", host); if (shf) { shf.classList.remove("picked"); shf.style.display = ""; } if (stage) stage.classList.remove("sf-pop"); }
-    (function () { var shf = $("#sfShelf", host); if (!shf) return; shf.addEventListener("click", function (ev) { if (ev.target.closest(".sh-cap")) { putBookBack(); return; } var s = ev.target.closest(".sh-bk"); if (!s) return; popBook(+s.getAttribute("data-k")); }); var w = $("#sfWheel", host); if (w) w.addEventListener("click", function (ev) { if (ev.target === w) putBookBack(); }); })();
+    /* Dec 3h (Josh): pinnedK is the click-selected (pinned) sefer on
+       the shelf, or -1 when none is selected. While pinnedK is -1,
+       hovering (or keyboard-focusing) a spine previews that sefer in
+       the side panel. Once a spine is clicked, pinnedK holds that
+       sefer and the preview STAYS on it — hover is ignored — until a
+       different sefer is clicked (the pin moves) or the pinned sefer
+       itself is clicked again (the pin is released and hovering
+       takes over again). hoverK tracks the last hovered spine so
+       mouseover only repaints when the mouse moves to a new spine. */
+    var pinnedK = -1;
+    var hoverK = cur;
+    function paintPinned() {
+      var shf = $("#sfShelf", host);
+      if (shf) $$(".sh-bk", shf).forEach(function (s, i) { var on = i === pinnedK; s.classList.toggle("pinned", on); s.setAttribute("aria-pressed", String(on)); });
+      var pv = $("#sfPreview", host); if (pv) pv.classList.toggle("is-pinned", pinnedK >= 0);
+      var cap = shf ? $(".sh-cap", shf) : null;
+      if (cap) cap.textContent = pinnedK >= 0 ? ("Sefer " + BOOKS[pinnedK].n + " is kept on the side — click it again to release it, or click another sefer") : "Hover to preview · Click a sefer to keep it on the side";
+    }
+    function popBook(k) { popOrigin = booksState === "list" ? "list" : "shelf"; var pb = $("#sfPopBack", host); if (pb) pb.textContent = popOrigin === "list" ? "‹ Back to the list" : "‹ Back to the shelf"; var pv = $("#sfPreview", host); if (pv) pv.hidden = true; var shf = $("#sfShelf", host); if (shf) { shf.classList.add("picked"); shf.style.display = "none"; } if (stage) stage.classList.add("sf-pop"); show(k, k > cur ? 1 : -1); }
+    function putBookBack() { var shf = $("#sfShelf", host); if (shf) { shf.classList.remove("picked"); shf.style.display = ""; } if (stage) stage.classList.remove("sf-pop"); showPreview(pinnedK >= 0 ? pinnedK : cur); }
+    (function () { var shf = $("#sfShelf", host); if (!shf) return;
+      shf.addEventListener("click", function (ev) { var s = ev.target.closest(".sh-bk"); if (!s) return; var k = +s.getAttribute("data-k");
+        if (pinnedK === k) { pinnedK = -1; hoverK = k; paintPinned(); return; }
+        pinnedK = k; hoverK = k; show(k, 0); showPreview(k); paintPinned(); });
+      shf.addEventListener("mouseover", function (ev) { if (pinnedK >= 0) return; var s = ev.target.closest(".sh-bk"); if (!s) return; var k = +s.getAttribute("data-k"); if (k === hoverK) return; hoverK = k; show(k, 0); showPreview(k); });
+      shf.addEventListener("focusin", function (ev) { if (pinnedK >= 0) return; var s = ev.target.closest(".sh-bk"); if (!s) return; var k = +s.getAttribute("data-k"); if (k === hoverK) return; hoverK = k; show(k, 0); showPreview(k); });
+      var w = $("#sfWheel", host); if (w) w.addEventListener("click", function (ev) { if (ev.target === w) putBookBack(); }); })();
+    /* Dec 3d (Josh): clicking a spine on the shelf does exactly what
+       hovering does — it updates the side description panel to that
+       sefer's whole-cover preview. The old separate click behaviour
+       (popping the sefer out into its own card view, nearly the same
+       information as the preview) is removed as unnecessary and
+       confusing. The popped view is still reachable from the dots and
+       from the vertical list, whose Back button returns here. */
     card.addEventListener("click", function (ev) { var bk = ev.target.closest(".sf-book"); if (!bk) return; var tsb = ev.target.closest("[data-test-sefer]"); if (tsb && bk.classList.contains("open")) { ev.preventDefault(); ev.stopPropagation(); testSeferNow(+tsb.getAttribute("data-test-sefer")); return; } bk.classList.toggle("open"); }); document.addEventListener("keydown", function (e) { var d = $("#sfDetail"); if (!d || d.hidden || /INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||"")) return; if (e.key === "ArrowLeft") show(cur - 1, -1); else if (e.key === "ArrowRight") show(cur + 1, 1); });
     $$(".sf-dot", dots).forEach(function (d) { d.onclick = function () { popBook(+d.getAttribute("data-k")); }; });
     var x0 = null; card.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -4587,7 +4886,7 @@ function renderLevel(lvl) {
         bar.innerHTML = '<div class="sf-bar-row sf-focus"><span class="sf-bar-t">Focus: <b>' + esc(f.map(function (n) { return seferOf(n).translit; }).join(", ")) + '</b></span><button type="button" class="sf-x" id="sfClear" aria-label="Clear focus">×</button></div>' +
           '<div class="sf-bar-row sf-bar-act"><button type="button" class="primary" id="sfLearn">Learn these</button><button type="button" class="link-btn" id="sfPick">Change</button></div>';
       } else {
-        bar.innerHTML = '<div class="sf-bar-row"><span class="sf-bar-t">Click a sefer to open it</span><button type="button" class="link-btn" id="sfPick">Choose your focus</button></div>';
+        bar.innerHTML = '<div class="sf-bar-row"><span class="sf-bar-t">Hover to see a sefer larger · Click to keep it there — click it again to release</span><button type="button" class="link-btn" id="sfPick">Choose your focus</button></div>';
       }
       var x;
       if ((x = $("#sfPick", bar))) x.onclick = function () { picking = true; paintFocus(); };
@@ -4620,27 +4919,44 @@ function renderLevel(lvl) {
       if (isList) putBookBack();
       if (shelfView) shelfView.hidden = isList;
       if (allH) { allH.hidden = !isList; allH.classList.toggle("sf-listmode", isList); }
+      $$(".view-toggle .vt-opt", host).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v)); });
     }
     function popped() { return !!(stage && stage.classList.contains("sf-pop")); }
-    /* Hover preview: one sefer at a time, under the shelf. */
+    /* Preview: one sefer at a time, beside the shelf. Dec 3h (Josh):
+       while no sefer is pinned (pinnedK === -1), hovering a spine
+       previews that sefer here — the whole front cover and the
+       bullet description. Clicking a spine pins it (see the shelf
+       handlers above): the preview then stays on the pinned sefer
+       and hovering changes nothing, until a different sefer is
+       clicked or the pinned sefer is clicked again to release it.
+       The panel starts on the current sefer, unpinned, and keeps the
+       last previewed sefer when the mouse leaves the shelf. */
     var preview = $("#sfPreview", host), shelfCase = $("#sfShelf", host);
     function showPreview(k) {
       if (!preview) return;
       var b = BOOKS[k];
-      preview.innerHTML = '<img src="' + b.img + '" alt=""><div class="sf-pv-main"><div class="sf-pv-num">Sefer ' + b.n + ' of 14</div><div class="sf-pv-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</div><div class="sf-pv-en">' + esc(b.translit) + ' — ' + esc(b.english) + '</div><div class="sf-pv-th">' + esc(b.theme) + '</div><div class="sf-pv-hint">Click the spine to open this sefer</div></div>';
+      preview.innerHTML = '<span class="mc-book sf-pv-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span></span><div class="sf-pv-main"><div class="sf-pv-num">Sefer ' + b.n + ' of 14</div><div class="sf-pv-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</div><div class="sf-pv-en">' + esc(b.translit) + ' — ' + esc(b.english) + '</div><div class="sf-pv-th">' + seferPointsHTML(b) + '</div></div>';
       preview.hidden = false;
     }
-    if (shelfCase && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-      $$(".sh-bk", shelfCase).forEach(function (sp) {
-        sp.addEventListener("mouseenter", function () { if (popped() || picking) return; var k = +sp.getAttribute("data-k"); show(k, 0); showPreview(k); });
-      });
-      shelfCase.addEventListener("mouseleave", function () { if (preview) preview.hidden = true; });
-    }
-    var showAllBtn = $("#sfShowAll", host);
-    if (showAllBtn) showAllBtn.onclick = function () { showBooksState("list"); det.scrollIntoView({ behavior: "smooth", block: "start" }); };
-    var hideAllBtn = $("#sfHideAll", host);
-    if (hideAllBtn) hideAllBtn.onclick = function () { showBooksState("shelf"); det.scrollIntoView({ behavior: "smooth", block: "start" }); };
-    $$(".sf-tile", grid).forEach(function (t) { var o = t.onclick; t.onclick = function () { if (picking) return o.call(t); popBook(+t.getAttribute("data-k")); showBooksState("shelf"); det.scrollIntoView({ behavior: "smooth", block: "start" }); }; });
+    showPreview(cur);
+    paintPinned();
+    /* Dec 3i: the Bookshelf / Vertical list selector (both instances —
+       under the shelf and at the top of the list) switches the view;
+       showBooksState keeps the pressed segment in sync. */
+    $$(".view-toggle .vt-opt", host).forEach(function (b) { b.onclick = function () { showBooksState(b.getAttribute("data-view")); det.scrollIntoView({ behavior: "smooth", block: "start" }); }; });
+    /* Dec 3e (Josh): clicking a sefer in the vertical list no longer
+       leaves the list for the separate popped-book section (which then
+       needed another click on the closed book to reach a slightly
+       different description). The clicked row itself simply grows in
+       place — same cover, same names, same description, just larger
+       and bolder (the .sf-big styles). Dec 3h: the same hover rule
+       as the shelf — while NO row is big, hovering a row enlarges it
+       in place (the :not(.has-big) :hover styles mirror .sf-big);
+       clicking a row pins the enlargement on it (.has-big goes on,
+       hover enlargement switches off) until another row is clicked,
+       and clicking the big row again releases it so hovering takes
+       over again. */
+    $$(".sf-tile", grid).forEach(function (t) { var o = t.onclick; t.onclick = function () { if (picking) return o.call(t); var was = t.classList.contains("sf-big"); $$(".sf-tile", grid).forEach(function (x) { x.classList.remove("sf-big"); x.setAttribute("aria-expanded", "false"); }); if (!was) { t.classList.add("sf-big"); t.setAttribute("aria-expanded", "true"); show(+t.getAttribute("data-k"), 0); setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); } if (allH) allH.classList.toggle("has-big", !!$(".sf-tile.sf-big", grid)); }; });
     /* Generic Back on the popped single-sefer view, one step at a time:
        contents open -> back to the sefer's front; on the front -> back
        to whichever state it was opened from, the vertical list or the
