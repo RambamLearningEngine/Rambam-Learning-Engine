@@ -2550,6 +2550,17 @@ body.no-hevoice .say{display:none!important}
 .view-toggle .vt-opt[aria-pressed="true"]{background:var(--navy);color:#fff}
 .view-toggle .vt-opt[aria-pressed="true"]:hover{color:#fff}
 </style>
+<style>/* Dec 10 (Josh): in the enlarged vertical-list row, the row's gold
+   › arrow (.sf-varr) used to drop below the bullet description
+   rotated into a stray ^ — a remnant-looking corner piece. It is
+   gone in the enlarged state (clicked-big, hover-enlarged and
+   focus-enlarged alike); the normal row keeps its › at the side. */
+#sfAllHost.sf-listmode .sf-tile.sf-big .sf-varr,
+#sfAllHost.sf-listmode:not(.has-big) .sf-tile:focus-visible .sf-varr{display:none}
+@media (hover:hover){
+ #sfAllHost.sf-listmode:not(.has-big) .sf-tile:hover .sf-varr{display:none}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2586,7 +2597,7 @@ body.no-hevoice .say{display:none!important}
       <p class="lt-line" id="ltHome" hidden></p>
 
       <div class="levels-sm">
-        <button class="level-sm" type="button" data-go="intro" data-nogate="1"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b><span class="trans">Start here</span></span></button>
+        <button class="level-sm" type="button" data-go="intro" data-nogate="1"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button>
         <button class="level-sm" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button>
         <button class="level-sm" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button>
         <button class="level-sm" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button>
@@ -4384,15 +4395,14 @@ function hlWheelWire(host, st) {
     var x = HMAP[a];
     if (!x) { bk.classList.remove("hl-reading"); pg.innerHTML = '<span class="hl-pg-p">Pick a section from the contents to turn to its page</span>'; return; }
     bk.classList.add("hl-reading");
-    pg.innerHTML = '<span class="hl-pg-h" lang="he" dir="rtl">הלכות ' + esc(x.he) + '</span><span class="hl-pg-s">Hilchot ' + esc(x.tr) + ' · ' + esc(x.en) + '</span>' + (x.d ? '<span class="hl-pg-d" lang="en">' + esc(x.d) + '</span>' : '') + '<span class="hl-pg-a"><span class="hl-pg-b hl-pg-b1" role="button" tabindex="0" data-learn="' + x.a + '">Learn this hilchah</span>' + (x.n ? '<span class="hl-pg-b" role="button" tabindex="0" data-tomz="' + x.a + '">See its mitzvot</span>' : '') + '<span class="hl-pg-b" role="button" tabindex="0" data-testh="' + x.a + '">⚡ Test it now</span>' + '</span>';
+    pg.innerHTML = '<span class="hl-pg-h" lang="he" dir="rtl">הלכות ' + esc(x.he) + '</span><span class="hl-pg-s">Hilchot ' + esc(x.tr) + ' · ' + esc(x.en) + '</span>' + (x.d ? '<span class="hl-pg-d" lang="en">' + esc(x.d) + '</span>' : '');
   }
-  function pgAct(t) { if (!t) return false; var la = t.getAttribute("data-learn"), ta = t.getAttribute("data-tomz"), te = t.getAttribute("data-testh"), ts = t.getAttribute("data-testsf"); if (te) { testHilchahNow(te, "hilchot"); return true; } if (ts) { testSeferHilchotNow(+ts); return true; } if (la) { hmStartAt(2, la); return true; } if (ta) { HM[3].s = HMAP[ta].s; HM[3].a = ta; HM[3].view = "mz"; go("mitzvot"); return true; } return false; }
   function flip(bk) { var pp = bk.querySelector(".bk-pages"); if (!pp) return; var o = pp.querySelector(".bk-flip"); if (o) o.remove(); var f = document.createElement("span"); f.className = "bk-flip"; f.innerHTML = "<i></i>"; pp.appendChild(f); setTimeout(function () { if (f.parentNode) f.remove(); }, 500); }
   function fit(bk) { var pg2 = bk.querySelector(".bk-pages"), n2 = bk.querySelectorAll(".bk-list li").length; if (!pg2) return; var ul2 = pg2.querySelector(".bk-list"); pg2.style.setProperty("--n", n2); pg2.style.setProperty("--bkh", Math.max(240, (ul2 ? ul2.offsetHeight : 0) + 28) + "px"); if (bk.classList.contains("open")) setTimeout(function () { bkFitTabs(bk); pg2.style.setProperty("--bkh", Math.max(240, (ul2 ? ul2.offsetHeight : 0) + 28) + "px"); }, 30); }
   function show(k, dir, keepOpen) {
     cur = (k + 14) % 14; var b = BOOKS[cur], HL = hilOfSefer(b.n);
     if (st.s !== b.n) { st.s = b.n; st.a = ""; st.open = ""; }
-    card.innerHTML = '<span class="sf-num">' + b.n + ' <small>of 14</small></span><button type="button" class="sf-book" aria-label="Open the book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span><span class="bk-pages"><span class="bk-ph" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-pt">Contents · ' + HL.length + (HL.length === 1 ? ' hilchah' : ' hilchot') + '</span><ol class="bk-list">' + HL.map(function (x, xi) { return '<li data-a="' + esc(x.a) + '"' + (st.open === x.a ? ' class="on"' : '') + '><span class="bk-ln">' + (xi + 1) + '</span><span class="bk-lmain"><span class="bk-lhe" lang="he" dir="rtl">' + esc(x.he) + '</span><span class="bk-len">' + esc(x.tr) + (x.en ? ' · ' + esc(x.en) : '') + '</span></span></li>'; }).join("") + '</ol><span class="hl-pg" aria-live="polite"></span><span class="hl-pg-a"><span class="hl-pg-b" role="button" tabindex="0" data-testsf="' + b.n + '">⚡ Test this sefer\'s hilchot</span></span></span></button><span class="sf-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-en">' + esc(b.english) + '</span>';
+    card.innerHTML = '<span class="sf-num">' + b.n + ' <small>of 14</small></span><button type="button" class="sf-book" aria-label="Open the book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span><span class="bk-pages"><span class="bk-ph" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-pt">Contents · ' + HL.length + (HL.length === 1 ? ' hilchah' : ' hilchot') + '</span><ol class="bk-list">' + HL.map(function (x, xi) { return '<li data-a="' + esc(x.a) + '"' + (st.open === x.a ? ' class="on"' : '') + '><span class="bk-ln">' + (xi + 1) + '</span><span class="bk-lmain"><span class="bk-lhe" lang="he" dir="rtl">' + esc(x.he) + '</span><span class="bk-len">' + esc(x.tr) + (x.en ? ' · ' + esc(x.en) : '') + '</span></span></li>'; }).join("") + '</ol><span class="hl-pg" aria-live="polite"></span></span></button><span class="sf-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-en">' + esc(b.english) + '</span>';
     card.classList.remove("in-l", "in-r"); void card.offsetWidth; if (dir) card.classList.add(dir > 0 ? "in-r" : "in-l");
     $$(".sf-dot", dots).forEach(function (d, i) { d.classList.toggle("on", i === cur); });
     if (shf) $$(".sh-bk", shf).forEach(function (s2, i) { s2.classList.toggle("on", i === cur); });
@@ -4413,13 +4423,11 @@ function hlWheelWire(host, st) {
   (function () { var w = $("#hlWheel", host); if (w) w.addEventListener("click", function (ev) { if (ev.target === w) putBookBack(); }); })();
   card.addEventListener("click", function (ev) {
     var bk = ev.target.closest(".sf-book"); if (!bk) return;
-    if (bk.classList.contains("open") && pgAct(ev.target.closest("[data-learn], [data-tomz], [data-testh], [data-testsf]"))) { ev.preventDefault(); return; }
     var tb = ev.target.closest(".bk-list li");
     if (tb && bk.classList.contains("open")) { var xa = tb.getAttribute("data-a"); if (!HMAP[xa]) return; var chg = st.open !== xa; st.a = xa; st.open = xa; bk.querySelectorAll(".bk-list li").forEach(function (l) { l.classList.toggle("on", l === tb); }); if (chg) flip(bk); detail(st.open); fit(bk); /* Nov 24: no scrollIntoView here — it scrolled the card down to the foot of the taller page and hid the top of the contents list (hilchot 1-2). The list now stays put at the top of the card (see the justify-content:flex-start on #hlDetail.hl-pop #hlCard). */ return; }
     if (bk.classList.contains("open") && ev.target.closest(".hl-pg") && !ev.target.closest(".hl-pg-p")) return;
     bk.classList.toggle("open"); fit(bk); if (!bk.classList.contains("open")) { st.open = ""; detail(""); }
   });
-  card.addEventListener("keydown", function (ev) { if (ev.key !== "Enter" && ev.key !== " ") return; var t = ev.target.closest && ev.target.closest("[data-learn], [data-tomz], [data-testh], [data-testsf]"); if (t && pgAct(t)) { ev.preventDefault(); ev.stopPropagation(); } });
   $$(".sf-dot", dots).forEach(function (d) { d.onclick = function () { popBook(+d.getAttribute("data-k")); }; });
   var x0 = null; card.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   card.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
