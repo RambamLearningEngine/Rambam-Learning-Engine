@@ -2713,6 +2713,124 @@ body.no-hevoice .say{display:none!important}
   }
 }
 </style>
+<style>/* Dec 14b (Josh): English mode mitzvah cards, Match test, Intro spacing */
+/* Move Intro page accordion pills down ~1 inch from the top nav/title */
+#page-intro .intro-list {
+  margin-top: 76px !important;
+}
+.mz-he-mask {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: #fff;
+  z-index: 1;
+  pointer-events: none;
+}
+.mz-en-lbl {
+  display: none;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #162038;
+  text-align: center;
+  padding: 2px 10px 0;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
+}
+.mzpic-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+html.lng-en .mz-he-mask {
+  display: block;
+}
+html.lng-en .mz-en-lbl {
+  display: block;
+  margin-bottom: -24px;
+}
+html.lng-en #page-mitzvot .mz-grid.all {
+  direction: ltr;
+}
+html.lng-en #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic {
+  justify-content: flex-start !important;
+  gap: 16px !important;
+  padding: 16px 20px 14px !important;
+}
+html.lng-en #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-body {
+  flex: 1 1 auto;
+  padding-right: 28px;
+}
+html.lng-en #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-im {
+  flex: 0 0 auto !important;
+  width: 175px !important;
+  height: 175px !important;
+}
+/* Hide English label on cards during Match test so it never gives away the answer */
+#page-mitzvot .mz-grid.mz-matching .mz-en-lbl {
+  display: none !important;
+}
+html.lng-en #page-mitzvot .mz-grid.mz-matching .mzpic-body {
+  padding-right: 0;
+}
+/* English chips in Match tray */
+html.lng-en .mz-nchip {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+  padding: 7px 10px;
+}
+html.lng-en .mz-cover.mz-cover-on {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;
+  font-size: .74rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  height: auto !important;
+  min-height: 22% !important;
+  padding: 4px 6px !important;
+}
+/* One-at-a-time view in English */
+html.lng-en #page-mitzvot .mz-pager:not(.all):not(.mz-test) .mzpic-body {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+html.lng-en #page-mitzvot .mz-pager:not(.all):not(.mz-test) .mz-en-lbl {
+  font-size: 1.12rem;
+  padding: 6px 14px 0;
+  margin-bottom: -18px;
+}
+@media (max-width: 620px) {
+  #page-intro .intro-list {
+    margin-top: 56px !important;
+  }
+  html.lng-en #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic {
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+  html.lng-en #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-body {
+    padding-right: 8px;
+  }
+  html.lng-en #page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic-im {
+    width: 132px !important;
+    height: 132px !important;
+  }
+  html.lng-en .mz-en-lbl {
+    font-size: .92rem;
+    margin-bottom: -16px;
+  }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -3072,7 +3190,7 @@ function load() {
 function save() { if (RLE_PREVIEW) return; S._t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } if (window.RLE_SYNC) { try { window.RLE_SYNC.changed(); } catch (e) { } } }
 load();
 /* Nov 20: language display — Hebrew or English names, one at a time (S.lang, toggled on the Hilchot/Mitzvot pages) */
-function applyLang() { document.documentElement.classList.toggle("lng-en", S.lang === "en"); $$(".lang-toggle").forEach(function (b) { b.setAttribute("aria-pressed", S.lang === "en" ? "true" : "false"); }); }
+function applyLang() { document.documentElement.classList.toggle("lng-en", S.lang === "en"); if (window.__mzLangRefresh) window.__mzLangRefresh(); $$(".lang-toggle").forEach(function (b) { b.setAttribute("aria-pressed", S.lang === "en" ? "true" : "false"); }); }
 function setLang(v) { S.lang = v === "en" ? "en" : "he"; save(); applyLang(); }
 applyLang();
 /* Nov 12: the small Preview pill, shown only while preview mode is on */
@@ -4635,7 +4753,7 @@ function renderHM(lvl) {
     } else {
     html += '<div class="mz-mzpage bk-c' + (B.n % 7) + '">' + langBtn + '<div class="mz-flex"><button type="button" class="mz-back" id="mzBack"><span class="mz-lng-en">&#8249; Back</span><span class="mz-lng-he" lang="he" dir="rtl">&#8250; חזרה</span></button><div class="hm-card"><div class="hm-title" lang="he" dir="rtl">הלכות ' + esc(H.he) + '</div><div class="hm-sub">Hilchot ' + esc(H.tr) + ' · ' + esc(H.en) + '</div>' +
       (H.n ? '<div class="mz-viewbar">' + (mzAll ? '' : '<span class="mz-pos" id="mzPos" aria-live="polite">' + (st.mzIdx + 1) + ' of ' + mzShown.length + '</span>') + '<span class="mz-viewbar-acts">' + (H.n && MZKW[H.a] ? '<button type="button" class="mz-vbtn mz-test-toggle" id="mzTestToggle" aria-expanded="false">Test this page</button>' : '') + '<button type="button" class="mz-vbtn" id="mzViewBtn" aria-pressed="' + mzAll + '">' + (mzAll ? 'One at a time' : 'Show all cards') + '</button></span></div>' +
-        '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-im"><img src="' + mzPicURL(H.a, x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
+        '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-body"><span class="mz-en-lbl" dir="ltr">' + esc(cap(x.m[2])) + '</span><span class="mzpic-im"><span class="mz-he-mask" aria-hidden="true"></span><img src="' + mzPicURL(H.a, x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
         ''
         : '<p class="hm-none">' + (H.rab ? "This hilchah has no mitzvah from the 613. Its laws are rabbinic." : "No counted mitzvah in this hilchah.") + '</p>' + (H.d ? '<p class="hm-d">' + esc(H.d) + '</p>' : '')) +
       '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div></aside>' : '') + '</div></div>';
@@ -4728,12 +4846,14 @@ function renderHM(lvl) {
        Matching is by keyword text, so a repeated keyword fits any picture needing it. */
     var mzMT = { on: false, waiting: [], placed: 0, bySelf: 0, total: 0, sel: null };
     var KW = MZKW[H.a] || [];
+    function mzKwTxt(k) { return (S.lang === "en" && H.m && H.m[k] && H.m[k][2]) ? cap(H.m[k][2]) : (KW[k] || ""); }
+    window.__mzLangRefresh = function () { if (mzMT.on) { mzPaintChips(); $$(".mzpic.mz-done", host).forEach(function (c) { var k = +c.getAttribute("data-mzk"), cv = c.querySelector(".mz-cover"); if (cv) { var isEnP = S.lang === "en"; cv.textContent = mzKwTxt(k); cv.setAttribute("lang", isEnP ? "en" : "he"); cv.setAttribute("dir", isEnP ? "ltr" : "rtl"); } }); } };
     var mzStatusEl = $("#mzStatus", host);
     function mzStatus(msg) { if (mzStatusEl) mzStatusEl.textContent = msg; }
     function mzShuf(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } }
     function mzPaintChips() {
       var tray = $("#mzTray", host); if (!tray) return;
-      tray.innerHTML = mzMT.waiting.map(function (k) { return '<button type="button" class="mz-nchip" data-ck="' + k + '" lang="he" dir="rtl">' + esc(KW[k]) + '</button>'; }).join("");
+      var isEnM = S.lang === "en"; tray.setAttribute("dir", isEnM ? "ltr" : "rtl"); tray.innerHTML = mzMT.waiting.map(function (k) { return '<button type="button" class="mz-nchip" data-ck="' + k + '" lang="' + (isEnM ? "en" : "he") + '" dir="' + (isEnM ? "ltr" : "rtl") + '">' + esc(mzKwTxt(k)) + '</button>'; }).join("");
       $$(".mz-nchip", host).forEach(function (ch) { mzChipWire(ch); });
     }
     function mzScore() { mzStatus(mzMT.placed + " of " + mzMT.total + " matched" + (mzMT.placed === mzMT.total ? " — all correct!" : ".")); }
@@ -4741,14 +4861,14 @@ function renderHM(lvl) {
       var i = mzMT.waiting.indexOf(k); if (i >= 0) mzMT.waiting.splice(i, 1);
       mzMT.placed++; if (!auto) mzMT.bySelf++;
       card.classList.add("mz-done"); if (auto) card.classList.add("mz-auto");
-      var cv = card.querySelector(".mz-cover"); if (cv) { cv.textContent = KW[k]; cv.setAttribute("lang", "he"); cv.setAttribute("dir", "rtl"); cv.classList.add("mz-cover-on"); }
+      var cv = card.querySelector(".mz-cover"); if (cv) { var isEnP = S.lang === "en"; cv.textContent = mzKwTxt(k); cv.setAttribute("lang", isEnP ? "en" : "he"); cv.setAttribute("dir", isEnP ? "ltr" : "rtl"); cv.classList.add("mz-cover-on"); }
       mzMT.sel = null; mzPaintChips(); mzScore();
       if (!mzMT.waiting.length) { var sh = $("#mzShuffleBtn", host), fx = $("#mzFixBtn", host); if (sh) sh.disabled = true; if (fx) fx.disabled = true; if (!auto) { sfx(true); confetti(); } }
     }
     function mzTry(card, k) {
       if (!mzMT.on || card.classList.contains("mz-done")) return;
       var tk = +card.getAttribute("data-mzk");
-      if (KW[k] === KW[tk]) mzPlace(card, k, false);
+      if (mzKwTxt(k) === mzKwTxt(tk)) mzPlace(card, k, false);
       else {
         card.classList.add("mz-wrong"); setTimeout(function () { card.classList.remove("mz-wrong"); }, 450);
         var ch = $('.mz-nchip[data-ck="' + k + '"]', host); if (ch) { ch.classList.add("mz-shake"); setTimeout(function () { ch.classList.remove("mz-shake"); }, 450); }
@@ -4807,13 +4927,13 @@ function renderHM(lvl) {
         var tray0 = $("#mzTray", host); if (tray0) { tray0.hidden = true; tray0.innerHTML = ""; }
         $$(".mzpic", host).forEach(function (x) { x.classList.remove("mz-done", "mz-auto", "mz-wrong"); var s = x.querySelector(".mz-stuck"); if (s) s.remove(); var cv = x.querySelector(".mz-cover"); if (cv) cv.remove(); });
         mzMT.on = false; mzMT.waiting = []; mzMT.placed = 0; mzMT.sel = null;
-        if (!st.showAll) grid.classList.remove("all");
+        grid.classList.remove("mz-matching"); if (!st.showAll) grid.classList.remove("all");
         var pager0 = $("#mzPager", host); if (pager0) pager0.classList.remove("mz-test");
         mzMatchBtn.textContent = "Match the keyword to the picture"; mzMatchBtn.classList.remove("primary");
         $("#mzShuffleBtn", host).disabled = true; $("#mzFixBtn", host).disabled = true; var ob0 = $("#mzOrderBtn", host); if (ob0) ob0.disabled = false; mzStatus("Pick a quick drill for this hilchah.");
         return;
       }
-      mzMT.on = true; mzMT.placed = 0; mzMT.bySelf = 0; mzMT.sel = null;
+      grid.classList.add("mz-matching"); mzMT.on = true; mzMT.placed = 0; mzMT.bySelf = 0; mzMT.sel = null;
       grid.classList.add("all"); /* matching needs every picture on screen at once */
       mzFitGrid();
       var pager1 = $("#mzPager", host); if (pager1) pager1.classList.add("mz-test");
