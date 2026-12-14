@@ -2718,6 +2718,65 @@ body.no-hevoice .say{display:none!important}
 #page-intro .intro-list {
   margin-top: 76px !important;
 }
+/* Center narrow panel on One-at-a-time view too (zero blank space!) */
+@media (min-width: 621px) {
+  #page-mitzvot .mz-stage:has(.mz-grid:not(.all)):not(:has(.mz-flex.mz-panel-open)) {
+    max-width: min(620px, calc(100vw - 32px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  #page-mitzvot .mz-stage:has(.mz-grid:not(.all)):has(.mz-flex.mz-panel-open) {
+    max-width: min(840px, calc(100vw - 32px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+#page-mitzvot .mzpic-n {
+  z-index: 3 !important;
+}
+#page-mitzvot .mz-pager:not(.all):not(.mz-test) {
+  align-items: center !important;
+}
+#page-mitzvot .mz-pager:not(.all):not(.mz-test) .mz-grid {
+  height: auto !important;
+  align-items: center !important;
+}
+/* Fix .mzpic-body and .mzpic-im sizing in BOTH Show-all and One-at-a-time views */
+.mzpic-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+#page-mitzvot .mz-pager:not(.all):not(.mz-test) .mzpic.mz-cur {
+  width: min(360px, 100%) !important;
+  max-width: 100% !important;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  padding: 16px 14px !important;
+}
+#page-mitzvot .mz-pager:not(.all):not(.mz-test) .mzpic-body {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+#page-mitzvot .mz-pager:not(.all):not(.mz-test) .mzpic-im {
+  width: 100% !important;
+  max-width: 300px !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  position: relative !important;
+  display: block !important;
+}
+#page-mitzvot .mz-pager:not(.all):not(.mz-test) .mzpic-im img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
 .mz-he-mask {
   display: none;
   position: absolute;
@@ -2742,19 +2801,17 @@ body.no-hevoice .say{display:none!important}
   position: relative;
   z-index: 2;
 }
-.mzpic-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-}
 html.lng-en .mz-he-mask {
   display: block;
 }
 html.lng-en .mz-en-lbl {
   display: block;
   margin-bottom: -24px;
+}
+html.lng-en #page-mitzvot .mz-pager:not(.all):not(.mz-test) .mz-en-lbl {
+  font-size: 1.08rem;
+  padding: 18px 34px 0;
+  margin-bottom: -26px;
 }
 html.lng-en #page-mitzvot .mz-grid.all {
   direction: ltr;
@@ -2798,17 +2855,6 @@ html.lng-en .mz-cover.mz-cover-on {
   height: auto !important;
   min-height: 22% !important;
   padding: 4px 6px !important;
-}
-/* One-at-a-time view in English */
-html.lng-en #page-mitzvot .mz-pager:not(.all):not(.mz-test) .mzpic-body {
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-html.lng-en #page-mitzvot .mz-pager:not(.all):not(.mz-test) .mz-en-lbl {
-  font-size: 1.12rem;
-  padding: 6px 14px 0;
-  margin-bottom: -18px;
 }
 @media (max-width: 620px) {
   #page-intro .intro-list {
