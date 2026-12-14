@@ -2563,6 +2563,7 @@ body.no-hevoice .say{display:none!important}
 </style>
 <style>/* Dec 14 (Josh): Centered narrow vertical Mitzvot card panel - zero blank void */
 /* Hide disabled greyed-out test buttons until a test actually starts */
+#page-mitzvot .mz-panel .mz-pbtn:not(.primary):hover { border-color: #162038 !important; background: #f8f6f0 !important; }
 #page-mitzvot .mz-panel .mz-pbtn:disabled {
   display: none !important;
 }
@@ -4637,7 +4638,7 @@ function renderHM(lvl) {
         '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-im"><img src="' + mzPicURL(H.a, x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
         ''
         : '<p class="hm-none">' + (H.rab ? "This hilchah has no mitzvah from the 613. Its laws are rabbinic." : "No counted mitzvah in this hilchah.") + '</p>' + (H.d ? '<p class="hm-d">' + esc(H.d) + '</p>' : '')) +
-      '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn primary" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div></aside>' : '') + '</div></div>';
+      '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div></aside>' : '') + '</div></div>';
     }
   }
   if (lvl !== 2) html += '</div>';
@@ -4808,7 +4809,7 @@ function renderHM(lvl) {
         mzMT.on = false; mzMT.waiting = []; mzMT.placed = 0; mzMT.sel = null;
         if (!st.showAll) grid.classList.remove("all");
         var pager0 = $("#mzPager", host); if (pager0) pager0.classList.remove("mz-test");
-        mzMatchBtn.textContent = "Match the keyword to the picture";
+        mzMatchBtn.textContent = "Match the keyword to the picture"; mzMatchBtn.classList.remove("primary");
         $("#mzShuffleBtn", host).disabled = true; $("#mzFixBtn", host).disabled = true; var ob0 = $("#mzOrderBtn", host); if (ob0) ob0.disabled = false; mzStatus("Pick a quick drill for this hilchah.");
         return;
       }
@@ -4822,7 +4823,7 @@ function renderHM(lvl) {
       $$(".mzpic", host).forEach(function (x) { if (!x.querySelector(".mz-cover")) { var cv = document.createElement("span"); cv.className = "mz-cover"; cv.setAttribute("aria-hidden", "true"); (x.querySelector(".mzpic-im") || x).appendChild(cv); } });
       var tray = $("#mzTray", host); if (tray) tray.hidden = false;
       mzPaintChips();
-      mzMatchBtn.textContent = "✕ Stop matching";
+      mzMatchBtn.textContent = "✕ Stop matching"; mzMatchBtn.classList.add("primary");
       $("#mzShuffleBtn", host).disabled = false; $("#mzFixBtn", host).disabled = false; var ob1 = $("#mzOrderBtn", host); if (ob1) ob1.disabled = true;
       mzStatus("Drag each keyword onto its picture — " + mzMT.total + " to match.");
     };
@@ -4855,7 +4856,7 @@ function renderHM(lvl) {
       grid.classList.remove("mz-ordering"); if (!st.showAll) grid.classList.remove("all");
       mzFitGrid(); /* restore the fitted columns the vertical list replaced */
       var pager = $("#mzPager", host); if (pager) pager.classList.remove("mz-test");
-      var ob = $("#mzOrderBtn", host); if (ob) ob.textContent = "Put the cards in order";
+      var ob = $("#mzOrderBtn", host); if (ob) { ob.textContent = "Put the cards in order"; ob.classList.remove("primary"); }
       var mb = $("#mzMatchBtn", host); if (mb) mb.disabled = false;
       var cb = $("#mzCheckBtn", host); if (cb) cb.disabled = true;
       var sh = $("#mzShuffleBtn", host), fx = $("#mzFixBtn", host); if (sh) sh.disabled = true; if (fx) fx.disabled = true;
@@ -4916,7 +4917,7 @@ function renderHM(lvl) {
       mzSel = -1; mzCards().forEach(function (x) { x.classList.remove("on"); x.removeAttribute("data-locked"); });
       if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; }
       mzShuffleCards();
-      mzOrderBtn.textContent = "✕ Stop ordering";
+      mzOrderBtn.textContent = "✕ Stop ordering"; mzOrderBtn.classList.add("primary");
       var mb = $("#mzMatchBtn", host); if (mb) mb.disabled = true;
       $("#mzCheckBtn", host).disabled = false; $("#mzShuffleBtn", host).disabled = false; $("#mzFixBtn", host).disabled = false;
       mzStatus("The cards are mixed up and their numbers are hidden. Drag them into order, top to bottom — the first mitzvah belongs at the top — or tap two cards to swap them. Then tap Check order.");
