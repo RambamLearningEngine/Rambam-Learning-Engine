@@ -2877,6 +2877,20 @@ html.lng-en .mz-cover.mz-cover-on {
   }
 }
 </style>
+<style>
+/* Dec 14c (Josh): Hilchot bookshelf hover pop matches Sefarim bookshelf */
+#hlShelf .sh-bk.on {
+  transform: translateY(-10px) scale(1.16) !important;
+  z-index: 3 !important;
+  outline: 3px solid var(--gold, #b08d57) !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 2px 0 3px rgba(255,255,255,.25), inset -3px 0 5px rgba(0,0,0,.30), 0 14px 22px rgba(0,0,0,.48) !important;
+}
+#hlShelf .sh-bk.on .sh-n {
+  background: var(--gold, #b08d57) !important;
+  color: #fff !important;
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4735,7 +4749,12 @@ function hlWheelWire(host, st) {
      contents open -> close the book to its front; on the front -> back
      on the shelf. One press, one step. */
   var hpb = $("#hlPopBack", host); if (hpb) hpb.onclick = function () { var bk = $(".sf-book", card); if (bk && bk.classList.contains("open")) { bk.classList.remove("open"); st.open = ""; detail(""); fit(bk); return; } putBookBack(); };
-  if (shf) shf.addEventListener("click", function (ev) { if (ev.target.closest(".sh-cap")) { putBookBack(); return; } var s2 = ev.target.closest(".sh-bk"); if (!s2) return; popBook(+s2.getAttribute("data-k")); });
+  if (shf) {
+    shf.addEventListener("click", function (ev) { if (ev.target.closest(".sh-cap")) { putBookBack(); return; } var s2 = ev.target.closest(".sh-bk"); if (!s2) return; popBook(+s2.getAttribute("data-k")); });
+    var hlHov = function (ev) { var s2 = ev.target.closest(".sh-bk"); if (!s2) return; var k = +s2.getAttribute("data-k"); $$(".sh-bk", shf).forEach(function (x, i) { x.classList.toggle("on", i === k); x.classList.toggle("pinned", i === k); }); };
+    shf.addEventListener("mouseover", hlHov);
+    shf.addEventListener("focusin", hlHov);
+  }
   (function () { var w = $("#hlWheel", host); if (w) w.addEventListener("click", function (ev) { if (ev.target === w) putBookBack(); }); })();
   card.addEventListener("click", function (ev) {
     var bk = ev.target.closest(".sf-book"); if (!bk) return;
