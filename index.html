@@ -2569,27 +2569,62 @@ body.no-hevoice .say{display:none!important}
 #page-mitzvot .mz-flex:not(.mz-panel-open) .mz-panel {
   display: none !important;
 }
+/* Clean breathing room below title + opposite-edge split for One at a time & Test this page */
+#page-mitzvot .hm-card .hm-title {
+  margin-bottom: 6px !important;
+}
+#page-mitzvot .mz-viewbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin: 18px 0 14px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid rgba(176, 141, 87, .22) !important;
+}
+#page-mitzvot .mz-viewbar-acts {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 16px !important;
+  margin-inline-start: 0 !important;
+}
+#page-mitzvot .mz-vbtn {
+  padding: 8px 16px !important;
+}
 #page-mitzvot .mz-vbtn.mz-test-toggle {
   background: var(--navy, #162038) !important;
   color: #fff !important;
   border-color: var(--navy, #162038) !important;
   font-weight: 800 !important;
+  order: 2 !important;
+}
+#page-mitzvot .mz-vbtn#mzViewBtn {
+  order: 1 !important;
 }
 #page-mitzvot .mz-vbtn.mz-test-toggle.on {
   background: #fff !important;
   color: var(--navy, #162038) !important;
   border-color: var(--navy, #162038) !important;
 }
-#page-mitzvot .mz-viewbar {
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
+/* Bold tactile hover highlight on Show All cards */
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic {
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease !important;
 }
-#page-mitzvot .mz-viewbar-acts {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-inline-start: auto;
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic:hover {
+  border-color: #162038 !important;
+  box-shadow: 0 0 0 2px #162038, 0 8px 20px rgba(22, 32, 56, .16) !important;
+  background: #fffdf8 !important;
+  transform: translateY(-2px) !important;
+}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic:hover .mzpic-n {
+  transform: scale(1.1) !important;
+  box-shadow: 0 0 0 2px #b08d57, 0 2px 8px rgba(22, 32, 56, .35) !important;
+}
+#page-mitzvot .mz-stage .mz-mzpage .mz-grid.all .mzpic:hover img {
+  filter: contrast(1.18) brightness(.98) !important;
 }
 @media (min-width: 621px) {
   /* Default calm learning view: centered narrow single column, zero blank space */
