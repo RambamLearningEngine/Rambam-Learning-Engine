@@ -2936,6 +2936,53 @@ html.lng-en .mz-cover.mz-cover-on {
 .rv-featured{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:20px}
 .rv-featured .pg-test-card{background:#fffdf7;border-color:rgba(176,141,87,.55)}
 </style>
+<style>/* Dec 15: Sharp modern quiz tiles (icon + title only; sleek floating summary on hover) */
+.rv-wrap,.pg-test-wrap{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rv-wrap{max-width:1000px;margin:0 auto 44px;padding:6px 10px}
+.rv-head{text-align:center;margin:0 auto 20px}
+.rv-head h2{margin:0 0 6px;font-size:1.55rem;font-weight:700;letter-spacing:-0.025em;color:var(--navy,#101827)}
+.rv-head p{margin:0;font-size:.92rem;font-weight:400;color:var(--muted,#6b7280)}
+.rv-tabs{display:inline-flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:0 auto 24px;padding:4px;border-radius:999px;background:rgba(16,24,39,.055);border:1px solid rgba(16,24,39,.06)}
+.rv-tabs-row{text-align:center}
+.rv-tab{padding:7px 16px;border-radius:999px;border:1px solid transparent;background:transparent;color:#4b5563;font-family:inherit;font-size:.84rem;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.rv-tab:hover{color:var(--navy,#101827);background:rgba(255,255,255,.65);border-color:transparent}
+.rv-tab[aria-pressed="true"]{background:var(--navy,#101827);color:#fff;border-color:var(--navy,#101827);box-shadow:0 2px 6px rgba(16,24,39,.18)}
+.rv-sec{margin:0 0 26px}
+.rv-sec-h{display:flex;align-items:center;gap:10px;font-size:.73rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#927242;margin:0 0 11px 2px}
+.rv-sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(176,141,87,.32),transparent 85%)}
+.pg-test-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;overflow:visible}
+.pg-test-wrap .pg-test-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:560px;margin:0 auto}
+.rv-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px;overflow:visible}
+.pg-test-card{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:58px;text-align:left;padding:12px 13px;border-radius:13px;border:1px solid rgba(16,24,39,.09);background:#ffffff;color:var(--navy,#101827);font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,39,.04),0 4px 12px rgba(16,24,39,.025);transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;overflow:visible;z-index:1}
+.pg-test-card:hover,.pg-test-card:focus-visible{border-color:rgba(176,141,87,.85);background:#fffdf9;transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,39,.09),0 2px 6px rgba(176,141,87,.12);z-index:35}
+.pg-test-ic{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#f7f2e7;border:1px solid rgba(176,141,87,.24);display:inline-flex;align-items:center;justify-content:center;color:#7d5e31;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.pg-test-card:hover .pg-test-ic,.pg-test-card:focus-visible .pg-test-ic{background:var(--navy,#101827);color:#e8cfa0;border-color:var(--navy,#101827)}
+.pg-test-t{flex:1;min-width:0;display:block;font-weight:600;font-size:.86rem;line-height:1.28;letter-spacing:-0.012em;color:var(--navy,#101827);margin:0}
+.pg-test-arr{flex:0 0 auto;display:inline-flex;align-items:center;color:rgba(16,24,39,.25);transition:transform .16s ease,color .16s ease}
+.pg-test-card:hover .pg-test-arr,.pg-test-card:focus-visible .pg-test-arr{transform:translateX(2px);color:var(--gold,#b08d57)}
+.rv-featured .pg-test-card{background:linear-gradient(135deg,#101827 0%,#1c273d 100%);border-color:#1f2b42;color:#fff;box-shadow:0 4px 14px rgba(16,24,39,.14)}
+.rv-featured .pg-test-card:hover,.rv-featured .pg-test-card:focus-visible{border-color:var(--gold,#b08d57);background:linear-gradient(135deg,#152036 0%,#23314d 100%);box-shadow:0 12px 26px rgba(16,24,39,.22)}
+.rv-featured .pg-test-t{color:#f9f6f0;font-weight:600}
+.rv-featured .pg-test-ic{background:rgba(176,141,87,.18);border-color:rgba(176,141,87,.38);color:#e8cfa0}
+.rv-featured .pg-test-card:hover .pg-test-ic,.rv-featured .pg-test-card:focus-visible .pg-test-ic{background:var(--gold,#b08d57);color:#101827;border-color:var(--gold,#b08d57)}
+.rv-featured .pg-test-arr{color:rgba(255,255,255,.4)}
+.rv-featured .pg-test-card:hover .pg-test-arr{color:#e8cfa0}
+.pg-test-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:236px;padding:9px 12px;border-radius:10px;background:#101827;color:#f8f5ef;border:1px solid rgba(176,141,87,.42);font-size:.78rem;font-weight:400;line-height:1.42;letter-spacing:0;text-align:left;white-space:normal;box-shadow:0 12px 28px rgba(16,24,39,.24);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,transform .15s ease,visibility .15s;z-index:50}
+.pg-test-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#101827}
+.pg-test-card:hover .pg-test-tip,.pg-test-card:focus-visible .pg-test-tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.pg-test-grid .pg-test-card:nth-child(4n+1) .pg-test-tip{left:0;transform:translateY(4px)}
+.pg-test-grid .pg-test-card:nth-child(4n+1):hover .pg-test-tip,.pg-test-grid .pg-test-card:nth-child(4n+1):focus-visible .pg-test-tip{transform:translateY(0)}
+.pg-test-grid .pg-test-card:nth-child(4n+1) .pg-test-tip::after{left:28px;transform:none}
+.pg-test-grid .pg-test-card:nth-child(4n) .pg-test-tip{left:auto;right:0;transform:translateY(4px)}
+.pg-test-grid .pg-test-card:nth-child(4n):hover .pg-test-tip,.pg-test-grid .pg-test-card:nth-child(4n):focus-visible .pg-test-tip{transform:translateY(0)}
+.pg-test-grid .pg-test-card:nth-child(4n) .pg-test-tip::after{left:auto;right:28px;transform:none}
+@media (max-width:860px){.pg-test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-test-grid .pg-test-card:nth-child(4n+1) .pg-test-tip,.pg-test-grid .pg-test-card:nth-child(4n) .pg-test-tip{left:50%;right:auto;transform:translateX(-50%) translateY(4px)}.pg-test-grid .pg-test-card:nth-child(4n+1):hover .pg-test-tip,.pg-test-grid .pg-test-card:nth-child(4n):hover .pg-test-tip{transform:translateX(-50%) translateY(0)}.pg-test-grid .pg-test-card:nth-child(4n+1) .pg-test-tip::after,.pg-test-grid .pg-test-card:nth-child(4n) .pg-test-tip::after{left:50%;right:auto;transform:translateX(-50%)}}
+@media (max-width:520px){.rv-featured{grid-template-columns:1fr}.pg-test-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pg-test-card{padding:11px 10px;gap:9px;min-height:52px}.pg-test-t{font-size:.83rem}.pg-test-arr{display:none}}
+@media (hover:none){.pg-test-tip{display:none!important}}
+.pg-test-more-btn{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,system-ui,sans-serif;font-weight:600;border-color:rgba(16,24,39,.14);background:#fff;box-shadow:0 1px 3px rgba(16,24,39,.05)}
+.pg-test-more-btn:hover{background:#fffdf8;border-color:var(--gold,#b08d57)}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -3644,7 +3691,7 @@ function build(key, optPool) {
     case "B.theme":
       b = seferOf(+p[2]);
       q.kicker = "Themes"; q.prompt = "What is the main theme?";
-      q.sub = '<span class="heb" dir="rtl">' + esc(b.hebrew) + "</span><br>" + esc(b.translit) + " · " + esc(b.english);
+      q.sub = '<span class="heb" dir="rtl">' + esc(b.hebrew) + "</span><br>" + esc(b.translit);
       q.media = '<img class="big-img" src="' + b.img + '" alt="">';
       opts = shuffle([b].concat(distractSefarim(b.n, 3))).map(function (x) { return { id: x.n, html: '<span style="font-weight:700">' + esc(x.theme) + "</span>" }; });
       q.correct = b.n; q.layout = "list";
@@ -4126,6 +4173,48 @@ var PG_TEST_BLURBS = {
   lightning: "Fast 60-second timed round across what you have learned."
 };
 var rvFilter = "all";
+
+/* Dec 15: Modern unified SVG icons + clean hover-summary quiz tiles */
+function pgTestIconSVG(g) {
+  var P = {
+    "review": "<path d=\"M21 12a9 9 0 1 1-2.64-6.36\"/><path d=\"M21 3v6h-6\"/>",
+    "lightning": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7l1-8z\"/>",
+    "shelf": "<path d=\"M4 19.5V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1z\"/><path d=\"M8 4h4v16H8z\"/><path d=\"M12 6l4-1 3 14-4 1z\"/><path d=\"M3 20h18\"/>",
+    "dorder": "<path d=\"M8 6h12\"/><path d=\"M8 12h12\"/><path d=\"M8 18h12\"/><path d=\"M4 6h.01\"/><path d=\"M4 12h.01\"/><path d=\"M4 18h.01\"/>",
+    "order": "<path d=\"M12 3v18\"/><path d=\"m8 7 4-4 4 4\"/><path d=\"m8 17 4 4 4-4\"/>",
+    "match": "<rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>",
+    "missing": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\" stroke-dasharray=\"3 3\"/><path d=\"M10.5 9.5a1.7 1.7 0 0 1 3.1.9c0 1.2-1.6 1.6-1.6 2.6\"/><path d=\"M12 16.5h.01\"/>",
+    "typeit": "<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"2.5\"/><path d=\"M6.5 9.5h.01M10 9.5h.01M13.5 9.5h.01M17 9.5h.01M7.5 13h9\"/>",
+    "name": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2.5\"/><circle cx=\"8.5\" cy=\"9.5\" r=\"1.5\"/><path d=\"m21 15-4.5-4.5L9 18\"/>",
+    "theme": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>",
+    "hcontents": "<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z\"/><path d=\"M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5z\"/>",
+    "hdrag": "<path d=\"M7 4v16\"/><path d=\"m4 7 3-3 3 3\"/><path d=\"m4 17 3 3 3-3\"/><path d=\"M14 7h6\"/><path d=\"M14 12h6\"/><path d=\"M14 17h6\"/>",
+    "tsort": "<path d=\"M4 6h16\"/><path d=\"M7 12h10\"/><path d=\"M10 18h4\"/>",
+    "hmissing": "<path d=\"M4 7h16\"/><path d=\"M4 12h7\"/><path d=\"M15 12h5\" stroke-dasharray=\"2.5 2.5\"/><path d=\"M4 17h16\"/>",
+    "hfall": "<path d=\"M12 3v14\"/><path d=\"m7 12 5 5 5-5\"/><path d=\"M5 20h14\"/>",
+    "hsort": "<path d=\"m17 4 4 4-4 4\"/><path d=\"M3 8h18\"/><path d=\"m7 20-4-4 4-4\"/><path d=\"M21 16H3\"/>",
+    "hcount": "<path d=\"M9 4 7 20\"/><path d=\"M17 4l-2 16\"/><path d=\"M4 9h16\"/><path d=\"M3 15h16\"/>",
+    "phone": "<rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M10.5 18h3\"/><path d=\"M9 7h.01M12 7h.01M15 7h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01\"/>",
+    "mtype": "<path d=\"M12 4v8\"/><path d=\"M8 8h8\"/><path d=\"M8 18h8\"/>",
+    "mhil": "<circle cx=\"12\" cy=\"12\" r=\"7.5\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/>",
+    "msef": "<path d=\"M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z\"/><path d=\"M9 8h5\"/><path d=\"M9 12h4\"/>",
+    "finder": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.8-3.8\"/>",
+    "mdrag": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"4.5\" rx=\"1.5\"/><rect x=\"4\" y=\"10\" width=\"16\" height=\"4.5\" rx=\"1.5\"/><rect x=\"4\" y=\"16\" width=\"16\" height=\"4.5\" rx=\"1.5\"/>"
+  };
+  var d = P[g.id];
+  if (!d) return esc(g.icon || "✦");
+  return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+}
+function pgTestCardHTML(g, attrName) {
+  var desc = PG_TEST_BLURBS[g.id] || g.intro || "";
+  return '<button type="button" class="pg-test-card" ' + attrName + '="' + g.id + '" aria-label="' + esc(g.title + (desc ? " - " + desc : "")) + '">' +
+    '<span class="pg-test-ic" aria-hidden="true">' + pgTestIconSVG(g) + '</span>' +
+    '<span class="pg-test-t">' + esc(g.title) + '</span>' +
+    '<span class="pg-test-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>' +
+    (desc ? '<span class="pg-test-tip" role="tooltip">' + esc(desc) + '</span>' : '') +
+  '</button>';
+}
+
 function renderReviewPage() {
   var host = $("#reviewHost"); if (!host) return;
   pageTestReturn = null;
@@ -4135,7 +4224,7 @@ function renderReviewPage() {
     { key: "mitzvot", label: "613 Mitzvot", ids: ["mtype", "mhil", "msef", "finder", "mdrag"] }
   ];
   function cardHTML(g) {
-    return '<button type="button" class="pg-test-card" data-rv-game="' + g.id + '"><span class="pg-test-ic" aria-hidden="true">' + g.icon + '</span><span class="pg-test-meta"><span class="pg-test-t">' + esc(g.title) + '</span><span class="pg-test-d">' + esc(PG_TEST_BLURBS[g.id] || g.intro) + '</span></span></button>';
+    return pgTestCardHTML(g, 'data-rv-game');
   }
   function drawHub() {
     pageTestReturn = null;
@@ -4145,9 +4234,9 @@ function renderReviewPage() {
     host.innerHTML =
       '<div class="rv-wrap">' +
         '<div class="rv-head"><h2>Test &amp; Review</h2><p>Commit the 14 Sefarim, 83 Hilchot, and 613 Mitzvot to long-term memory.</p></div>' +
-        '<div class="rv-tabs" role="group" aria-label="Filter drills">' +
+        '<div class="rv-tabs-row"><div class="rv-tabs" role="group" aria-label="Filter drills">' +
           tabDef.map(function (t) { return '<button type="button" class="rv-tab" data-rv-f="' + t[0] + '" aria-pressed="' + (rvFilter === t[0] ? "true" : "false") + '">' + t[1] + '</button>'; }).join("") +
-        '</div>' +
+        '</div></div>' +
         (rvFilter === "all" ? '<div class="rv-sec"><div class="rv-sec-h">Memory &amp; Speed</div><div class="rv-featured">' + featIds.map(cardHTML).join("") + '</div></div>' : '') +
         shownSecs.map(function (sc) {
           var gs = sc.ids.map(function (id) { return GAMES.find(function (g) { return g.id === id; }); }).filter(Boolean);
@@ -4187,7 +4276,7 @@ function renderSectionTestHub(pane, opts) {
       '<div class="pg-test-top"><div class="pg-test-top-l"><button type="button" class="pg-test-back" data-pg-close>‹ ' + esc(backLabel) + '</button></div><h3 class="pg-test-h">' + esc(title) + '</h3></div>' +
       '<p class="pg-test-sub">Two quick light drills for this page.</p>' +
       '<div class="pg-test-grid">' + items.map(function (g) {
-        return '<button type="button" class="pg-test-card" data-pg-game="' + g.id + '"><span class="pg-test-ic" aria-hidden="true">' + g.icon + '</span><span class="pg-test-meta"><span class="pg-test-t">' + esc(g.title) + '</span><span class="pg-test-d">' + esc(PG_TEST_BLURBS[g.id] || g.intro) + '</span></span></button>';
+        return pgTestCardHTML(g, 'data-pg-game');
       }).join("") + '</div>';
     var moreDiv = document.createElement("div");
     moreDiv.className = "pg-test-more";
