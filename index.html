@@ -4998,11 +4998,40 @@ function renderHM(lvl) {
       '<div class="hl-test-row"><button type="button" class="pg-test-btn" data-hl-test aria-pressed="false">Test this page</button></div><div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<button type="button" class="pg-test-btn hl-wheel-test" data-hl-test aria-pressed="false">Test this page</button><div class="sf-card" id="hlCard"></div></div><div class="sf-dots" id="hlDots"></div><div class="pg-test-pane" id="hlTestPane" hidden></div></div>';
   } else {
     var H = HMAP[st.a], c = hmTypeCount(H), cues = CUES[H.a];
-    if (st.fa !== H.a) { st.fa = H.a; st.mzIdx = 0; }
+    if (st.fa !== H.a) { st.fa = H.a; st.mzIdx = 0; st.sefTest = false; }
     /* Nov 20: the three count/filter chips (mitzvot · aseh · lo taaseh) are removed for now — every mitzvah shows */
     st.f = "all"; var mzf = "all";
-    var mzShown = (H.m || []).map(function (m, k) { return { m: m, k: k }; }).filter(function (x) { return mzf === "all" || (mzf === "pos" ? x.m[0] === "+" : x.m[0] === "-"); });
-    var mzAll = !!st.showAll;
+    /* Dec 14: auto-zoom to the whole Sefer when a hilchah has <= 2 mitzvot so Match & Order are real drills */
+    var sefPool = [];
+    hilOfSefer(B.n).forEach(function (hh) {
+      var kws = MZKW[hh.a];
+      if (!kws || !hh.m) return;
+      hh.m.forEach(function (mm, mi) { if (kws[mi]) sefPool.push({ h: hh, a: hh.a, origK: mi, m: mm, kw: kws[mi] }); });
+    });
+    var mzSmall = (H.m || []).length <= 2 && sefPool.length >= 3;
+    var mzSeferZoom = !!(mzSmall && st.sefTest);
+    var mzTestCount = sefPool.length <= 15 ? sefPool.length : 10;
+    var mzTestLabel = mzSmall ? (sefPool.length <= 15 ? "Test all of Sefer " + B.translit + " (" + mzTestCount + ")" : "Test Sefer " + B.translit + " (" + mzTestCount + " cards)") : "Test this page";
+    var mzShown;
+    if (mzSeferZoom) {
+      var picked;
+      if (sefPool.length <= 15) {
+        picked = sefPool.slice();
+      } else {
+        var must = sefPool.filter(function (x) { return x.a === H.a; });
+        var rest = sefPool.filter(function (x) { return x.a !== H.a; });
+        var need = Math.max(0, 10 - must.length);
+        var step = rest.length / Math.max(1, need);
+        var extra = [];
+        for (var ri = 0; ri < need && Math.floor(ri * step) < rest.length; ri++) extra.push(rest[Math.floor(ri * step)]);
+        var keepSet = must.concat(extra);
+        picked = sefPool.filter(function (x) { return keepSet.indexOf(x) >= 0; });
+      }
+      mzShown = picked.map(function (x, idx) { return { m: x.m, k: idx, h: x.h, a: x.a, origK: x.origK, kw: x.kw }; });
+    } else {
+      mzShown = (H.m || []).map(function (m, k) { return { m: m, k: k, h: H, a: H.a, origK: k, kw: (MZKW[H.a] && MZKW[H.a][k]) || "" }; }).filter(function (x) { return mzf === "all" || (mzf === "pos" ? x.m[0] === "+" : x.m[0] === "-"); });
+    }
+    var mzAll = !!st.showAll || mzSeferZoom;
     st.mzIdx = Math.max(0, Math.min(mzShown.length - 1, st.mzIdx || 0));
     /* Nov 23: choose a set of hilchot first; tapping a set sets st.view = "mz"
        and shows that set's mitzvot. Nov 23f: the three steps sit side by side
@@ -5019,12 +5048,12 @@ function renderHM(lvl) {
          from the 613 (counts and the positive/negative split were removed
          at Joshua's request earlier today). */
     } else {
-    html += '<div class="mz-mzpage bk-c' + (B.n % 7) + '">' + langBtn + '<div class="mz-flex"><button type="button" class="mz-back" id="mzBack"><span class="mz-lng-en">&#8249; Back</span><span class="mz-lng-he" lang="he" dir="rtl">&#8250; חזרה</span></button><div class="hm-card"><div class="hm-title" lang="he" dir="rtl">הלכות ' + esc(H.he) + '</div><div class="hm-sub">Hilchot ' + esc(H.tr) + ' · ' + esc(H.en) + '</div>' +
-      (H.n ? '<div class="mz-viewbar">' + (mzAll ? '' : '<span class="mz-pos" id="mzPos" aria-live="polite">' + (st.mzIdx + 1) + ' of ' + mzShown.length + '</span>') + '<span class="mz-viewbar-acts">' + (H.n && MZKW[H.a] ? '<button type="button" class="mz-vbtn mz-test-toggle" id="mzTestToggle" aria-expanded="false">Test this page</button>' : '') + '<button type="button" class="mz-vbtn" id="mzViewBtn" aria-pressed="' + mzAll + '">' + (mzAll ? 'One at a time' : 'Show all cards') + '</button></span></div>' +
-        '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-body"><span class="mz-en-lbl" dir="ltr">' + esc(cap(x.m[2])) + '</span><span class="mzpic-im"><span class="mz-he-mask" aria-hidden="true"></span><img src="' + mzPicURL(H.a, x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
+    html += '<div class="mz-mzpage bk-c' + (B.n % 7) + '">' + langBtn + '<div class="mz-flex' + (mzSeferZoom ? ' mz-panel-open' : '') + '"><button type="button" class="mz-back" id="mzBack"><span class="mz-lng-en">&#8249; Back</span><span class="mz-lng-he" lang="he" dir="rtl">&#8250; חזרה</span></button><div class="hm-card"><div class="hm-title" lang="he" dir="rtl">' + (mzSeferZoom ? esc(B.hebrew) : ('הלכות ' + esc(H.he))) + '</div><div class="hm-sub">' + (mzSeferZoom ? ('Sefer ' + esc(B.translit) + ' · ' + mzShown.length + ' mitzvah cards') : ('Hilchot ' + esc(H.tr) + ' · ' + esc(H.en))) + '</div>' +
+      (H.n ? '<div class="mz-viewbar">' + (mzAll ? '' : '<span class="mz-pos" id="mzPos" aria-live="polite">' + (st.mzIdx + 1) + ' of ' + mzShown.length + '</span>') + '<span class="mz-viewbar-acts">' + (H.n && (MZKW[H.a] || mzSmall) ? '<button type="button" class="mz-vbtn mz-test-toggle' + (mzSeferZoom ? ' on' : '') + '" id="mzTestToggle" aria-expanded="' + (mzSeferZoom ? 'true' : 'false') + '">' + (mzSeferZoom ? 'Done testing' : esc(mzTestLabel)) + '</button>' : '') + (mzSeferZoom ? '' : '<button type="button" class="mz-vbtn" id="mzViewBtn" aria-pressed="' + mzAll + '">' + (mzAll ? 'One at a time' : 'Show all cards') + '</button>') + '</span></div>' +
+        '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-body"><span class="mz-en-lbl" dir="ltr">' + esc(cap(x.m[2])) + '</span><span class="mzpic-im"><span class="mz-he-mask" aria-hidden="true"></span><img src="' + mzPicURL(x.a || H.a, x.origK !== undefined ? x.origK : x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
         ''
         : '<p class="hm-none">' + (H.rab ? "This hilchah has no mitzvah from the 613. Its laws are rabbinic." : "No counted mitzvah in this hilchah.") + '</p>' + (H.d ? '<p class="hm-d">' + esc(H.d) + '</p>' : '')) +
-      '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div><button type="button" class="mz-more-rv" data-go="review">Full 613 Test &amp; Review →</button></aside>' : '') + '</div></div>';
+      '</div>' + (H.n && (MZKW[H.a] || mzSmall) ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div><button type="button" class="mz-more-rv" data-go="review">Full 613 Test &amp; Review →</button></aside>' : '') + '</div></div>';
     }
   }
   if (lvl !== 2) html += '</div>';
@@ -5088,7 +5117,7 @@ function renderHM(lvl) {
         if (mzSel === k) { mzSel = -1; card.classList.remove("on"); if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; } return; }
         mzSel = k;
         $$(".mzpic", host).forEach(function (x) { x.classList.toggle("on", x === card); });
-        if (mzDet) { mzDet.innerHTML = mzDetailHTML(H, k); mzDet.hidden = false; }
+        if (mzDet) { var itD = mzShown[k]; mzDet.innerHTML = mzDetailHTML((itD && itD.h) || H, (itD && itD.origK !== undefined) ? itD.origK : k); mzDet.hidden = false; }
       };
     });
     /* Single view: the arrows either side of the picture step one mitzvah at a
@@ -5114,7 +5143,7 @@ function renderHM(lvl) {
        Matching is by keyword text, so a repeated keyword fits any picture needing it. */
     var mzMT = { on: false, waiting: [], placed: 0, bySelf: 0, total: 0, sel: null };
     var KW = MZKW[H.a] || [];
-    function mzKwTxt(k) { return (S.lang === "en" && H.m && H.m[k] && H.m[k][2]) ? cap(H.m[k][2]) : (KW[k] || ""); }
+    function mzKwTxt(k) { var it = mzShown[k]; if (S.lang === "en" && it && it.m && it.m[2]) return cap(it.m[2]); return (it && it.kw) || KW[k] || ""; }
     window.__mzLangRefresh = function () { if (mzMT.on) { mzPaintChips(); $$(".mzpic.mz-done", host).forEach(function (c) { var k = +c.getAttribute("data-mzk"), cv = c.querySelector(".mz-cover"); if (cv) { var isEnP = S.lang === "en"; cv.textContent = mzKwTxt(k); cv.setAttribute("lang", isEnP ? "en" : "he"); cv.setAttribute("dir", isEnP ? "ltr" : "rtl"); } }); } };
     var mzStatusEl = $("#mzStatus", host);
     function mzStatus(msg) { if (mzStatusEl) mzStatusEl.textContent = msg; }
@@ -5165,17 +5194,22 @@ function renderHM(lvl) {
         document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
       });
     }
-    /* Dec 14: mzTestToggle wiring */
+    /* Dec 14: mzTestToggle wiring (auto-zooms to whole Sefer when hilchah has <= 2 mitzvot) */
     var mzTestToggle = $("#mzTestToggle", host);
     var mzFlexEl = $(".mz-flex", host);
     if (mzTestToggle && mzFlexEl) {
       mzTestToggle.onclick = function () {
+        if (mzSmall) {
+          st.sefTest = !st.sefTest;
+          renderHM(3);
+          return;
+        }
         var opening = !mzFlexEl.classList.contains("mz-panel-open");
         if (opening) {
           mzFlexEl.classList.add("mz-panel-open");
           mzTestToggle.classList.add("on");
           mzTestToggle.setAttribute("aria-expanded", "true");
-          mzTestToggle.textContent = "Close test";
+          mzTestToggle.textContent = "Done testing";
           var pnl = $("#mzPanel", host);
           if (pnl && window.innerWidth <= 620) pnl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         } else {
@@ -5184,7 +5218,7 @@ function renderHM(lvl) {
           mzFlexEl.classList.remove("mz-panel-open");
           mzTestToggle.classList.remove("on");
           mzTestToggle.setAttribute("aria-expanded", "false");
-          mzTestToggle.textContent = "Test this page";
+          mzTestToggle.textContent = mzTestLabel;
         }
       };
     }
