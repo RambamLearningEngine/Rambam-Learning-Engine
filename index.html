@@ -4616,8 +4616,8 @@ function testHilchahNow(a, backPage) { var h = HMAP[a]; if (!h) return; var keys
 
 /* ---------- NEW: Fill the Contents Page — order a sefer's hilchot inside its book ---------- */
 var rcContSef = 3;
-function rcContentsOrder(host) {
-  if (HM[2] && HM[2].s) rcContSef = HM[2].s;
+function rcContentsOrder(host, keepSef) {
+  if (!keepSef && HM[2] && HM[2].s) rcContSef = HM[2].s;
   var hs = hilOfSefer(rcContSef), b = seferOf(rcContSef), first = true, shown = false, selEl = null;
   var picker = '<div style="margin-top:10px"><label class="trans" style="display:block;margin-bottom:6px;font-weight:800">Choose a sefer</label><select id="ctSel" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);width:100%;max-width:360px">' + BOOKS.map(function (x) { return '<option value="' + x.n + '"' + (x.n === rcContSef ? " selected" : "") + ">" + x.n + " · " + esc(x.translit) + " (" + hilOfSefer(x.n).length + " hilchot)</option>"; }).join("") + "</select></div>";
   host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Fill the contents page</h3><p class="trans" style="margin:0">Sefer ' + esc(b.translit) + ' is open at its contents page, but every section is missing. Drag each hilchah into its numbered place — or tap a hilchah, then tap its place.</p>' + picker +
@@ -4626,7 +4626,7 @@ function rcContentsOrder(host) {
     '<div class="ct-pool" id="ctPool">' + rcShuffleNot(hs).map(function (h) { return '<div class="ct-tile" data-a="' + h.a + '" role="button" aria-label="Hilchot ' + esc(h.tr) + '"><span class="rc-he" lang="he" dir="rtl">' + esc(h.he) + '</span><span>' + esc(h.tr) + "</span></div>"; }).join("") + '</div>' +
     '<div class="rc-msg" id="ctMsg" aria-live="polite"></div><div class="row-actions"><button type="button" class="primary" id="ctCheck">Check the contents page</button><button type="button" id="ctShow">Show the contents</button><button type="button" id="ctNew">Shuffle again</button></div></div>';
   var card = $(".card", host), pool = $("#ctPool", host), msg = $("#ctMsg", host);
-  $("#ctSel", host).onchange = function () { rcContSef = +this.value; rcContentsOrder(host); };
+  $("#ctSel", host).onchange = function () { rcContSef = +this.value; rcContentsOrder(host, true); };
   function deselect() { if (selEl) { selEl.classList.remove("sel"); selEl = null; } }
   function clearMarks() { $$(".ct-slot", card).forEach(function (s) { s.classList.remove("ok", "no"); }); msg.innerHTML = ""; }
   function hot(t) { $$(".hot", card).forEach(function (x) { x.classList.remove("hot"); }); if (t) t.classList.add("hot"); }
@@ -4659,7 +4659,7 @@ function rcContentsOrder(host) {
     msg.innerHTML = '<div class="' + (all ? "good" : "bad") + '"><strong>' + (all ? "The contents page is complete — every hilchah in its place." : right + " of " + hs.length + " in the right place.") + "</strong>" + (all ? "" : ' <span class="trans">Move the red ones and check again.</span>') + "</div>";
   };
   $("#ctShow", host).onclick = function () { shown = true; deselect(); hs.forEach(function (h, i) { var t = $('.ct-tile[data-a="' + h.a + '"]', card); if (t) place(t, $$(".ct-slot", card)[i]); }); $$(".ct-slot", card).forEach(function (s) { s.classList.remove("no"); s.classList.add("ok"); }); msg.innerHTML = '<div class="good"><strong>Here is the full contents page.</strong> <span class="trans">Click Shuffle again to try it yourself.</span></div>'; };
-  $("#ctNew", host).onclick = function () { rcContentsOrder(host); };
+  $("#ctNew", host).onclick = function () { rcContentsOrder(host, true); };
 }
 
 /* ---------- NEW: Falling Hilchot — pick your sefarim, catch each hilchah ---------- */
