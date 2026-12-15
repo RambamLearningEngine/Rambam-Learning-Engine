@@ -2983,6 +2983,34 @@ html.lng-en .mz-cover.mz-cover-on {
 .pg-test-more-btn:hover{background:#fffdf8;border-color:var(--gold,#b08d57)}
 </style>
 
+
+<style>/* Dec 15: Real-time Falling Hilchot Arcade Arena */
+.fall-setup-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.fall-hud{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.fall-hud-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fall-streak{background:#fff3d6;border-color:#d4a017;color:#854d0e}
+.fall-pause-btn{padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;background:#fff;border:1px solid var(--line)}
+.fall-arena{position:relative;height:310px;margin:12px 0 10px;border-radius:16px;border:1.5px solid rgba(16,24,39,.14);background:linear-gradient(180deg,#f5f0e4 0%,#fbf9f4 68%,#fef2f2 100%);overflow:hidden;box-shadow:inset 0 2px 10px rgba(16,24,39,.04)}
+.fall-bar{position:absolute;top:0;left:0;right:0;height:5px;background:rgba(16,24,39,.08);z-index:5}
+.fall-bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#0f766e,#b08d57);transition:background .2s}
+.fall-bar-fill.warn{background:linear-gradient(90deg,#dc2626,#ea580c)}
+.fall-danger-line{position:absolute;left:12px;right:12px;bottom:14px;border-top:1.5px dashed rgba(185,28,28,.32);text-align:right;pointer-events:none;z-index:1}
+.fall-danger-line span{position:relative;top:-9px;background:#fef3f2;padding:0 6px;font-size:.66rem;font-weight:800;letter-spacing:.08em;color:rgba(185,28,28,.65)}
+.fall-card.fall-live{position:absolute;top:0;max-width:290px;width:calc(100% - 28px);padding:14px 18px;animation:none;z-index:4;will-change:transform}
+.fall-card.fall-live.warn{border-color:#dc2626;box-shadow:5px 5px 0 #dc2626;background:#fff5f5}
+.fall-pop{position:absolute;transform:translate(-50%,-10px);padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800;pointer-events:none;z-index:10;animation:fallPop .55s ease forwards}
+.fall-pop.good{background:#166534;color:#fff}
+.fall-pop.bad{background:#991b1b;color:#fff}
+@keyframes fallPop{0%{opacity:0;transform:translate(-50%,4px) scale(.9)}25%{opacity:1;transform:translate(-50%,-12px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(.96)}}
+.fall-pause-ov{position:absolute;inset:0;background:rgba(16,24,39,.72);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:1.3rem;font-weight:800;z-index:15}
+.fall-pause-ov[hidden]{display:none!important}
+.fall-bucket{position:relative;transition:transform .12s,box-shadow .12s,filter .12s}
+.fall-bucket:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+.fall-bucket .fb-key{position:absolute;top:6px;left:8px;width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.25);color:#fff;font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.fall-bucket.fb-win{transform:scale(1.04);box-shadow:0 0 0 4px #86efac,3px 3px 0 #1f2a44}
+.fall-bucket.fb-hint{box-shadow:0 0 0 4px #fde047,0 0 18px rgba(250,204,21,.7);filter:brightness(1.12)}
+@media (max-width:560px){.fall-arena{height:270px}.fall-bucket .fb-key{display:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4662,53 +4690,222 @@ function rcContentsOrder(host, keepSef) {
   $("#ctNew", host).onclick = function () { rcContentsOrder(host, true); };
 }
 
-/* ---------- NEW: Falling Hilchot — pick your sefarim, catch each hilchah ---------- */
-var fallSel = null, fallCount = 12;
+/* ---------- NEW: Falling Hilchot — real-time arcade drop game ---------- */
+var fallSel = null, fallCount = 12, fallSpeed = "normal";
 var FALL_COLORS = ["#2f6db5", "#c0392b", "#2e8b57", "#d4a017", "#7b4fa0", "#e07b39", "#1f8a8a"];
+var FALL_SPEEDS = { calm: { label: "Calm", sec: 11.0 }, normal: { label: "Normal", sec: 7.0 }, fast: { label: "Fast", sec: 4.2 } };
 function rcFallSort(host) {
   if (!fallSel) { var s0 = (HM[2] && HM[2].s) || 1; fallSel = [s0, s0 % 14 + 1, (s0 + 1) % 14 + 1].filter(function (v, i, a) { return a.indexOf(v) === i; }); }
-  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Falling Hilchot</h3><p class="trans" style="margin:0">Choose the sefarim you want to be tested on, and how many hilchot fall. Each hilchah drops in from the top — drag it onto its sefer, or just tap the sefer.</p>' +
-    '<p style="margin:14px 0 0"><b>Which sefarim?</b> <span class="trans">(' + fallSel.length + ' chosen — pick at least 2)</span></p><div class="pick-grid">' +
+  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Falling Hilchot</h3><p class="trans" style="margin:0">Choose the sefarim, count, and drop speed. Catch each falling hilchah by tapping its sefer, dragging it down, or pressing keys 1 to ' + Math.min(9, fallSel.length) + ' before it hits the floor.</p>' +
+    '<p style="margin:14px 0 0"><b>Which sefarim?</b> <span class="trans">(' + fallSel.length + ' chosen, pick at least 2)</span></p><div class="pick-grid">' +
     BOOKS.map(function (b) { return '<button type="button" class="pick-chip' + (fallSel.indexOf(b.n) >= 0 ? " on" : "") + '" data-pick="' + b.n + '" aria-pressed="' + (fallSel.indexOf(b.n) >= 0) + '"><span class="pc-n">' + b.n + '</span><span>' + esc(b.translit) + "</span></button>"; }).join("") + '</div>' +
-    '<p style="margin:12px 0 0"><b>How many hilchot?</b></p><div class="rc-opts">' + [8, 12, 20].map(function (n) { return '<button type="button" class="' + (fallCount === n ? "active" : "") + '" data-cnt="' + n + '">' + n + "</button>"; }).join("") + '</div>' +
-    '<div class="row-actions"><button type="button" class="primary" id="fallGo"' + (fallSel.length < 2 ? " disabled" : "") + '>Start — ' + fallCount + ' hilchot from ' + fallSel.length + ' sefarim</button></div></div>';
+    '<div class="fall-setup-row"><div><p style="margin:12px 0 6px"><b>How many hilchot?</b></p><div class="rc-opts">' + [8, 12, 20].map(function (n) { return '<button type="button" class="' + (fallCount === n ? "active" : "") + '" data-cnt="' + n + '">' + n + "</button>"; }).join("") + '</div></div>' +
+    '<div><p style="margin:12px 0 6px"><b>Drop speed</b></p><div class="rc-opts">' + ["calm", "normal", "fast"].map(function (k) { return '<button type="button" class="' + (fallSpeed === k ? "active" : "") + '" data-spd="' + k + '">' + FALL_SPEEDS[k].label + "</button>"; }).join("") + '</div></div></div>' +
+    '<div class="row-actions"><button type="button" class="primary" id="fallGo"' + (fallSel.length < 2 ? " disabled" : "") + '>Start Arcade (' + fallCount + ' hilchot · ' + FALL_SPEEDS[fallSpeed].label + ')</button></div></div>';
   $$("[data-pick]", host).forEach(function (ch) { ch.onclick = function () { var n = +ch.getAttribute("data-pick"), at = fallSel.indexOf(n); if (at >= 0) fallSel.splice(at, 1); else fallSel.push(n); fallSel.sort(function (a, b2) { return a - b2; }); rcFallSort(host); }; });
   $$("[data-cnt]", host).forEach(function (ch) { ch.onclick = function () { fallCount = +ch.getAttribute("data-cnt"); rcFallSort(host); }; });
-  var goBtn = $("#fallGo", host); if (goBtn) goBtn.onclick = function () { fallPlay(host, fallSel.slice(), fallCount); };
+  $$("[data-spd]", host).forEach(function (ch) { ch.onclick = function () { fallSpeed = ch.getAttribute("data-spd"); rcFallSort(host); }; });
+  var goBtn = $("#fallGo", host); if (goBtn) goBtn.onclick = function () { fallPlay(host, fallSel.slice(), fallCount, fallSpeed); };
 }
-function fallPlay(host, books, count) {
+function fallPlay(host, books, count, spdKey) {
   var poolAll = []; books.forEach(function (n) { hilOfSefer(n).forEach(function (h) { poolAll.push(h); }); });
   var queue = shuffle(poolAll).slice(0, Math.min(count, poolAll.length));
   if (queue.length < count) { var extra = shuffle(poolAll); for (var e = 0; queue.length < count && e < extra.length * 2; e++) queue.push(extra[e % extra.length]); }
-  var i = 0, right = 0, busy = false, curH = null;
-  host.innerHTML = '<div class="card" id="fallCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Falling Hilchot</h3><span class="chip" id="fallProg"></span></div><p class="trans" style="margin:4px 0 0">Drag the falling hilchah onto its sefer — or tap the sefer.</p><div class="fall-stage" id="fallStage"></div><div class="fall-buckets" id="fallBuckets">' +
-    books.map(function (n) { var b = seferOf(n); return '<button type="button" class="fall-bucket" data-bucket="' + n + '" style="background:' + FALL_COLORS[n % 7] + '"><span class="fb-he" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="fb-en">' + n + " · " + esc(b.translit) + "</span></button>"; }).join("") + '</div><div class="rc-msg" id="fallMsg" aria-live="polite"></div></div>';
+  var baseSec = (FALL_SPEEDS[spdKey] || FALL_SPEEDS.normal).sec;
+  var i = 0, right = 0, streak = 0, bestStreak = 0, busy = false, paused = false, dragging = false, curH = null;
+  var rafId = 0, lastTs = 0, yPos = 0, maxY = 200, xPct = 50, curDur = baseSec, alive = true;
+  host.innerHTML =
+    '<div class="card" id="fallCard">' +
+      '<div class="fall-hud">' +
+        '<div><h3 style="margin:0">Falling Hilchot</h3><p class="trans" style="margin:2px 0 0;font-size:.82rem">Tap a sefer, drag the card, or press keys 1 to ' + Math.min(9, books.length) + ' before it lands.</p></div>' +
+        '<div class="fall-hud-r">' +
+          '<span class="chip" id="fallProg"></span>' +
+          '<span class="chip fall-streak" id="fallStreak" style="display:none"></span>' +
+          '<button type="button" class="fall-pause-btn" id="fallPause" aria-pressed="false">Pause</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fall-arena" id="fallStage">' +
+        '<div class="fall-bar"><div class="fall-bar-fill" id="fallBarFill"></div></div>' +
+        '<div class="fall-danger-line" aria-hidden="true"><span>CATCH BEFORE FLOOR</span></div>' +
+        '<div class="fall-pause-ov" id="fallPauseOv" hidden><span>Paused</span><button type="button" class="primary" id="fallResume">Resume</button></div>' +
+      '</div>' +
+      '<div class="fall-buckets" id="fallBuckets">' +
+        books.map(function (n, idx) {
+          var b = seferOf(n);
+          var keyHint = idx < 9 ? '<span class="fb-key">' + (idx + 1) + '</span>' : '';
+          return '<button type="button" class="fall-bucket" data-bucket="' + n + '" style="background:' + FALL_COLORS[n % 7] + '">' + keyHint + '<span class="fb-he" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="fb-en">' + n + " · " + esc(b.translit) + "</span></button>";
+        }).join("") +
+      '</div>' +
+      '<div class="rc-msg" id="fallMsg" aria-live="polite"></div>' +
+    '</div>';
   var wrap = $("#fallCard", host), stage = $("#fallStage", host), msg = $("#fallMsg", host), prog = $("#fallProg", host);
-  function render() {
-    busy = false; curH = queue[i];
-    prog.textContent = (i + 1) + " of " + queue.length + " · " + right + " caught";
-    msg.innerHTML = "";
-    stage.innerHTML = '<div class="fall-card" id="fallOne" role="img" aria-label="Hilchot ' + esc(curH.tr) + '"><div class="fc-he" lang="he" dir="rtl">הלכות ' + esc(curH.he) + '</div><div class="fc-en">Hilchot ' + esc(curH.tr) + '</div><div class="fc-drag">Which sefer does this belong to?</div></div>';
-    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = false; bk.classList.remove("hot"); });
-  }
-  function answer(n) {
-    if (busy || !curH) return; busy = true;
-    var ok = curH.s === n; grade("H.sefer." + curH.a, ok); sfx(ok);
-    var cardEl = $("#fallOne", wrap); if (cardEl) cardEl.classList.add(ok ? "good" : "bad");
-    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = true; });
-    if (ok) { right++; addXP(8); msg.innerHTML = '<div class="good"><strong>Caught it.</strong> Hilchot ' + esc(curH.tr) + " belongs to Sefer " + esc(seferOf(curH.s).translit) + ".</div>"; }
-    else msg.innerHTML = '<div class="bad"><strong>Not that sefer.</strong> Hilchot ' + esc(curH.tr) + " belongs to Sefer " + esc(seferOf(curH.s).translit) + ".</div>";
-    setTimeout(function () { i++; if (i >= queue.length) { rcSummary(host, right, queue.length, function () { rcFallSort(host); }); } else render(); }, ok ? 620 : 1250);
-  }
-  $$(".fall-bucket", wrap).forEach(function (bk) { bk.onclick = function () { answer(+bk.getAttribute("data-bucket")); }; });
-  rcDrag(wrap, ".fall-card", {
-    move: function (el, t) { var bk = t && t.closest(".fall-bucket"); $$(".fall-bucket", wrap).forEach(function (x) { x.classList.toggle("hot", x === bk); }); },
-    drop: function (el, t) { var bk = t && t.closest(".fall-bucket"); $$(".fall-bucket", wrap).forEach(function (x) { x.classList.remove("hot"); }); if (bk) answer(+bk.getAttribute("data-bucket")); },
-    tap: function () { }
-  });
-  render();
-}
+  var streakEl = $("#fallStreak", host), barFill = $("#fallBarFill", host), pauseBtn = $("#fallPause", host), pauseOv = $("#fallPauseOv", host);
+  var cardEl = null;
 
+  function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+  function cleanup() { alive = false; stopLoop(); document.removeEventListener("keydown", onKey); }
+  function updateHud() {
+    prog.textContent = (Math.min(i + 1, queue.length)) + " of " + queue.length + " · " + right + " caught";
+    if (streak >= 2) { streakEl.style.display = ""; streakEl.textContent = "🔥 " + streak + " streak"; }
+    else streakEl.style.display = "none";
+  }
+  function setPaused(p) {
+    if (busy || !alive) return;
+    paused = !!p;
+    pauseBtn.textContent = paused ? "Resume" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseOv.hidden = !paused;
+    if (!paused) { lastTs = performance.now(); }
+  }
+  pauseBtn.onclick = function () { setPaused(!paused); };
+  $("#fallResume", wrap).onclick = function () { setPaused(false); };
+
+  function spawn() {
+    if (!alive || !document.body.contains(wrap)) { cleanup(); return; }
+    stopLoop();
+    busy = false; dragging = false; curH = queue[i];
+    updateHud();
+    msg.innerHTML = "";
+    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = false; bk.classList.remove("hot", "fb-win", "fb-hint"); });
+    var old = $("#fallOne", stage); if (old) old.remove();
+    var oldPop = $(".fall-pop", stage); if (oldPop) oldPop.remove();
+
+    // Gentle speed ramp every 4 catches in a streak (up to 25% faster)
+    var ramp = Math.max(0.75, 1 - Math.floor(streak / 4) * 0.06);
+    curDur = baseSec * ramp;
+
+    // Slight horizontal variation inside safe bounds so each drop feels alive
+    xPct = 36 + Math.round(Math.random() * 28);
+    yPos = 8;
+
+    cardEl = document.createElement("div");
+    cardEl.className = "fall-card fall-live";
+    cardEl.id = "fallOne";
+    cardEl.setAttribute("role", "img");
+    cardEl.setAttribute("aria-label", "Hilchot " + curH.tr);
+    cardEl.innerHTML = '<div class="fc-he" lang="he" dir="rtl">הלכות ' + esc(curH.he) + '</div><div class="fc-en">Hilchot ' + esc(curH.tr) + '</div>';
+    cardEl.style.left = xPct + "%";
+    cardEl.style.transform = "translate(-50%, " + yPos + "px)";
+    stage.appendChild(cardEl);
+
+    var stH = stage.clientHeight || 310;
+    var cH = cardEl.offsetHeight || 86;
+    maxY = Math.max(120, stH - cH - 10);
+    barFill.style.width = "100%";
+    barFill.classList.remove("warn");
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(ts) {
+    if (!alive || !document.body.contains(wrap)) { cleanup(); return; }
+    if (busy) return;
+    if (!paused && !dragging && cardEl) {
+      var dt = Math.min(0.08, Math.max(0, (ts - lastTs) / 1000));
+      var pxPerSec = (maxY - 8) / curDur;
+      yPos += pxPerSec * dt;
+      var frac = Math.min(1, Math.max(0, (yPos - 8) / (maxY - 8)));
+      barFill.style.width = ((1 - frac) * 100).toFixed(1) + "%";
+      if (frac >= 0.72) { cardEl.classList.add("warn"); barFill.classList.add("warn"); }
+      if (yPos >= maxY) {
+        yPos = maxY;
+        cardEl.style.transform = "translate(-50%, " + yPos + "px)";
+        answer(null);
+        return;
+      }
+      cardEl.style.transform = "translate(-50%, " + yPos.toFixed(1) + "px)";
+    }
+    lastTs = ts;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function showFloat(txt, isGood) {
+    var pop = document.createElement("div");
+    pop.className = "fall-pop " + (isGood ? "good" : "bad");
+    pop.textContent = txt;
+    pop.style.left = xPct + "%";
+    pop.style.top = Math.max(18, Math.min(maxY, yPos)) + "px";
+    stage.appendChild(pop);
+  }
+
+  function answer(n) {
+    if (busy || !curH || !alive) return;
+    busy = true; paused = false; pauseOv.hidden = true; stopLoop();
+    var ok = (n !== null && curH.s === n);
+    grade("H.sefer." + curH.a, ok); sfx(ok);
+    $$(".fall-bucket", wrap).forEach(function (bk) {
+      bk.disabled = true;
+      var bn = +bk.getAttribute("data-bucket");
+      if (ok && bn === n) bk.classList.add("fb-win");
+      if (!ok && bn === curH.s) bk.classList.add("fb-hint");
+    });
+    if (cardEl) {
+      cardEl.classList.remove("warn");
+      cardEl.classList.add(ok ? "good" : "bad");
+      if (ok) {
+        var winBk = wrap.querySelector('.fall-bucket[data-bucket="' + n + '"]');
+        if (winBk) {
+          var sr = stage.getBoundingClientRect(), br = winBk.getBoundingClientRect();
+          var targetX = ((br.left + br.width / 2 - sr.left) / (sr.width || 1)) * 100;
+          cardEl.style.transition = "transform .26s cubic-bezier(.2,.9,.3,1), left .26s ease, opacity .26s ease";
+          cardEl.style.left = Math.max(15, Math.min(85, targetX)) + "%";
+          cardEl.style.transform = "translate(-50%, " + (maxY + 42) + "px) scale(.78)";
+          cardEl.style.opacity = "0";
+        }
+      }
+    }
+    if (ok) {
+      right++; streak++; if (streak > bestStreak) bestStreak = streak;
+      addXP(8);
+      var fastBonus = (yPos < maxY * 0.45);
+      showFloat(fastBonus ? "Quick catch! +8 XP" : "Caught! +8 XP", true);
+      msg.innerHTML = '<div class="good"><strong>Caught it!</strong> Hilchot ' + esc(curH.tr) + " belongs to Sefer " + esc(seferOf(curH.s).translit) + ".</div>";
+    } else {
+      streak = 0;
+      var why = n === null ? "Hit the floor!" : "Not that sefer.";
+      showFloat(n === null ? "Missed!" : "Wrong sefer", false);
+      msg.innerHTML = '<div class="bad"><strong>' + why + "</strong> Hilchot " + esc(curH.tr) + " belongs to Sefer " + esc(seferOf(curH.s).translit) + ".</div>";
+    }
+    updateHud();
+    setTimeout(function () {
+      if (!alive || !document.body.contains(wrap)) { cleanup(); return; }
+      i++;
+      if (i >= queue.length) {
+        cleanup();
+        rcSummary(host, right, queue.length, function () { rcFallSort(host); });
+      } else {
+        spawn();
+      }
+    }, ok ? 520 : 1250);
+  }
+
+  function onKey(e) {
+    if (!alive || !document.body.contains(wrap)) { cleanup(); return; }
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+    if (e.code === "Space") { e.preventDefault(); setPaused(!paused); return; }
+    if (paused || busy) return;
+    var k = parseInt(e.key, 10);
+    if (k >= 1 && k <= Math.min(9, books.length)) {
+      e.preventDefault();
+      answer(books[k - 1]);
+    }
+  }
+  document.addEventListener("keydown", onKey);
+
+  $$(".fall-bucket", wrap).forEach(function (bk) { bk.onclick = function () { if (!paused) answer(+bk.getAttribute("data-bucket")); }; });
+  rcDrag(wrap, ".fall-card", {
+    start: function () { dragging = true; },
+    move: function (el, t) { var bk = t && t.closest(".fall-bucket"); $$(".fall-bucket", wrap).forEach(function (x) { x.classList.toggle("hot", x === bk); }); },
+    drop: function (el, t) {
+      dragging = false; lastTs = performance.now();
+      var bk = t && t.closest(".fall-bucket");
+      $$(".fall-bucket", wrap).forEach(function (x) { x.classList.remove("hot"); });
+      if (bk && !paused) answer(+bk.getAttribute("data-bucket"));
+    },
+    tap: function () { dragging = false; lastTs = performance.now(); }
+  });
+  spawn();
+}
 window.RLE_T = { go: function (p) { go(p); }, test: function (l) { openTest(l); }, cur: function () { return current; }, openGame: function (id) { openGame(id); }, games: function (g) { go("home"); homeTab("games"); gamesSel = g; renderGames(); }, typeOk: function (t, v) { return rcTypeOk(BOOKS.filter(function (b) { return b.translit === t; })[0], v); }, books: function () { return BOOKS; }, nL: function () { return Object.keys(S.L).length; } };
 /* ================= v2.1: calm learning flow ================= */
 var LEVEL_PAGE = { books: 1, hilchot: 2, mitzvot: 3 };
