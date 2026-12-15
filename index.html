@@ -2917,6 +2917,25 @@ html.lng-en .mz-cover.mz-cover-on {
 .pg-test-d{display:block;font-size:.83rem;line-height:1.38;color:var(--muted,#6b7280)}
 .hl-wheel-test{margin:0 auto 8px}
 </style>
+<style>/* Dec 14: Dedicated Test & Review section (#page-review) + light 2-drill balance */
+.pg-test-more{margin:16px auto 0;text-align:center}
+.pg-test-more-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid rgba(176,141,87,.42);background:#faf6ee;color:var(--ink,#1a1d24);font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .15s}
+.pg-test-more-btn:hover{background:#fff3d6;border-color:var(--gold,#b08d57)}
+.mz-more-rv{margin-top:8px;width:100%;padding:8px 10px;border-radius:10px;border:1px dashed rgba(176,141,87,.5);background:#faf6ee;color:var(--ink,#1a1d24);font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;text-align:center}
+.mz-more-rv:hover{background:#fff3d6;border-color:var(--gold,#b08d57)}
+.rv-wrap{max-width:820px;margin:0 auto 32px;padding:4px 8px}
+.rv-head{text-align:center;margin:0 auto 16px}
+.rv-head h2{margin:0 0 4px;font-size:1.35rem;font-weight:800;color:var(--ink,#1a1d24)}
+.rv-head p{margin:0;font-size:.92rem;color:var(--muted,#6b7280)}
+.rv-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 18px}
+.rv-tab{padding:8px 16px;border-radius:999px;border:1px solid rgba(176,141,87,.45);background:#fff;color:var(--ink,#1a1d24);font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .15s}
+.rv-tab:hover{background:#fff8ea;border-color:var(--gold,#b08d57)}
+.rv-tab[aria-pressed="true"]{background:#1a1d24;color:#fff;border-color:#1a1d24}
+.rv-sec{margin:0 0 22px}
+.rv-sec-h{font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#b08d57);margin:0 0 10px 4px}
+.rv-featured{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:20px}
+.rv-featured .pg-test-card{background:#fffdf7;border-color:rgba(176,141,87,.55)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2957,6 +2976,7 @@ html.lng-en .mz-cover.mz-cover-on {
         <button class="level-sm" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button>
         <button class="level-sm" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button>
         <button class="level-sm" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button>
+        <button class="level-sm" type="button" data-go="review"><span class="ls-num">✓</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבחן</span><b>Test &amp; Review</b></span></button>
       </div>
       <div id="homeAcct"><div class="gate-card"><button type="button" class="primary" id="btnHomeSignIn">Sign in</button><button type="button" id="btnHomeGuest">Skip</button></div><div id="homeAcctSlot" hidden></div></div>
       
@@ -2983,7 +3003,7 @@ html.lng-en .mz-cover.mz-cover-on {
   </div>
 
   <!-- LEVELS -->
-  <div id="page-intro" class="page"><div class="intro-page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button></div></div><div class="intro-list"><details class="mt-about intro-sec"><summary>What is the Mishneh Torah?</summary><div class="mt-about-body">
+  <div id="page-intro" class="page"><div class="intro-page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button><button class="level-sm in-go" type="button" data-go="review"><span class="ls-num">✓</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבחן</span><b>Test &amp; Review</b></span></button></div></div><div class="intro-list"><details class="mt-about intro-sec"><summary>What is the Mishneh Torah?</summary><div class="mt-about-body">
       <p>The Mishneh Torah (<span lang="he" dir="rtl">משנה תורה</span>) is the Rambam's complete code of Jewish law, written around 1180.</p>
       <p>It covers all of halacha in clear Hebrew, arranged in <b>14 books</b>, <b>83 topics</b> and all <b>613 commandments</b>.</p>
       <p>This app takes you through it step by step.</p>
@@ -3007,9 +3027,10 @@ html.lng-en .mz-cover.mz-cover-on {
       <p class="lt-cite">Chofetz Chaim, Ma'amar Toras HaBayis, chapter 2</p>
       <p><a href="#" data-lt-info style="color:var(--gold,#b08d57);font-weight:600">See your learning time →</a></p>
     </div></details><details class="mt-about intro-sec"><summary>How it works</summary><div class="mt-about-body"><p>Three steps, one at a time: the <b>14 Sefarim</b>, then the <b>83 Hilchot</b>, then the <b>613 Mitzvot</b>.</p><p>Master each step through interactive learning tools.</p><p>Achieve mastery in only a few minutes a day.</p></div></details></div></div></div>
-  <div id="page-books" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button></div></div><div class="level-page" id="lvl1"></div></div>
-  <div id="page-hilchot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button></div></div><div class="level-page" id="lvl2"></div></div>
-  <div id="page-mitzvot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b><span class="trans">You are here</span></span></button></div></div><div class="level-page" id="lvl3"></div></div>
+  <div id="page-books" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button><button class="level-sm in-go" type="button" data-go="review"><span class="ls-num">✓</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבחן</span><b>Test &amp; Review</b></span></button></div></div><div class="level-page" id="lvl1"></div></div>
+  <div id="page-hilchot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button><button class="level-sm in-go" type="button" data-go="review"><span class="ls-num">✓</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבחן</span><b>Test &amp; Review</b></span></button></div></div><div class="level-page" id="lvl2"></div></div>
+  <div id="page-mitzvot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b><span class="trans">You are here</span></span></button><button class="level-sm in-go" type="button" data-go="review"><span class="ls-num">✓</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבחן</span><b>Test &amp; Review</b></span></button></div></div><div class="level-page" id="lvl3"></div></div>
+  <div id="page-review" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבוא</span><b>Intro</b></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">ספרים</span><b>Books</b></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">הלכות</span><b>Topics</b></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מצוות</span><b>Commandments</b></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">✓</span><span class="ls-txt"><span class="he-word" lang="he" dir="rtl">מבחן</span><b>Test &amp; Review</b><span class="trans">You are here</span></span></button></div></div><div id="reviewHost"></div></div>
 
   <!-- LEARN (a bite) -->
   <div id="page-learn" class="page"><div id="learnHost"></div></div>
@@ -3435,7 +3456,7 @@ function celebrate(title, sub) {
 }
 
 /* ---------- navigation ---------- */
-var TITLES = { home: "Rambam Learning Engine", intro: "Intro", books: "", hilchot: "", mitzvot: "", quiz: "Practice", lightning: "Lightning Round", learn: "Learning", play: "Games", browse: "Cards", goal: "Daily goal" };
+var TITLES = { home: "Rambam Learning Engine", intro: "Intro", books: "", hilchot: "", mitzvot: "", review: "Test & Review", quiz: "Practice", lightning: "Lightning Round", learn: "Learning", play: "Games", browse: "Cards", goal: "Daily goal" };
 var current = "home";
 /* Nov 30g: roll the top section strip (.in-nav) so the current section's
    box sits in the centre. End spacers (inserted once per strip) give the
@@ -3565,6 +3586,7 @@ function go(page, backTo) {
   $("#sbTitle").textContent = LEVEL_PAGE[page] ? LVL_HE[LEVEL_PAGE[page]] + " · " + LVL_EN[LEVEL_PAGE[page]] : (TITLES[page] || "");
   if (page === "home") { renderHome(); homeLvBtn = null; homeLvAnchor = null; $$("#page-home .levels-sm .level-sm").forEach(function (b) { b.classList.remove("lv-on"); }); homeRest(false); }
   if (page === "lightning") renderLightStart();
+  if (page === "review") renderReviewPage();
   if (LEVEL_PAGE[page]) renderLevel(LEVEL_PAGE[page]);
   centerInNav(true);
   window.scrollTo(0, 0);
@@ -4093,8 +4115,64 @@ var PG_TEST_BLURBS = {
   hfall: "Hilchot drop from above. Drag each one onto its sefer.",
   hsort: "Quick quiz: pick which sefer each hilchah lives in.",
   hcount: "Guess how many mitzvot each hilchah counts.",
-  phone: "Drill how many hilchot are in each sefer."
+  phone: "Drill how many hilchot are in each sefer.",
+  order: "Drag each sefer into its numbered space, 1 to 14.",
+  mtype: "Read a mitzvah and decide: Aseh (do) or Lo Taaseh (don't).",
+  mhil: "Read a mitzvah and pick the hilchah that counts it.",
+  msef: "Read a mitzvah and pick which of the 14 sefarim holds it.",
+  finder: "Spot a mitzvah from the Rambam's list and locate its home.",
+  mdrag: "Put a run of mitzvot back into the Rambam's order.",
+  review: "Spaced repetition: questions you missed come back first.",
+  lightning: "Fast 60-second timed round across what you have learned."
 };
+var rvFilter = "all";
+function renderReviewPage() {
+  var host = $("#reviewHost"); if (!host) return;
+  pageTestReturn = null;
+  var sections = [
+    { key: "sefarim", label: "14 Sefarim", ids: ["shelf", "dorder", "order", "match", "missing", "typeit", "name", "theme"] },
+    { key: "hilchot", label: "83 Hilchot", ids: ["hcontents", "hdrag", "tsort", "hmissing", "hfall", "hsort", "hcount", "phone"] },
+    { key: "mitzvot", label: "613 Mitzvot", ids: ["mtype", "mhil", "msef", "finder", "mdrag"] }
+  ];
+  function cardHTML(g) {
+    return '<button type="button" class="pg-test-card" data-rv-game="' + g.id + '"><span class="pg-test-ic" aria-hidden="true">' + g.icon + '</span><span class="pg-test-meta"><span class="pg-test-t">' + esc(g.title) + '</span><span class="pg-test-d">' + esc(PG_TEST_BLURBS[g.id] || g.intro) + '</span></span></button>';
+  }
+  function drawHub() {
+    pageTestReturn = null;
+    var tabDef = [["all", "All"], ["sefarim", "Sefarim (14)"], ["hilchot", "Hilchot (83)"], ["mitzvot", "Mitzvot (613)"]];
+    var featIds = ["review", "lightning"].map(function (id) { return GAMES.find(function (g) { return g.id === id; }); }).filter(Boolean);
+    var shownSecs = sections.filter(function (sc) { return rvFilter === "all" || rvFilter === sc.key; });
+    host.innerHTML =
+      '<div class="rv-wrap">' +
+        '<div class="rv-head"><h2>Test &amp; Review</h2><p>Commit the 14 Sefarim, 83 Hilchot, and 613 Mitzvot to long-term memory.</p></div>' +
+        '<div class="rv-tabs" role="group" aria-label="Filter drills">' +
+          tabDef.map(function (t) { return '<button type="button" class="rv-tab" data-rv-f="' + t[0] + '" aria-pressed="' + (rvFilter === t[0] ? "true" : "false") + '">' + t[1] + '</button>'; }).join("") +
+        '</div>' +
+        (rvFilter === "all" ? '<div class="rv-sec"><div class="rv-sec-h">Memory &amp; Speed</div><div class="rv-featured">' + featIds.map(cardHTML).join("") + '</div></div>' : '') +
+        shownSecs.map(function (sc) {
+          var gs = sc.ids.map(function (id) { return GAMES.find(function (g) { return g.id === id; }); }).filter(Boolean);
+          return '<div class="rv-sec"><div class="rv-sec-h">' + sc.label + '</div><div class="pg-test-grid">' + gs.map(cardHTML).join("") + '</div></div>';
+        }).join("") +
+      '</div>';
+    $$("[data-rv-f]", host).forEach(function (b) {
+      b.onclick = function () { rvFilter = b.dataset.rvF; drawHub(); };
+    });
+    $$("[data-rv-game]", host).forEach(function (b) {
+      b.onclick = function () {
+        var id = b.dataset.rvGame;
+        if (id === "lightning") { go("lightning", "review"); return; }
+        var g = GAMES.find(function (x) { return x.id === id; });
+        if (!g || !g.run) return;
+        host.innerHTML =
+          '<div class="rv-wrap"><div class="pg-test-top"><div class="pg-test-top-l"><button type="button" class="pg-test-back" data-rv-back>‹ All Test &amp; Review drills</button></div><h3 class="pg-test-h">' + esc(g.title) + '</h3></div><div id="rvGameBody"></div></div>';
+        $("[data-rv-back]", host).onclick = drawHub;
+        pageTestReturn = drawHub;
+        g.run($("#rvGameBody", host));
+      };
+    });
+  }
+  drawHub();
+}
 function renderSectionTestHub(pane, opts) {
   if (!pane) return;
   var title = opts.title || "Test this page";
@@ -4107,10 +4185,15 @@ function renderSectionTestHub(pane, opts) {
     var items = ids.map(function (id) { return GAMES.find(function (g) { return g.id === id; }); }).filter(Boolean);
     pane.innerHTML =
       '<div class="pg-test-top"><div class="pg-test-top-l"><button type="button" class="pg-test-back" data-pg-close>‹ ' + esc(backLabel) + '</button></div><h3 class="pg-test-h">' + esc(title) + '</h3></div>' +
-      '<p class="pg-test-sub">Pick any quick test below. When you finish, you come right back here.</p>' +
+      '<p class="pg-test-sub">Two quick light drills for this page.</p>' +
       '<div class="pg-test-grid">' + items.map(function (g) {
         return '<button type="button" class="pg-test-card" data-pg-game="' + g.id + '"><span class="pg-test-ic" aria-hidden="true">' + g.icon + '</span><span class="pg-test-meta"><span class="pg-test-t">' + esc(g.title) + '</span><span class="pg-test-d">' + esc(PG_TEST_BLURBS[g.id] || g.intro) + '</span></span></button>';
       }).join("") + '</div>';
+    var moreDiv = document.createElement("div");
+    moreDiv.className = "pg-test-more";
+    moreDiv.innerHTML = '<button type="button" class="pg-test-more-btn" data-go-review>Want deeper practice? Open Test &amp; Review →</button>';
+    pane.appendChild(moreDiv);
+    moreDiv.querySelector("[data-go-review]").onclick = function () { pageTestReturn = null; go("review"); };
     var closeBtn = $("[data-pg-close]", pane);
     if (closeBtn) closeBtn.onclick = function () { pageTestReturn = null; onClose(); };
     $$("[data-pg-game]", pane).forEach(function (btn) {
@@ -4855,7 +4938,7 @@ function hlWheelWire(host, st) {
       title: "Test yourself: 83 Hilchot",
       shortName: "Hilchot tests",
       backLabel: "Back to Hilchot",
-      ids: ["hcontents", "hdrag", "tsort", "hmissing", "hfall", "hsort", "hcount", "phone"],
+      ids: ["hcontents", "tsort"],
       onBeforeRun: function () {
         var curSef = (st && st.s) || 1;
         rcHSef = curSef;
@@ -4941,7 +5024,7 @@ function renderHM(lvl) {
         '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-body"><span class="mz-en-lbl" dir="ltr">' + esc(cap(x.m[2])) + '</span><span class="mzpic-im"><span class="mz-he-mask" aria-hidden="true"></span><img src="' + mzPicURL(H.a, x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
         ''
         : '<p class="hm-none">' + (H.rab ? "This hilchah has no mitzvah from the 613. Its laws are rabbinic." : "No counted mitzvah in this hilchah.") + '</p>' + (H.d ? '<p class="hm-d">' + esc(H.d) + '</p>' : '')) +
-      '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div></aside>' : '') + '</div></div>';
+      '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Pick a quick drill for this hilchah.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div><button type="button" class="mz-more-rv" data-go="review">Full 613 Test &amp; Review →</button></aside>' : '') + '</div></div>';
     }
   }
   if (lvl !== 2) html += '</div>';
@@ -5474,7 +5557,7 @@ function renderLevel(lvl) {
           title: "Test yourself: 14 Sefarim",
           shortName: "Sefarim tests",
           backLabel: "Back to Sefarim",
-          ids: ["shelf", "dorder", "match", "missing", "typeit", "name", "number", "theme"],
+          ids: ["shelf", "match"],
           onClose: function () {
             sfTestPane.hidden = true;
             sfTestPane.innerHTML = "";
