@@ -2891,6 +2891,32 @@ html.lng-en .mz-cover.mz-cover-on {
   color: #fff !important;
 }
 </style>
+<style>/* Dec 14: Clean inline "Test this page" hub for Sefarim & Hilchot (matches Mitzvot style) */
+.sf-showall-row,#sfAllHost .sf-listback{gap:10px;flex-wrap:wrap;align-items:center}
+#sfAllHost .sf-listback{justify-content:space-between}
+.hl-test-row{display:flex;justify-content:center;margin:14px auto 8px;max-width:560px}
+#hlDetail.hl-pop .hl-test-row,#hlDetail.hl-testing .hl-test-row,#hlDetail.hl-testing #hlShelf,#hlDetail.hl-testing #hlWheel,#hlDetail.hl-testing #hlDots{display:none!important}
+.pg-test-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(176,141,87,.55);background:#fff;color:var(--ink,#1a1d24);font-family:inherit;font-weight:700;font-size:.9rem;line-height:1.1;cursor:pointer;box-shadow:0 1px 4px rgba(17,24,39,.05);transition:background .15s,border-color .15s,transform .15s}
+.pg-test-btn:hover{background:#fff8ea;border-color:var(--gold,#b08d57);transform:translateY(-1px)}
+.pg-test-btn[aria-pressed="true"]{background:#1a1d24;color:#fff;border-color:#1a1d24}
+.pg-test-pane{max-width:740px;margin:4px auto 24px;padding:0 6px;animation:fadeIn .22s ease}
+.pg-test-pane[hidden]{display:none!important}
+.pg-test-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 auto 14px}
+.pg-test-top-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pg-test-back{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;border:1px solid rgba(176,141,87,.45);background:#fff;color:var(--ink,#1a1d24);font-family:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+.pg-test-back:hover{background:#fff8ea;border-color:var(--gold,#b08d57)}
+.pg-test-back[hidden]{display:none!important}
+.pg-test-h{margin:0;font-size:1.08rem;font-weight:800;color:var(--ink,#1a1d24)}
+.pg-test-sub{margin:0 0 14px;color:var(--muted,#6b7280);font-size:.9rem;text-align:center}
+.pg-test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pg-test-card{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1px solid rgba(176,141,87,.38);background:#fff;color:var(--ink,#1a1d24);font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(17,24,39,.04);transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.pg-test-card:hover{border-color:var(--gold,#b08d57);background:#fffdf7;transform:translateY(-2px);box-shadow:0 6px 16px rgba(17,24,39,.08)}
+.pg-test-ic{flex:0 0 36px;height:36px;border-radius:10px;background:#faf5eb;border:1px solid rgba(176,141,87,.32);display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800;color:var(--ink,#1a1d24)}
+.pg-test-meta{flex:1;min-width:0}
+.pg-test-t{display:block;font-weight:800;font-size:.98rem;margin:0 0 3px;color:var(--ink,#1a1d24)}
+.pg-test-d{display:block;font-size:.83rem;line-height:1.38;color:var(--muted,#6b7280)}
+.hl-wheel-test{margin:0 auto 8px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -3523,6 +3549,7 @@ initHomeLevels();
 var homeLvRzT = null;
 window.addEventListener("resize", function () { clearTimeout(homeLvRzT); homeLvRzT = setTimeout(function () { if (current !== "home") return; if (homeLvBtn) centerHomeBtn(homeLvBtn, false); else homeRest(false); }, 120); });
 function go(page, backTo) {
+  pageTestReturn = null;
   if (!document.getElementById("page-" + page)) page = "home"; /* e.g. the removed Test Yourself page: stale routes land on Home instead of breaking */
   if (page === "test" && !backTo) backTo = LEVEL_INFO[testLvl].page;
   if (lightTimer && page !== "lightning") stopLightning(true);
@@ -4047,7 +4074,62 @@ function rcSeferHTML(b, show) {
   return (show !== "names" ? '<img src="' + b.img + '" alt="">' : "") + (show !== "pics" ? (show === "names" ? '<span class="rc-he">' + esc(b.shortHebrew) + "</span>" : "") + "<span>" + esc(b.translit) + "</span>" : "");
 }
 var gameFrom = "home";
-function rcDone() { if (gameFrom && gameFrom !== "home") { go(gameFrom); return; } go("home"); homeTab("games"); }
+var pageTestReturn = null;
+function rcDone() { if (typeof pageTestReturn === "function") { var fn = pageTestReturn; fn(); return; } if (gameFrom && gameFrom !== "home") { go(gameFrom); return; } go("home"); homeTab("games"); }
+/* Dec 14: shared inline Test this page hub for Sefarim (lvl 1) and Hilchot (lvl 2) */
+var PG_TEST_BLURBS = {
+  shelf: "Drag the 14 sefarim back into order on the bookshelf.",
+  dorder: "Put the 14 sefarim in vertical order (pics, names, or both).",
+  match: "Pair six sefer pictures with their names.",
+  missing: "Five sefarim in a row with one blank. Pick the missing sefer.",
+  typeit: "See a sefer picture and type its name from memory.",
+  name: "See a sefer picture and choose its name.",
+  number: "Match each sefer to its number, 1 to 14.",
+  theme: "Match each sefer to the laws it covers.",
+  hcontents: "Drag a sefer's hilchot into its open Table of Contents.",
+  hdrag: "Drag one sefer's hilchot back into the Rambam's order.",
+  tsort: "Drag each hilchah into the sefer it belongs to.",
+  hmissing: "A run of hilchot with one blank. Pick the missing one.",
+  hfall: "Hilchot drop from above. Drag each one onto its sefer.",
+  hsort: "Quick quiz: pick which sefer each hilchah lives in.",
+  hcount: "Guess how many mitzvot each hilchah counts.",
+  phone: "Drill how many hilchot are in each sefer."
+};
+function renderSectionTestHub(pane, opts) {
+  if (!pane) return;
+  var title = opts.title || "Test this page";
+  var backLabel = opts.backLabel || "Back";
+  var ids = opts.ids || [];
+  var onClose = opts.onClose || function () {};
+  var onBeforeRun = opts.onBeforeRun || function () {};
+  function showHub() {
+    pageTestReturn = null;
+    var items = ids.map(function (id) { return GAMES.find(function (g) { return g.id === id; }); }).filter(Boolean);
+    pane.innerHTML =
+      '<div class="pg-test-top"><div class="pg-test-top-l"><button type="button" class="pg-test-back" data-pg-close>‹ ' + esc(backLabel) + '</button></div><h3 class="pg-test-h">' + esc(title) + '</h3></div>' +
+      '<p class="pg-test-sub">Pick any quick test below. When you finish, you come right back here.</p>' +
+      '<div class="pg-test-grid">' + items.map(function (g) {
+        return '<button type="button" class="pg-test-card" data-pg-game="' + g.id + '"><span class="pg-test-ic" aria-hidden="true">' + g.icon + '</span><span class="pg-test-meta"><span class="pg-test-t">' + esc(g.title) + '</span><span class="pg-test-d">' + esc(PG_TEST_BLURBS[g.id] || g.intro) + '</span></span></button>';
+      }).join("") + '</div>';
+    var closeBtn = $("[data-pg-close]", pane);
+    if (closeBtn) closeBtn.onclick = function () { pageTestReturn = null; onClose(); };
+    $$("[data-pg-game]", pane).forEach(function (btn) {
+      btn.onclick = function () {
+        var g = GAMES.find(function (x) { return x.id === btn.dataset.pgGame; });
+        if (!g || !g.run) return;
+        onBeforeRun(g);
+        pane.innerHTML =
+          '<div class="pg-test-top"><div class="pg-test-top-l"><button type="button" class="pg-test-back" data-pg-hub>‹ All ' + esc(opts.shortName || "tests") + '</button><button type="button" class="pg-test-back" data-pg-close>‹ ' + esc(backLabel) + '</button></div><h3 class="pg-test-h">' + esc(g.title) + '</h3></div>' +
+          '<div class="pg-test-body" id="pgTestBody"></div>';
+        $("[data-pg-hub]", pane).onclick = showHub;
+        $("[data-pg-close]", pane).onclick = function () { pageTestReturn = null; onClose(); };
+        pageTestReturn = showHub;
+        g.run($("#pgTestBody", pane));
+      };
+    });
+  }
+  showHub();
+}
 var RC_FIRST = { 1: ["fill", "shelf", "dorder", "missing", "typeit"], 2: ["tsort", "hdrag", "hmissing"], 3: ["mdrag"] }, RC_GROUP = { 1: "Sefarim", 2: "Hilchot", 3: "Mitzvot" };
 function shelfGameRender(host) {
   host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Bookshelf</h3><p class="trans" style="margin:0 0 10px">The 14 sefarim are mixed up on the shelf. Drag them back into order, 1 on the right to 14 on the left, then click Check.</p><div class="sf-case" id="shGame"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="Sefer"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-game"><span class="sh-msg"></span><span class="sh-btns"><button type="button" class="sh-check">Check</button><button type="button" class="sh-shuf">Shuffle again</button></span></div></div></div>';
@@ -4683,13 +4765,27 @@ function hmTypeCount(h) { var p = 0, g = 0; (h.m || []).forEach(function (m) { i
 function mzPicURL(a, k) { var p = String(a).split("."), i = String(k + 1); if (i.length < 2) i = "0" + i; return "assets/mitzvot/mz-" + p[0] + "-" + p[1] + "-" + i + ".jpg"; }
 /* Short Hebrew keyword printed at the top of each mitzvah memory picture, by hilchah
    ("sefer.hilchah") and the mitzvah's 0-based position in that hilchah — the pieces
-   of the in-page matching test. Only Sefer HaMadda (sefer 1) has keyword data so far. */
+   of the in-page matching test. Sefarim 1 (Madda), 2 (Ahavah), and 3 (Zmanim) have keyword data. */
 var MZKW = {
   "1.1": ["אנכי ה׳", "לא יהיה", "ייחוד ה׳", "אהבת ה׳", "יראת ה׳", "קידוש ה׳", "חילול ה׳", "לא תעשון", "תשמעון", "לא תנסו"],
   "1.2": ["להדמות", "להדבק", "לאהוב", "לאהוב הגר", "לא תשנא", "להוכיח", "לא תלבין", "לא תענה", "לא תלך רכיל", "לא תקום", "לא תטור"],
   "1.3": ["ללמוד תורה", "לכבד"],
   "1.4": ["לא תפנה", "לא תתורו", "לא תגדף", "לא תעבד", "לא תשתחוה", "לא תעשה פסל", "לא תעשה לאחרים", "לא תעשה צורות", "לא תדיח", "שרוף", "לא תבנה", "לא תהנה", "לא תסית", "לא תאהב", "לא תעזוב שנאתו", "לא תציל", "לא תלמד זכות", "לא תמנע", "לא תתנבא", "לא תשמע", "לא תתנבא בשקר", "לא תגור", "לא תשבע", "לא תשאל אוב", "לא תשאל ידעוני", "לא תעביר", "לא תקים מצבה", "לא תשתחוה", "לא תטע אשרה", "אבד תאבדון", "לא תהנה", "לא תחמוד", "לא תכרת ברית", "לא תחון", "לא ישבו", "לא תדמה", "לא תנחש", "לא תקסום", "לא תעונן", "לא תחבור", "לא תדרוש", "באוב", "ידעוני", "לא תכשף", "לא תקיף", "לא תשחית", "לא ילבש", "לא תלבש", "לא תכתבו", "לא תתגדדו", "קרחה"],
-  "1.5": ["תשובה"]
+  "1.5": ["תשובה"],
+  "2.1": ["קריאת שמע"],
+  "2.2": ["תפילה", "ברכת כהנים"],
+  "2.3": ["תפילין של ראש", "תפילין של יד", "מזוזה", "ספר תורה", "ספר תורה למלך"],
+  "2.4": ["ציצית"],
+  "2.5": ["ברכת המזון"],
+  "2.6": ["ברית מילה"],
+  "3.1": ["לשבות בשביעי", "לא תעשה מלאכה", "לא לענוש", "חוץ לגבול", "לקדש בזכירה"],
+  "3.3": ["שביתת עשור", "לא מלאכה בעשור", "להתענות", "לא לאכול ולשתות"],
+  "3.4": ["שביתת ראשון פסח", "לא מלאכה בראשון", "שביתת שביעי פסח", "לא מלאכה בשביעי", "שביתת שבועות", "לא מלאכה בשבועות", "שביתת ראש השנה", "מלאכה בראש השנה", "שביתת ראשון סוכות", "לא מלאכה בסוכות", "שביתת שמיני החג", "לא מלאכה בשמיני"],
+  "3.5": ["לא חמץ מחצות", "להשבית שאור", "לא לאכול חמץ", "לא תערובת חמץ", "לא ייראה", "לא יימצא", "לאכול מצה", "לספר ביציאת מצריים"],
+  "3.6": ["קול שופר", "לישב בסוכה", "ליטול לולב"],
+  "3.7": ["מחצית השקל"],
+  "3.8": ["קידוש החודש"],
+  "3.9": ["להתענות ולזעוק"]
 };
 /* full detail of one mitzvah — the same content the mitzvah list rows showed before the picture cards */
 function mzDetailHTML(h, k) {
@@ -4749,6 +4845,30 @@ function hlWheelWire(host, st) {
      contents open -> close the book to its front; on the front -> back
      on the shelf. One press, one step. */
   var hpb = $("#hlPopBack", host); if (hpb) hpb.onclick = function () { var bk = $(".sf-book", card); if (bk && bk.classList.contains("open")) { bk.classList.remove("open"); st.open = ""; detail(""); fit(bk); return; } putBookBack(); };
+  /* Dec 14: wire Hilchot "Test this page" hub */
+  var hlDetWrap = $("#hlDetail", host), hlTestPane = $("#hlTestPane", host);
+  function openHlTests() {
+    if (!hlDetWrap || !hlTestPane) return;
+    hlDetWrap.classList.add("hl-testing");
+    hlTestPane.hidden = false;
+    renderSectionTestHub(hlTestPane, {
+      title: "Test yourself: 83 Hilchot",
+      shortName: "Hilchot tests",
+      backLabel: "Back to Hilchot",
+      ids: ["hcontents", "hdrag", "tsort", "hmissing", "hfall", "hsort", "hcount", "phone"],
+      onBeforeRun: function () {
+        var curSef = (st && st.s) || 1;
+        rcHSef = curSef;
+        rcContSef = curSef;
+      },
+      onClose: function () {
+        hlTestPane.hidden = true;
+        hlTestPane.innerHTML = "";
+        hlDetWrap.classList.remove("hl-testing");
+      }
+    });
+  }
+  $$("[data-hl-test]", host).forEach(function (btn) { btn.onclick = openHlTests; });
   if (shf) {
     shf.addEventListener("click", function (ev) { if (ev.target.closest(".sh-cap")) { putBookBack(); return; } var s2 = ev.target.closest(".sh-bk"); if (!s2) return; popBook(+s2.getAttribute("data-k")); });
     var hlHov = function (ev) { var s2 = ev.target.closest(".sh-bk"); if (!s2) return; var k = +s2.getAttribute("data-k"); $$(".sh-bk", shf).forEach(function (x, i) { x.classList.toggle("on", i === k); x.classList.toggle("pinned", i === k); }); };
@@ -4792,7 +4912,7 @@ function renderHM(lvl) {
   if (lvl === 2) {
     /* Nov 12: Hilchot learn page in the same format as Sefarim: bookshelf + its own copy of the wheel (#hlWheel). Opening a book shows that sefer's hilchot. */
     html += '<div class="hl-detail" id="hlDetail"><div class="sf-case" id="hlShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Click a sefer to take it off the shelf</div></div>' +
-      '<div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<div class="sf-card" id="hlCard"></div></div><div class="sf-dots" id="hlDots"></div></div>';
+      '<div class="hl-test-row"><button type="button" class="pg-test-btn" data-hl-test aria-pressed="false">Test this page</button></div><div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<button type="button" class="pg-test-btn hl-wheel-test" data-hl-test aria-pressed="false">Test this page</button><div class="sf-card" id="hlCard"></div></div><div class="sf-dots" id="hlDots"></div><div class="pg-test-pane" id="hlTestPane" hidden></div></div>';
   } else {
     var H = HMAP[st.a], c = hmTypeCount(H), cues = CUES[H.a];
     if (st.fa !== H.a) { st.fa = H.a; st.mzIdx = 0; }
@@ -5173,7 +5293,7 @@ function renderLevel(lvl) {
     (lvl === 1 ? "" : introBox("level" + lvl, info.intro)) +
     (lvl === 1 ? '<div class="sf-bar" id="sfBar"></div>' : "") +
     (lvl === 1 ? '<div class="sf-grid" id="sfGrid">' + BOOKS.map(function (b, k) { return '<button type="button" class="sf-tile mc-tile' + (k < p ? ' sf-learned' : '') + '" data-k="' + k + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + '"><span class="sf-chk" aria-hidden="true">✓</span><span class="mc-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt="" loading="lazy"></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span></span><span class="sf-vinfo"><span class="sf-vhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-ven">' + b.n + ' of 14 · ' + esc(b.translit) + ' — ' + esc(b.english) + '</span><span class="sf-vth">' + seferPointsHTML(b) + '</span></span><span class="sf-varr" aria-hidden="true">›</span></button>'; }).join("") + '</div>' : "") +
-    (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Hover to preview · Click a sefer to keep it on the side</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div><div class="sf-dots" id="sfDots"></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="true">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="false">Vertical list</button></div></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="false">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="true">Vertical list</button></div></div></div></div>' : "") +
+    (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Hover to preview · Click a sefer to keep it on the side</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div><div class="sf-dots" id="sfDots"></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="true">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="false">Vertical list</button></div><button type="button" class="pg-test-btn" data-sf-test aria-pressed="false">Test this page</button></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="false">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="true">Vertical list</button></div><button type="button" class="pg-test-btn" data-sf-test aria-pressed="false">Test this page</button></div></div><div class="pg-test-pane" id="sfTestPane" hidden></div></div>' : "") +
     (lvl === 1 ? practiceBox(1) : "") +
     '<div' + (lvl === 1 ? ' hidden' : '') + '>' + '<button type="button" class="continue-btn" id="lvlGo"><span class="cb-label">' + (done ? "Go through it again" : (p ? "Continue" : "Start")) + '</span><span class="cb-sub">' + esc(nextTxt) + "</span></button>" +
     '<button type="button" class="link-btn" id="lvlBrowse">Browse the cards</button>' +
@@ -5331,6 +5451,29 @@ function renderLevel(lvl) {
        bookshelf (popOrigin is set in popBook). */
     var popBack = $("#sfPopBack", host);
     if (popBack) popBack.onclick = function () { var bk = $(".sf-book", card); if (bk && bk.classList.contains("open")) { bk.classList.remove("open"); return; } var v = popOrigin; putBookBack(); showBooksState(v); };
+    /* Dec 14: wire Sefarim "Test this page" hub */
+    var sfTestPane = $("#sfTestPane", host);
+    function openSfTests() {
+      putBookBack();
+      var sv = $("#sfShelfView", host), av = $("#sfAllHost", host);
+      if (sv) sv.hidden = true;
+      if (av) av.hidden = true;
+      if (sfTestPane) {
+        sfTestPane.hidden = false;
+        renderSectionTestHub(sfTestPane, {
+          title: "Test yourself: 14 Sefarim",
+          shortName: "Sefarim tests",
+          backLabel: "Back to Sefarim",
+          ids: ["shelf", "dorder", "match", "missing", "typeit", "name", "number", "theme"],
+          onClose: function () {
+            sfTestPane.hidden = true;
+            sfTestPane.innerHTML = "";
+            showBooksState(booksState || "shelf");
+          }
+        });
+      }
+    }
+    $$("[data-sf-test]", host).forEach(function (btn) { btn.onclick = openSfTests; });
     showBooksState("shelf");
   })();
   $("#lvlGo", host).onclick = function () { markIntro("level" + lvl); if (done) { S.flow.ipos[lvl] = 0; S.flow.bite = null; save(); } startBite(lvl); };
