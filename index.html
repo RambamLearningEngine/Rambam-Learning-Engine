@@ -5112,6 +5112,7 @@ function renderHM(lvl) {
         var tray0 = $("#mzTray", host); if (tray0) { tray0.hidden = true; tray0.innerHTML = ""; }
         $$(".mzpic", host).forEach(function (x) { x.classList.remove("mz-done", "mz-auto", "mz-wrong"); var s = x.querySelector(".mz-stuck"); if (s) s.remove(); var cv = x.querySelector(".mz-cover"); if (cv) cv.remove(); });
         mzMT.on = false; mzMT.waiting = []; mzMT.placed = 0; mzMT.sel = null;
+        if (typeof mzOrdSort === "function") mzOrdSort();
         grid.classList.remove("mz-matching"); if (!st.showAll) grid.classList.remove("all");
         var pager0 = $("#mzPager", host); if (pager0) pager0.classList.remove("mz-test");
         mzMatchBtn.textContent = "Match the keyword to the picture"; mzMatchBtn.classList.remove("primary");
@@ -5123,6 +5124,7 @@ function renderHM(lvl) {
       mzFitGrid();
       var pager1 = $("#mzPager", host); if (pager1) pager1.classList.add("mz-test");
       mzMT.waiting = mzShown.map(function (x) { return x.k; }); mzMT.total = mzMT.waiting.length; mzShuf(mzMT.waiting);
+      if (typeof mzShuffleMatchCards === "function") mzShuffleMatchCards();
       mzSel = -1; $$(".mzpic", host).forEach(function (x) { x.classList.remove("on"); });
       if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; }
       $$(".mzpic", host).forEach(function (x) { if (!x.querySelector(".mz-cover")) { var cv = document.createElement("span"); cv.className = "mz-cover"; cv.setAttribute("aria-hidden", "true"); (x.querySelector(".mzpic-im") || x).appendChild(cv); } });
@@ -5152,6 +5154,14 @@ function renderHM(lvl) {
       while (t < 25 && s.every(function (c, i) { return +c.getAttribute("data-mzk") === correct[i]; })) { s = shuffle(cards); t++; }
       s.forEach(function (c) { grid.appendChild(c); });
       mzOrdClear(); mzOrdDeselect();
+    }
+    function mzShuffleMatchCards() {
+      var grid = $(".mz-grid", host); if (!grid) return;
+      var cards = mzCards(); if (cards.length < 2) return;
+      var before = cards.map(function (c) { return c.getAttribute("data-mzk"); });
+      var s = shuffle(cards), t = 0;
+      while (t < 25 && s.every(function (c, i) { return c.getAttribute("data-mzk") === before[i]; })) { s = shuffle(cards); t++; }
+      s.forEach(function (c) { grid.appendChild(c); });
     }
     function mzOrderStop() {
       var grid = $(".mz-grid", host); if (!grid) return;
@@ -5248,7 +5258,7 @@ function renderHM(lvl) {
       }
     };
     var mzShuffleBtn = $("#mzShuffleBtn", host);
-    if (mzShuffleBtn) mzShuffleBtn.onclick = function () { if (mzOT.on) { mzShuffleCards(); mzStatus(mzOT.total + " cards shuffled again — drag them into order, then Check order."); return; } if (!mzMT.on) return; mzShuf(mzMT.waiting); mzMT.sel = null; mzPaintChips(); mzStatus(mzMT.waiting.length + (mzMT.waiting.length === 1 ? " keyword" : " keywords") + " still waiting — shuffled."); };
+    if (mzShuffleBtn) mzShuffleBtn.onclick = function () { if (mzOT.on) { mzShuffleCards(); mzStatus(mzOT.total + " cards shuffled again. Drag them into order, then tap Check order."); return; } if (!mzMT.on) return; mzShuffleMatchCards(); mzShuf(mzMT.waiting); mzMT.sel = null; mzPaintChips(); mzStatus("Pictures and " + mzMT.waiting.length + (mzMT.waiting.length === 1 ? " remaining keyword" : " remaining keywords") + " shuffled."); };
     var mzFixBtn = $("#mzFixBtn", host);
     if (mzFixBtn) mzFixBtn.onclick = function () {
       if (mzOT.on) {
