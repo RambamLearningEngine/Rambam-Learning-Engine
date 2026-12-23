@@ -425,20 +425,19 @@ body:not(.show-phone) #phoneModal{display:none!important}
 .acct-wide{width:100%}
 .modal.open#acctModal{align-items:center}
 .home-acct{margin:14px 0 16px;padding:16px;border:1px solid rgba(0,0,0,.08);border-radius:14px;background:rgba(255,255,255,.6)}.home-acct .ha-title{margin:0;font-size:1.05rem}.home-acct #btnGoogle{margin-top:12px!important}
-body.on-home #chipGoal,body.on-home #sbTitle{display:none}
-body.on-home .wrap{position:relative}
-body.on-home .statusbar{position:absolute;top:10px;right:10px;left:auto;margin:0;padding:0;background:none;box-shadow:none;clip-path:none;backdrop-filter:none;z-index:40}
-body.on-home .statusbar #btnSettings{background:#fff;color:var(--navy);border-color:rgba(16,24,39,.55)}
-body.on-home #page-home .hero.hero-sm{margin-top:10px;padding:54px 48px 22px}
+/* Dec 23 (Joshua): no Settings button on the very first front page — it
+   shows only once inside the learning program. On Home the status bar
+   held nothing else (goal chip, title and Home button are all hidden
+   there), so the whole bar is hidden on Home; every inner page keeps
+   the bar with Back/Home, points and Settings as before. */
+body.on-home .statusbar{display:none}
+body.on-home #page-home .hero.hero-sm{margin-top:10px;padding:30px 48px 26px}
 body.on-home #page-home .hero.hero-sm h1{font-size:1.3rem!important;margin:0}
-/* Settings pill: solid white with dark navy text so the gear + label stay
-   clearly readable on the navy hero, the light page background (wide
-   screens, where the pill sits beside the hero), and every other page. */
+/* Settings pill (inner pages only — hidden on Home, see above): solid
+   white with dark navy text so the gear + label stay clearly readable. */
 #btnSettings{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;line-height:1;background:#fff;color:var(--navy);border:1.5px solid rgba(16,24,39,.55);border-radius:999px;padding:9px 14px;box-shadow:0 2px 8px rgba(16,24,39,.18)}
 #btnSettings:hover{background:var(--soft);border-color:var(--navy)}
 #btnSettings .gear{font-size:16px}
-body.on-home .statusbar #btnSettings{height:34px;padding:0 14px;top:0}
-body.on-home .statusbar{top:16px!important;right:16px!important}
 .he-inline{white-space:nowrap;font-size:1.15em;color:#e9d9b8;font-weight:800}
 #page-home #btnContinue{display:none!important}
 #page-home .level-sm{position:relative;cursor:pointer}
@@ -645,7 +644,14 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 .fill-blank{display:inline-block;min-width:76px;padding:0 8px;margin:0 2px;text-align:center;font-weight:900;font-size:12px;letter-spacing:.08em;color:var(--gold);background:#fdf3d8;border-bottom:3px dashed var(--gold);border-radius:6px 6px 0 0;vertical-align:baseline}
 @media (max-width:380px){.rc-grid{gap:5px}.rc-tile{font-size:11px;padding:5px 3px}.rc-list .rc-tile{font-size:13px}.rc-chip{font-size:12px;padding:8px 9px}}
 </style>
-<style>.intro-page{max-width:640px;margin:0 auto;padding:8px 4px 40px}.intro-list{display:flex;flex-direction:column;gap:28px;align-items:center}.intro-list details.intro-sec{width:100%;text-align:center}.intro-list details.intro-sec .mt-about-body{text-align:left;margin-top:12px}@media (max-width:480px){#sfCard .sf-in-list li{grid-template-columns:24px 1fr!important;grid-template-areas:"num en" "num he" "num cnt"!important}#sfCard .sf-in-he{text-align:left;font-size:1.05rem;margin-top:2px}}
+<style>
+/* Intro: one aligned accordion panel (replaces the floating pills) */
+.intro-page{max-width:680px;margin:0 auto;padding:0 0 44px}
+#page-intro .intro-next.nav-top{margin:24px 0 26px}
+.intro-list{counter-reset:intro-sec;background:var(--panel,#fffdf8);border:1px solid var(--line,#ded7ca);border-top:3px solid var(--gold,#b08d57);border-radius:20px;box-shadow:0 14px 36px rgba(16,24,39,.09);overflow:hidden;text-align:left}
+.intro-list details.intro-sec{counter-increment:intro-sec;width:100%;text-align:left}
+.intro-list details.intro-sec+details.intro-sec{border-top:1px solid rgba(176,141,87,.22)}
+@media (max-width:480px){#sfCard .sf-in-list li{grid-template-columns:24px 1fr!important;grid-template-areas:"num en" "num he" "num cnt"!important}#sfCard .sf-in-he{text-align:left;font-size:1.05rem;margin-top:2px}}
 
 /* Nov 9: clickable book that opens to its hilchos */
 .sf-book{all:unset;display:block;cursor:pointer;margin:6px auto 10px;perspective:1200px;width:180px;max-width:62%;position:relative;transition:width .45s ease}
@@ -709,7 +715,38 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 .hp-back{font-size:.8rem;font-weight:700;margin-top:8px;color:#1f2a44;text-decoration:underline}
 .bk-list li{cursor:pointer;transition:transform .15s}
 .bk-list li.on{transform:translateX(8px);box-shadow:5px 5px 0 #1f2a44}
-</style><style>.intro-list details.intro-sec>summary{list-style:none;cursor:pointer;display:inline-block;font-size:1.15rem;color:var(--gold,#b08d57);font-weight:700;padding:10px 18px;border:1px solid rgba(176,141,87,.45);border-radius:999px;background:var(--card,#fff)}.intro-list details.intro-sec>summary::-webkit-details-marker{display:none}.intro-list details.intro-sec>summary::after{content:" ▾";}.intro-list details.intro-sec[open]>summary::after{content:" ▴";}.intro-list .mt-about-body{background:var(--card,#fff);border:1px solid rgba(176,141,87,.35);border-radius:14px;padding:14px 18px;line-height:1.5}.intro-list .mt-about-body p{margin:0 0 10px}
+</style><style>
+.intro-list details.intro-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:19px 22px;font-size:1.08rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:var(--ink,#111827);-webkit-tap-highlight-color:transparent;transition:background .18s ease}
+.intro-list details.intro-sec>summary::-webkit-details-marker{display:none}
+.intro-list details.intro-sec>summary::before{content:counter(intro-sec,decimal-leading-zero);flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft,#f1eadf);color:#8a6a38;font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif;font-size:.92rem;font-weight:700;letter-spacing:.02em;transition:background .18s ease,color .18s ease}
+.intro-list details.intro-sec>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;margin-left:auto;margin-right:4px;border-right:2px solid var(--gold,#b08d57);border-bottom:2px solid var(--gold,#b08d57);transform:translateY(-2px) rotate(45deg);transition:transform .25s ease}
+.intro-list details.intro-sec>summary:hover{background:#fbf6ec}
+.intro-list details.intro-sec>summary:focus-visible{outline:3px solid var(--gold,#b08d57);outline-offset:-3px}
+.intro-list details.intro-sec[open]>summary{background:#fbf6ec}
+.intro-list details.intro-sec[open]>summary::before{background:var(--navy,#101827);color:#e8d9ba}
+.intro-list details.intro-sec[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.intro-list .mt-about-body{padding:2px 26px 24px 70px;background:#fbf6ec;color:#374151;font-size:1rem;line-height:1.65}
+.intro-list details.intro-sec[open] .mt-about-body{animation:fadeIn .25s ease}
+.intro-list .mt-about-body p{margin:0 0 12px;max-width:56ch}
+.intro-list .mt-about-body p:last-child{margin-bottom:0}
+.intro-list .mt-about-body b{color:var(--ink,#111827)}
+.intro-list .mt-about-body a{color:#8a6a38;font-weight:700;text-decoration:none}
+.intro-list .mt-about-body a:hover{text-decoration:underline}
+.intro-list .mt-why .mt-about-body i{color:var(--muted,#6b7280);font-size:.92em}
+.intro-list .mt-why .why-lead i{color:#4b5563;font-size:1em}
+.intro-list .src-more{text-align:right}
+@media (max-width:560px){
+  #page-intro .intro-next.nav-top{margin:16px 0 20px}
+  .intro-list{border-radius:16px}
+  .intro-list details.intro-sec>summary{gap:12px;padding:16px;font-size:1.02rem}
+  .intro-list details.intro-sec>summary::before{flex-basis:30px;width:30px;height:30px;font-size:.85rem}
+  .intro-list .mt-about-body{padding:0 16px 20px 58px;font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro-list details.intro-sec>summary,.intro-list details.intro-sec>summary::before,.intro-list details.intro-sec>summary::after{transition:none}
+  .intro-list details.intro-sec[open] .mt-about-body{animation:none}
+}
+
 
 /* 14 sefarim grid */
 .sf-simple{display:block!important}.sf-simple .sf-arr{display:none!important}.sf-dots[hidden]{display:none!important}.sf-simple .sf-card{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;margin:10px auto;padding:22px 20px 24px;border-radius:20px;border:1px solid rgba(176,141,87,.35);background:var(--panel);box-shadow:0 4px 14px rgba(17,24,39,.06);text-align:center;cursor:default}.sf-simple .sf-dimg{width:160px;max-width:60%;margin:0 auto 8px}.sf-simple .sf-card .sf-th{font-size:16px;line-height:1.5;opacity:.85;margin-top:6px}.sf-simple .sf-card{min-height:0}
@@ -2846,7 +2883,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 </style>
 
 </head>
-<body>
+<body class="on-home">
 <div class="wrap">
   <div class="statusbar" role="banner">
     <div class="sb-left">
@@ -2915,12 +2952,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
       <p>It covers all of halacha in clear Hebrew, arranged in <b>14 books</b>, <b>83 topics</b> and all <b>613 commandments</b>.</p>
       <p>This app takes you through it step by step.</p>
     </div></details>
-    <details class="mt-about intro-sec"><summary>The purpose of this app</summary><div class="mt-about-body">
-      <p>The goal is to give you a <b>frame of reference</b> for all your Torah learning.</p>
-      <p>Once you know the 14 sefarim, 83 hilchot and 613 mitzvot, every piece of Torah you learn, whether a Gemara, a halacha or a parsha, has a place where it fits.</p>
-      <p>Think of it as a map. Once you have it, nothing you learn floats on its own.</p>
-    </div></details>
-    <details class="mt-about mt-why intro-sec"><summary>Why learn it?</summary><div class="mt-about-body">
+    <details class="mt-about mt-why intro-sec"><summary>Why should we know all 613 mitzvos?</summary><div class="mt-about-body">
       <p class="why-lead"><i>Gedolei Yisroel throughout the generations have emphasized the importance of knowing all 613 mitzvos, as this deepens our understanding of Hashem’s will and our connection to His Torah. Some of their inspiring words are presented below.</i></p>
       <p><b>To serve the King, know His commands.</b> You can't be a loyal servant without knowing what He asks. <i>(Kitzur Chareidim)</i></p>
       <p><b>Learning them counts as doing them.</b> Learning all 613 is counted as though you fulfilled them. <i>(Smak, R' Chaim Vital)</i></p>
@@ -2928,12 +2960,18 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
       <p><b>"Learn the Rambam's Mishneh Torah</b> in order to know the 613 mitzvos." <i>(Ohr HaYashar)</i></p>
       <p>Happy is the one who arrives with his learning in his hand. <i>(Shulchan Aruch HaRav)</i></p>
       <p class="src-more"><a href="#" id="srcOpen">All 29 sources →</a></p>
-    </div></details><details class="mt-about intro-sec"><summary>Chizuk for learning in general</summary><div class="mt-about-body">
+    </div></details>
+    <details class="mt-about intro-sec"><summary>Building a map of the Torah</summary><div class="mt-about-body">
+      <p>The goal of this app is to give you a <b>frame of reference for all your Torah learning.</b></p>
+      <p>By becoming familiar with the 14 sefarim, 83 hilchos and 613 mitzvos, you begin to see how the different areas of Torah connect to one another.</p>
+      <p>Think of it as a <b>map of Torah</b>. Whether you are learning Gemara, halacha or parsha, you can better understand where what you are learning fits into the bigger picture.</p>
+      <p>Rather than accumulating isolated pieces of knowledge, you gradually build a connected and structured understanding of Torah.</p>
+    </div></details><details class="mt-about intro-sec"><summary>Chizuk for your learning journey</summary><div class="mt-about-body">
       <p>The Chofetz Chaim writes that he checked against a clock and found that in one minute a person can say 200 words of Torah, and each word is a separate mitzvah.</p>
       <p class="lt-quote" lang="he" dir="rtl">כי ראיתי בכיון על מורה שעות שבשיעור מינוט אחד יכול לומר מאתים תיבות... שכל תיבה ותיבה הוא מצות עשה בפני עצמה</p>
       <p class="lt-cite">Chofetz Chaim, Ma'amar Toras HaBayis, chapter 2</p>
       <p><a href="#" data-lt-info style="color:var(--gold,#b08d57);font-weight:600">See your learning time →</a></p>
-    </div></details><details class="mt-about intro-sec"><summary>How it works</summary><div class="mt-about-body"><p>Three steps, one at a time: the <b>14 Sefarim</b>, then the <b>83 Hilchot</b>, then the <b>613 Mitzvot</b>.</p><p>Master each step through interactive learning tools.</p><p>Achieve mastery in only a few minutes a day.</p></div></details></div></div></div>
+    </div></details><details class="mt-about intro-sec"><summary>How the Rambam Learning Engine works</summary><div class="mt-about-body"><p>Three steps, one at a time: the <b>14 Sefarim</b>, then the <b>83 Hilchot</b>, then the <b>613 Mitzvot</b>.</p><p>Master each step through interactive learning tools.</p><p>Achieve mastery in only a few minutes a day.</p></div></details></div></div></div>
   <div id="page-books" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl1"></div></div>
   <div id="page-hilchot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl2"></div></div>
   <div id="page-mitzvot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl3"></div></div>
