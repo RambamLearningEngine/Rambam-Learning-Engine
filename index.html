@@ -563,9 +563,6 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 .sf-card.in-r{animation:sfR .28s ease}.sf-card.in-l{animation:sfL .28s ease}
 @keyframes sfR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 @keyframes sfL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
-.sf-dots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
-.sf-dot{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(176,141,87,.3);cursor:pointer}
-.sf-dot.on{background:var(--gold,#b08d57);transform:scale(1.3)}
 
 .intro-next{margin-top:48px;text-align:center}
 .intro-next.nav-top{margin:40px 0 48px}
@@ -735,6 +732,62 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 .intro-list .mt-why .mt-about-body i{color:var(--muted,#6b7280);font-size:.92em}
 .intro-list .mt-why .why-lead i{color:#4b5563;font-size:1em}
 .intro-list .src-more{text-align:right}
+/* framework diagram (Introduction 03, Dec 24) */
+.fw{margin:18px 0 2px -44px}
+.fw h4{margin:0 0 12px;font-size:1.12rem;letter-spacing:-.01em;color:var(--navy,#101827)}
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fw-panel{background:#fffdf8;border:1px solid rgba(176,141,87,.45);border-radius:16px;padding:16px 16px 14px}
+.fw-panel.with{border-color:rgba(176,141,87,.85);box-shadow:0 6px 18px rgba(16,24,39,.08)}
+.fw-panel h5{margin:0 0 4px;font-size:1rem;line-height:1.25;color:var(--navy,#101827)}
+.fw-panel svg{display:block;width:100%;height:auto}
+.fw-dot{fill:#6b7280}
+.fw-panel.with .fw-dot{fill:var(--navy,#101827)}
+.fw-link{stroke:var(--gold,#b08d57);stroke-width:2;opacity:.8}
+.fw-hub{fill:var(--navy,#101827);stroke:var(--gold,#b08d57);stroke-width:3}
+.intro-list .mt-about-body p.fw-cap{margin:8px 0 0;max-width:none;font-size:.92rem;line-height:1.45;color:#5b6472}
+/* aveidah example diagram (Introduction 03, Dec 24) */
+.fw-aveida{margin-top:24px}
+.fw-aveida .fw-link{stroke-width:2.2}
+.fw-name{font-size:15px;font-weight:700;fill:var(--navy,#101827);text-anchor:middle}
+.fw-src{font-size:13px;fill:#5b6472;text-anchor:middle}
+.fw-hub-box{fill:var(--navy,#101827);stroke:var(--gold,#b08d57);stroke-width:2}
+.fw-hub-k{font-size:12.5px;font-weight:700;letter-spacing:.04em;fill:#e0c491;text-anchor:middle}
+.fw-hub-t{font-size:17px;font-weight:700;fill:#fffdf8;text-anchor:middle}
+/* how it works diagram (Introduction 05, Dec 24) */
+.how{margin:4px 0 2px -44px;max-width:640px}
+.intro-list .mt-about-body p.how-sub{margin:0 0 16px;max-width:none;text-align:center;font-size:1.18rem;font-weight:600;color:var(--navy,#101827)}
+.how-step{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;background:#fffdf8;border:1.5px solid rgba(176,141,87,.65);border-radius:18px;padding:16px 22px;box-shadow:0 6px 18px rgba(16,24,39,.07)}
+.how-num{border-right:2px solid var(--gold,#b08d57);padding-right:18px}
+.how-num span{display:block;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8a6a38}
+.how-num strong{display:block;font-size:3rem;line-height:1;font-weight:900;letter-spacing:-.02em;color:var(--navy,#101827)}
+.how-txt h4{margin:0;font-size:1.5rem;line-height:1.2;color:var(--navy,#101827)}
+.how-txt h4 [lang="he"]{font-family:"Frank Ruhl Libre","SBL Hebrew","Times New Roman",serif}
+.intro-list .mt-about-body .how-txt p{margin:5px 0 0;max-width:none;font-size:1rem;line-height:1.45;color:#4b5563}
+.how-arrow{text-align:center;font-size:1.35rem;font-weight:700;line-height:1;color:#8a6a38;padding:5px 0}
+.how-foot{margin-top:18px;text-align:center}
+.how-foot::before{content:"";display:block;width:120px;height:2px;margin:0 auto 14px;background:var(--gold,#b08d57)}
+.intro-list .mt-about-body p.how-foot-t{margin:0 auto;max-width:44ch;font-size:1.02rem;line-height:1.55;color:#374151}
+@media (max-width:560px){
+  .how{margin-left:-42px}
+  .intro-list .mt-about-body p.how-sub{font-size:1.08rem;margin-bottom:12px}
+  .how-step{grid-template-columns:96px 1fr;gap:14px;padding:13px 16px;border-radius:15px}
+  .how-num{padding-right:12px}
+  .how-num strong{font-size:2.35rem}
+  .how-txt h4{font-size:1.22rem}
+  .intro-list .mt-about-body .how-txt p{font-size:.94rem}
+}
+@media (max-width:700px){
+  .fw-aveida .fw-grid{grid-template-columns:1fr}
+  .fw-aveida .fw-panel{width:100%;max-width:440px;margin:0 auto}
+  .fw-aveida .fw-panel h5{min-height:0}
+}
+@media (max-width:560px){
+  .fw{margin-left:-42px}
+  .fw-grid{gap:10px}
+  .fw-panel{padding:12px 12px 12px;border-radius:14px}
+  .fw-panel h5{font-size:.95rem;min-height:2.5em}
+  .intro-list .mt-about-body p.fw-cap{font-size:.88rem}
+}
 @media (max-width:560px){
   #page-intro .intro-next.nav-top{margin:16px 0 20px}
   .intro-list{border-radius:16px}
@@ -749,7 +802,7 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 
 
 /* 14 sefarim grid */
-.sf-simple{display:block!important}.sf-simple .sf-arr{display:none!important}.sf-dots[hidden]{display:none!important}.sf-simple .sf-card{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;margin:10px auto;padding:22px 20px 24px;border-radius:20px;border:1px solid rgba(176,141,87,.35);background:var(--panel);box-shadow:0 4px 14px rgba(17,24,39,.06);text-align:center;cursor:default}.sf-simple .sf-dimg{width:160px;max-width:60%;margin:0 auto 8px}.sf-simple .sf-card .sf-th{font-size:16px;line-height:1.5;opacity:.85;margin-top:6px}.sf-simple .sf-card{min-height:0}
+.sf-simple{display:block!important}.sf-simple .sf-arr{display:none!important}.sf-simple .sf-card{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:420px;margin:10px auto;padding:22px 20px 24px;border-radius:20px;border:1px solid rgba(176,141,87,.35);background:var(--panel);box-shadow:0 4px 14px rgba(17,24,39,.06);text-align:center;cursor:default}.sf-simple .sf-dimg{width:160px;max-width:60%;margin:0 auto 8px}.sf-simple .sf-card .sf-th{font-size:16px;line-height:1.5;opacity:.85;margin-top:6px}.sf-simple .sf-card{min-height:0}
 
 .sf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1000px;margin:6px auto 18px}
 @media (min-width:640px){.sf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -835,7 +888,6 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 #sfWheel.sf-simple .sf-arr{display:flex!important;align-items:center;justify-content:center;position:sticky;top:42vh;margin-top:110px;font-size:1.7rem}
 #sfWheel.sf-simple .sf-card{flex:1;min-width:0;margin:10px 0}
 @media (max-width:480px){#sfWheel.sf-simple{gap:4px}#sfWheel.sf-simple .sf-arr{width:36px;height:36px;font-size:1.4rem}#sfWheel.sf-simple .sf-card{padding:18px 12px 20px}}
-.sf-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 14px}
 
 /* Nov 9: sefer tree on the hilchot page (horizontal) */
 .sf-tree{max-width:100%;margin:6px auto 22px;text-align:center}
@@ -2881,6 +2933,16 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
    page, styles and renderTree() below are untouched. */
 .mt-entry,#mzReviewBtn{display:none!important}
 </style>
+<style>/* Dec 23 (Joshua): switch the two panels on the Books page — the
+   sefer description panel now sits on the LEFT and the bookshelf on
+   the RIGHT (the reverse of Dec 3c), with the Bookshelf / Vertical
+   list selector travelling with the shelf, underneath it. Same
+   column widths, just swapped. Narrow screens keep the stacked
+   layout: shelf on top, description underneath it. */
+@media (min-width:1020px){
+ #sfShelfView{grid-template-columns:minmax(320px,1fr) minmax(0,600px);grid-template-areas:"preview stage" "preview showall"}
+}
+</style>
 
 </head>
 <body class="on-home">
@@ -2966,12 +3028,107 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
       <p>By becoming familiar with the 14 sefarim, 83 hilchos and 613 mitzvos, you begin to see how the different areas of Torah connect to one another.</p>
       <p>Think of it as a <b>map of Torah</b>. Whether you are learning Gemara, halacha or parsha, you can better understand where what you are learning fits into the bigger picture.</p>
       <p>Rather than accumulating isolated pieces of knowledge, you gradually build a connected and structured understanding of Torah.</p>
+      <figure class="fw">
+        <h4>What changes over time?</h4>
+        <div class="fw-grid">
+          <div class="fw-panel">
+            <h5>Without a framework</h5>
+            <svg viewBox="0 0 220 168" role="img" aria-label="Scattered dots, unconnected">
+              <circle class="fw-dot" cx="36" cy="40" r="9"/><circle class="fw-dot" cx="110" cy="26" r="9"/><circle class="fw-dot" cx="182" cy="54" r="9"/><circle class="fw-dot" cx="64" cy="84" r="9"/><circle class="fw-dot" cx="140" cy="100" r="9"/><circle class="fw-dot" cx="28" cy="138" r="9"/><circle class="fw-dot" cx="94" cy="150" r="9"/><circle class="fw-dot" cx="180" cy="142" r="9"/>
+            </svg>
+            <p class="fw-cap">Individual pieces of knowledge accumulated over time.</p>
+          </div>
+          <div class="fw-panel with">
+            <h5>With a framework</h5>
+            <svg viewBox="0 0 220 168" role="img" aria-label="The same dots, each connected to a central hub">
+              <line class="fw-link" x1="112" y1="86" x2="36" y2="40"/><line class="fw-link" x1="112" y1="86" x2="110" y2="26"/><line class="fw-link" x1="112" y1="86" x2="182" y2="54"/><line class="fw-link" x1="112" y1="86" x2="64" y2="84"/><line class="fw-link" x1="112" y1="86" x2="140" y2="100"/><line class="fw-link" x1="112" y1="86" x2="28" y2="138"/><line class="fw-link" x1="112" y1="86" x2="94" y2="150"/><line class="fw-link" x1="112" y1="86" x2="180" y2="142"/>
+              <circle class="fw-dot" cx="36" cy="40" r="9"/><circle class="fw-dot" cx="110" cy="26" r="9"/><circle class="fw-dot" cx="182" cy="54" r="9"/><circle class="fw-dot" cx="64" cy="84" r="9"/><circle class="fw-dot" cx="140" cy="100" r="9"/><circle class="fw-dot" cx="28" cy="138" r="9"/><circle class="fw-dot" cx="94" cy="150" r="9"/><circle class="fw-dot" cx="180" cy="142" r="9"/>
+              <circle class="fw-hub" cx="112" cy="86" r="16"/>
+            </svg>
+            <p class="fw-cap">New knowledge connected to an established mental structure.</p>
+          </div>
+        </div>
+      </figure>
+      <figure class="fw fw-aveida">
+        <div class="fw-grid">
+          <div class="fw-panel">
+            <h5>Without a framework</h5>
+            <svg viewBox="0 0 320 344" role="img" aria-label="Five unconnected topics: Hashavas Aveida, Lo Suchal Lehisalem, Ye'ush Shelo Midaas, Simanim, and Announcing an Aveida">
+              <text class="fw-name" x="79" y="20">Hashavas Aveida</text>
+              <text class="fw-src" x="79" y="40">Ki Seitzei · 22:1</text>
+              <circle class="fw-dot" cx="79" cy="60" r="7"/>
+              <text class="fw-name" x="239" y="20">Lo Suchal Lehisalem</text>
+              <text class="fw-src" x="239" y="40">Ki Seitzei · 22:3</text>
+              <circle class="fw-dot" cx="239" cy="60" r="7"/>
+              <circle class="fw-dot" cx="79" cy="210" r="7"/>
+              <text class="fw-name" x="79" y="236">Ye'ush Shelo Midaas</text>
+              <text class="fw-src" x="79" y="256">Bava Metzia 21b</text>
+              <circle class="fw-dot" cx="239" cy="210" r="7"/>
+              <text class="fw-name" x="239" y="236">Simanim</text>
+              <text class="fw-src" x="239" y="256">Bava Metzia 27a</text>
+              <circle class="fw-dot" cx="160" cy="288" r="7"/>
+              <text class="fw-name" x="160" y="314">Announcing an Aveida</text>
+              <text class="fw-src" x="160" y="334">Rambam 13:1</text>
+            </svg>
+            <p class="fw-cap">Five pieces of knowledge learned on separate occasions.</p>
+          </div>
+          <div class="fw-panel with">
+            <h5>With a framework</h5>
+            <svg viewBox="0 0 320 344" role="img" aria-label="The same five topics, each connected to 11. Sefer Nezikin, Hilchos Gezeila Va'Aveida">
+              <line class="fw-link" x1="79" y1="60" x2="160" y2="140"/>
+              <line class="fw-link" x1="239" y1="60" x2="160" y2="140"/>
+              <line class="fw-link" x1="79" y1="210" x2="160" y2="140"/>
+              <line class="fw-link" x1="239" y1="210" x2="160" y2="140"/>
+              <line class="fw-link" x1="160" y1="288" x2="160" y2="180"/>
+              <rect class="fw-hub-box" x="62" y="100" width="196" height="80" rx="12"/>
+              <text class="fw-hub-k" x="160" y="124">11. Sefer Nezikin</text>
+              <text class="fw-hub-t" x="160" y="148">Hilchos Gezeila</text>
+              <text class="fw-hub-t" x="160" y="171">Va'Aveida</text>
+              <text class="fw-name" x="79" y="20">Hashavas Aveida</text>
+              <text class="fw-src" x="79" y="40">Ki Seitzei · 22:1</text>
+              <circle class="fw-dot" cx="79" cy="60" r="7"/>
+              <text class="fw-name" x="239" y="20">Lo Suchal Lehisalem</text>
+              <text class="fw-src" x="239" y="40">Ki Seitzei · 22:3</text>
+              <circle class="fw-dot" cx="239" cy="60" r="7"/>
+              <circle class="fw-dot" cx="79" cy="210" r="7"/>
+              <text class="fw-name" x="79" y="236">Ye'ush Shelo Midaas</text>
+              <text class="fw-src" x="79" y="256">Bava Metzia 21b</text>
+              <circle class="fw-dot" cx="239" cy="210" r="7"/>
+              <text class="fw-name" x="239" y="236">Simanim</text>
+              <text class="fw-src" x="239" y="256">Bava Metzia 27a</text>
+              <circle class="fw-dot" cx="160" cy="288" r="7"/>
+              <text class="fw-name" x="160" y="314">Announcing an Aveida</text>
+              <text class="fw-src" x="160" y="334">Rambam 13:1</text>
+            </svg>
+            <p class="fw-cap">Five pieces of knowledge within one established mental framework.</p>
+          </div>
+        </div>
+      </figure>
     </div></details><details class="mt-about intro-sec"><summary>Chizuk for your learning journey</summary><div class="mt-about-body">
       <p>The Chofetz Chaim writes that he checked against a clock and found that in one minute a person can say 200 words of Torah, and each word is a separate mitzvah.</p>
       <p class="lt-quote" lang="he" dir="rtl">כי ראיתי בכיון על מורה שעות שבשיעור מינוט אחד יכול לומר מאתים תיבות... שכל תיבה ותיבה הוא מצות עשה בפני עצמה</p>
       <p class="lt-cite">Chofetz Chaim, Ma'amar Toras HaBayis, chapter 2</p>
       <p><a href="#" data-lt-info style="color:var(--gold,#b08d57);font-weight:600">See your learning time →</a></p>
-    </div></details><details class="mt-about intro-sec"><summary>How the Rambam Learning Engine works</summary><div class="mt-about-body"><p>Three steps, one at a time: the <b>14 Sefarim</b>, then the <b>83 Hilchot</b>, then the <b>613 Mitzvot</b>.</p><p>Master each step through interactive learning tools.</p><p>Achieve mastery in only a few minutes a day.</p></div></details></div></div></div>
+    </div></details><details class="mt-about intro-sec"><summary>How the Rambam Learning Engine works</summary><div class="mt-about-body">
+      <div class="how">
+        <p class="how-sub">Three steps. One at a time.</p>
+        <div class="how-step">
+          <div class="how-num"><span>Step 1</span><strong>14</strong></div>
+          <div class="how-txt"><h4>Sefarim · <span lang="he" dir="rtl">ספרים</span></h4><p>Learn the foundations of the map.</p></div>
+        </div>
+        <div class="how-arrow" aria-hidden="true">↓</div>
+        <div class="how-step">
+          <div class="how-num"><span>Step 2</span><strong>83</strong></div>
+          <div class="how-txt"><h4>Hilchot · <span lang="he" dir="rtl">הלכות</span></h4><p>Learn where each area of halacha belongs.</p></div>
+        </div>
+        <div class="how-arrow" aria-hidden="true">↓</div>
+        <div class="how-step">
+          <div class="how-num"><span>Step 3</span><strong>613</strong></div>
+          <div class="how-txt"><h4>Mitzvot · <span lang="he" dir="rtl">מצוות</span></h4><p>Connect each mitzvah to its place within the framework.</p></div>
+        </div>
+        <div class="how-foot"><p class="how-foot-t">Master each step through interactive learning tools, spending just a few minutes a day.</p></div>
+      </div>
+    </div></details></div></div></div>
   <div id="page-books" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl1"></div></div>
   <div id="page-hilchot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl2"></div></div>
   <div id="page-mitzvot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl3"></div></div>
@@ -4687,12 +4844,11 @@ function hmWheelWire(host, lvl) {
   window.addEventListener("mouseup", function () { if (dx0 === null) return; dx0 = null; setTimeout(function () { w.classList.remove("dragging"); }, 0); });
   w.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 }
-/* Nov 12: the Hilchot copy of the Sefarim wheel. Separate ids (#hlWheel, #hlCard, #hlDots, #hlShelf); the Sefarim #sfWheel code is not shared or changed. */
+/* Nov 12: the Hilchot copy of the Sefarim wheel. Separate ids (#hlWheel, #hlCard, #hlShelf); the Sefarim #sfWheel code is not shared or changed. */
 var hlKeysOn = false, hlShowCur = null;
 function hlWheelWire(host, st) {
-  var card = $("#hlCard", host), dots = $("#hlDots", host), shf = $("#hlShelf", host); if (!card) return;
+  var card = $("#hlCard", host), shf = $("#hlShelf", host); if (!card) return;
   var cur = Math.min(Math.max((st.s || 1) - 1, 0), 13);
-  dots.innerHTML = BOOKS.map(function (b, k) { return '<button type="button" class="sf-dot" data-k="' + k + '" aria-label="Sefer ' + b.n + '"></button>'; }).join("");
   /* Nov 12b: a clicked tab turns the open book to that hilchah's page (no panel under the book) */
   function pgAct(t) { if (!t) return false; var la = t.getAttribute("data-learn"), ta = t.getAttribute("data-tomz"), te = t.getAttribute("data-testh"), ts = t.getAttribute("data-testsf"); if (te) { testHilchahNow(te, "hilchot"); return true; } if (ts) { testSeferHilchotNow(+ts); return true; } if (la) { hmStartAt(2, la); return true; } if (ta) { HM[3].s = HMAP[ta].s; HM[3].a = ta; HM[3].view = "mz"; go("mitzvot"); return true; } return false; }
   function detail(a) {
@@ -4709,7 +4865,6 @@ function hlWheelWire(host, st) {
     if (st.s !== b.n) { st.s = b.n; st.a = ""; st.open = ""; }
     card.innerHTML = '<span class="sf-num">' + b.n + ' <small>of 14</small></span><button type="button" class="sf-book" aria-label="Open the book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span><span class="bk-pages"><span class="bk-ph" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-pt">Contents · ' + HL.length + (HL.length === 1 ? ' hilchah' : ' hilchot') + '</span><ol class="bk-list">' + HL.map(function (x, xi) { return '<li data-a="' + esc(x.a) + '"' + (st.open === x.a ? ' class="on"' : '') + '><span class="bk-ln">' + (xi + 1) + '</span><span class="bk-lmain"><span class="bk-lhe" lang="he" dir="rtl">' + esc(x.he) + '</span><span class="bk-len">' + esc(x.tr) + (x.en ? ' · ' + esc(x.en) : '') + '</span></span></li>'; }).join("") + '</ol><span class="hl-pg" aria-live="polite"></span><span class="hl-pg-a"><span class="hl-pg-b" role="button" tabindex="0" data-testsf="' + b.n + '"><span class="mz-lng-he" lang="he" dir="rtl">⚡ בחן את הלכות הספר</span><span class="mz-lng-en">⚡ Test this sefer\'s hilchot</span></span></span></span></button><span class="sf-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-en">' + esc(b.english) + '</span>';
     card.classList.remove("in-l", "in-r"); void card.offsetWidth; if (dir) card.classList.add(dir > 0 ? "in-r" : "in-l");
-    $$(".sf-dot", dots).forEach(function (d, i) { d.classList.toggle("on", i === cur); });
     if (shf) $$(".sh-bk", shf).forEach(function (s2, i) { s2.classList.toggle("on", i === cur); });
     if (keepOpen) { var bk0 = $(".sf-book", card); bk0.classList.add("open"); fit(bk0); }
     detail(st.open);
@@ -4734,7 +4889,6 @@ function hlWheelWire(host, st) {
     if (bk.classList.contains("open") && ev.target.closest(".hl-pg") && !ev.target.closest(".hl-pg-p")) return;
     bk.classList.toggle("open"); fit(bk); if (!bk.classList.contains("open")) { st.open = ""; detail(""); }
   });
-  $$(".sf-dot", dots).forEach(function (d) { d.onclick = function () { popBook(+d.getAttribute("data-k")); }; });
   card.addEventListener("keydown", function (ev) { if (ev.key !== "Enter" && ev.key !== " ") return; var t = ev.target.closest && ev.target.closest("[data-learn], [data-tomz], [data-testh], [data-testsf]"); if (t && pgAct(t)) { ev.preventDefault(); ev.stopPropagation(); } });
   var x0 = null; card.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   card.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
@@ -4764,7 +4918,7 @@ function renderHM(lvl) {
   if (lvl === 2) {
     /* Nov 12: Hilchot learn page in the same format as Sefarim: bookshelf + its own copy of the wheel (#hlWheel). Opening a book shows that sefer's hilchot. */
     html += '<div class="hl-detail" id="hlDetail"><div class="sf-case" id="hlShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Click a sefer to take it off the shelf</div></div>' +
-      '<div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<div class="sf-card" id="hlCard"></div></div><div class="sf-dots" id="hlDots"></div></div>';
+      '<div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<div class="sf-card" id="hlCard"></div></div></div>';
   } else {
     var H = HMAP[st.a], c = hmTypeCount(H), cues = CUES[H.a];
     if (st.fa !== H.a) { st.fa = H.a; st.mzIdx = 0; }
@@ -5122,7 +5276,7 @@ function renderLevel(lvl) {
     (lvl === 1 ? "" : introBox("level" + lvl, info.intro)) +
     (lvl === 1 ? '<div class="sf-bar" id="sfBar"></div>' : "") +
     (lvl === 1 ? '<div class="sf-grid" id="sfGrid">' + BOOKS.map(function (b, k) { return '<button type="button" class="sf-tile mc-tile' + (k < p ? ' sf-learned' : '') + '" data-k="' + k + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + '"><span class="sf-chk" aria-hidden="true">✓</span><span class="mc-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt="" loading="lazy"></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span></span><span class="sf-vinfo"><span class="sf-vhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-ven">' + b.n + ' of 14 · ' + esc(b.translit) + ' — ' + esc(b.english) + '</span><span class="sf-vth">' + seferPointsHTML(b) + '</span><span class="instant-btn" role="button" tabindex="0" data-test-sefer="' + b.n + '" aria-label="Test sefer ' + b.n + ', ' + esc(b.translit) + ' now"><span class="mz-lng-he" lang="he" dir="rtl">⚡ בחן את הספר עכשיו</span><span class="mz-lng-en">⚡ Test this sefer now</span></span></span><span class="sf-varr" aria-hidden="true">›</span></button>'; }).join("") + '</div>' : "") +
-    (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Hover to preview · Click a sefer to keep it on the side</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div><div class="sf-dots" id="sfDots"></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="true">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="false">Vertical list</button></div></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="false">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="true">Vertical list</button></div></div></div></div>' : "") +
+    (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Hover to preview · Click a sefer to keep it on the side</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="true">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="false">Vertical list</button></div></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="false">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="true">Vertical list</button></div></div></div></div>' : "") +
     (lvl === 1 ? practiceBox(1) : "") +
     '<div' + (lvl === 1 ? ' hidden' : '') + '>' + '<button type="button" class="continue-btn" id="lvlGo"><span class="cb-label">' + (done ? "Go through it again" : (p ? "Continue" : "Start")) + '</span><span class="cb-sub">' + esc(nextTxt) + "</span></button>" +
     '<button type="button" class="link-btn" id="lvlBrowse">Browse the cards</button>' +
@@ -5136,14 +5290,12 @@ function renderLevel(lvl) {
     "</div></details></div>" + (lvl > 1 ? practiceBox(lvl) : "");
   wireIntro(host);
   if (lvl === 1) (function () {
-    var cur = Math.min(Math.max(p, 0), n - 1), card = $("#sfCard", host), dots = $("#sfDots", host);
-    dots.innerHTML = BOOKS.map(function (b, k) { return '<button type="button" class="sf-dot" data-k="' + k + '" aria-label="Sefer ' + b.n + '"></button>'; }).join("");
-    function show(k, dir) {
+    var cur = Math.min(Math.max(p, 0), n - 1), card = $("#sfCard", host);
+      function show(k, dir) {
       cur = (k + 14) % 14; var b = BOOKS[cur];
       card.innerHTML = '<span class="sf-num">' + b.n + ' <small>of 14</small></span><button type="button" class="sf-book" aria-label="Open the book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span><span class="bk-pages"><span class="bk-ph" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-sum">' + seferPointsHTML(b) + '</span><span class="instant-row"><span class="instant-btn" role="button" tabindex="0" data-test-sefer="' + b.n + '" aria-label="Test sefer ' + b.n + ', ' + esc(b.translit) + ' now"><span class="mz-lng-he" lang="he" dir="rtl">⚡ בחן את הספר עכשיו</span><span class="mz-lng-en">⚡ Test this sefer now</span></span></span></span></button><span class="sf-he" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-en">' + esc(b.english) + '</span>';
       card.classList.remove("in-l", "in-r"); void card.offsetWidth; if (dir) card.classList.add(dir > 0 ? "in-r" : "in-l");
-      $$(".sf-dot", dots).forEach(function (d, i) { d.classList.toggle("on", i === cur); });
-      var shf = $("#sfShelf", host); if (shf) $$(".sh-bk", shf).forEach(function (s, i) { s.classList.toggle("on", i === cur); });
+        var shf = $("#sfShelf", host); if (shf) $$(".sh-bk", shf).forEach(function (s, i) { s.classList.toggle("on", i === cur); });
       $$(".sf-tile", host).forEach(function (t, i) { t.classList.toggle("sf-cur", i === cur); });
     }
     var stage = $("#sfStage", host);
@@ -5181,10 +5333,9 @@ function renderLevel(lvl) {
        sefer's whole-cover preview. The old separate click behaviour
        (popping the sefer out into its own card view, nearly the same
        information as the preview) is removed as unnecessary and
-       confusing. The popped view is still reachable from the dots and
-       from the vertical list, whose Back button returns here. */
+       confusing. The popped view is still reachable from the vertical
+       list, whose Back button returns here. */
     card.addEventListener("click", function (ev) { var bk = ev.target.closest(".sf-book"); if (!bk) return; var tsb = ev.target.closest("[data-test-sefer]"); if (tsb && bk.classList.contains("open")) { ev.preventDefault(); ev.stopPropagation(); testSeferNow(+tsb.getAttribute("data-test-sefer")); return; } bk.classList.toggle("open"); }); document.addEventListener("keydown", function (e) { var d = $("#sfDetail"); if (!d || d.hidden || /INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||"")) return; if (e.key === "ArrowLeft") show(cur - 1, -1); else if (e.key === "ArrowRight") show(cur + 1, 1); });
-    $$(".sf-dot", dots).forEach(function (d) { d.onclick = function () { popBook(+d.getAttribute("data-k")); }; });
     var x0 = null; card.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     card.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { card._swiped = true; show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); } });
     card.onclick = function () { card._swiped = false; };
