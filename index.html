@@ -539,15 +539,6 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 #page-home .mt-why .mt-about-body p:last-child{opacity:1;font-style:italic}
 #page-home .mt-why .mt-about-body i{opacity:.6;font-size:.85em}
 @media (max-width:699px){#page-home .mt-about .mt-about-body{position:fixed;top:240px;left:50%;transform:translateX(-50%);max-height:60vh;overflow:auto}}
-#page-home .mt-why .mt-about-body p.src-more{opacity:1;font-style:normal;text-align:right;margin-top:10px}
-#srcOpen{color:var(--gold,#b08d57);font-weight:700;text-decoration:none}
-#srcModal{position:fixed;inset:0;z-index:50;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:16px}
-#srcModal[hidden]{display:none}
-#srcModal .src-card{position:relative;background:var(--card,#fff);border-radius:16px;max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3);border:1px solid rgba(176,141,87,.45)}
-#srcModal h3{margin:0 0 12px;font-size:1.15rem}
-#srcModal ol{margin:0;padding-left:22px;line-height:1.45;font-size:.95rem}
-#srcModal li{margin-bottom:8px}
-#srcModal .src-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.1rem;cursor:pointer}
 #page-home .mt-about>summary::before{content:"✦ "!important}
 /* sefarim wheel */
 .sf-wheel{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 8px;max-width:520px}
@@ -731,7 +722,48 @@ body.on-home #page-home .hero.hero-sm{max-width:min(94vw,560px)!important;paddin
 .intro-list .mt-about-body a:hover{text-decoration:underline}
 .intro-list .mt-why .mt-about-body i{color:var(--muted,#6b7280);font-size:.92em}
 .intro-list .mt-why .why-lead i{color:#4b5563;font-size:1em}
-.intro-list .src-more{text-align:right}
+/* why learn the 613: six categories (Dec 25) */
+.intro-list .mt-about-body h3.why-h{margin:2px 0 10px;font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;color:var(--navy,#101827)}
+.intro-list .mt-about-body p.why-intro{margin:0;max-width:none;font-size:1.05rem;line-height:1.65;color:#374151}
+.why-cats{margin:20px 0 0 -44px;display:grid;gap:12px}
+.why-cat{background:#fffdf8;border:1px solid rgba(176,141,87,.45);border-radius:16px;padding:18px 20px 12px}
+.why-cat-head{display:flex;gap:14px;align-items:flex-start}
+.why-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--soft,#f1eadf);color:var(--navy,#101827);display:grid;place-items:center}
+.why-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-cat h4{margin:1px 0 5px;font-size:1.13rem;line-height:1.3;color:var(--navy,#101827)}
+.intro-list .mt-about-body .why-cat p{margin:0;max-width:none;font-size:.98rem;line-height:1.55;color:#4b5563}
+.why-more{margin-top:8px}
+.why-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 2px;color:#8a6a38;font-weight:700;font-size:.95rem;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.why-more>summary::-webkit-details-marker{display:none}
+.why-more>summary::after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--gold,#b08d57);border-bottom:2px solid var(--gold,#b08d57);transform:translateY(-2px) rotate(45deg);transition:transform .25s ease}
+.why-more>summary:hover{text-decoration:underline}
+.why-more>summary:focus-visible{outline:3px solid var(--gold,#b08d57);outline-offset:2px;border-radius:6px}
+.why-more[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.why-more ul{list-style:none;margin:6px 0 8px;padding:14px 0 4px;border-top:1px solid rgba(176,141,87,.3);display:grid;gap:11px}
+.why-more[open] ul{animation:fadeIn .25s ease}
+.why-more li{position:relative;padding-left:18px;font-size:.98rem;line-height:1.55;color:#374151}
+.why-more li::before{content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--gold,#b08d57)}
+.why-close{margin:24px 0 2px -44px;text-align:center}
+.why-close::before{content:"";display:block;width:120px;height:2px;margin:0 auto 16px;background:var(--gold,#b08d57)}
+.why-close h4{margin:0 0 10px;font-size:1.3rem;line-height:1.3;color:var(--navy,#101827)}
+.intro-list .mt-about-body .why-close p{margin:0 auto 10px;max-width:52ch;font-size:1.02rem;line-height:1.6;color:#374151}
+.intro-list .mt-about-body .why-close p:last-child{margin-bottom:0}
+@media (max-width:560px){
+  .intro-list .mt-about-body h3.why-h{font-size:1.28rem}
+  .intro-list .mt-about-body p.why-intro{font-size:1rem}
+  .why-cats{margin-left:-42px;gap:10px}
+  .why-cat{padding:15px 16px 10px;border-radius:14px}
+  .why-cat-head{gap:12px}
+  .why-ic{flex-basis:38px;width:38px;height:38px}
+  .why-ic svg{width:21px;height:21px}
+  .why-cat h4{font-size:1.05rem}
+  .why-close{margin-left:-42px}
+  .why-close h4{font-size:1.18rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .why-more>summary::after{transition:none}
+  .why-more[open] ul{animation:none}
+}
 /* framework diagram (Introduction 03, Dec 24) */
 .fw{margin:18px 0 2px -44px}
 .fw h4{margin:0 0 12px;font-size:1.12rem;letter-spacing:-.01em;color:var(--navy,#101827)}
@@ -3015,13 +3047,122 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
       <p>This app takes you through it step by step.</p>
     </div></details>
     <details class="mt-about mt-why intro-sec"><summary>Why should we know all 613 mitzvos?</summary><div class="mt-about-body">
-      <p class="why-lead"><i>Gedolei Yisroel throughout the generations have emphasized the importance of knowing all 613 mitzvos, as this deepens our understanding of Hashem’s will and our connection to His Torah. Some of their inspiring words are presented below.</i></p>
-      <p><b>To serve the King, know His commands.</b> You can't be a loyal servant without knowing what He asks. <i>(Kitzur Chareidim)</i></p>
-      <p><b>Learning them counts as doing them.</b> Learning all 613 is counted as though you fulfilled them. <i>(Smak, R' Chaim Vital)</i></p>
-      <p><b>Know them to live them.</b> Like a merchant who must know what he came to buy, you need to know the mitzvos to catch every chance to do one. <i>(Chafetz Chaim)</i></p>
-      <p><b>"Learn the Rambam's Mishneh Torah</b> in order to know the 613 mitzvos." <i>(Ohr HaYashar)</i></p>
-      <p>Happy is the one who arrives with his learning in his hand. <i>(Shulchan Aruch HaRav)</i></p>
-      <p class="src-more"><a href="#" id="srcOpen">All 29 sources →</a></p>
+      <h3 class="why-h">Why Learn the 613 Mitzvos?</h3>
+      <p class="why-intro">Throughout the generations, our greatest Torah leaders have emphasized the importance of knowing the Taryag Mitzvos. Their teachings reveal that mastering the 613 is far more than an exercise in memory — it can transform our relationship with Hashem, our Torah learning and the way we live.</p>
+      <div class="why-cats">
+        <article class="why-cat">
+          <div class="why-cat-head">
+            <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <div>
+              <h4>Strengthen your relationship with Hashem</h4>
+              <p>Knowing what Hashem asks of us is fundamental to serving Him with love, joy and devotion.</p>
+            </div>
+          </div>
+          <details class="why-more"><summary>Explore 5 Torah teachings</summary>
+            <ul>
+              <li><b>Sefer Chareidim &amp; Divrei Chayim:</b> A good soldier must know the King's orders.</li>
+              <li><b>Mesilas Yesharim:</b> Someone who truly loves their beloved seeks out every nuance that brings them happiness.</li>
+              <li><b>Rambam, Hilchos Lulav:</b> Serve Hashem with happiness and love.</li>
+              <li><b>Shelah HaKadosh:</b> Anyone who loves Hashem should commit the Taryag Mitzvos to memory.</li>
+              <li><b>Rav Yosef Chaim Sonnenfeld:</b> How can one accept the yoke of mitzvos without knowing what they are?</li>
+            </ul>
+          </details>
+        </article>
+        <article class="why-cat">
+          <div class="why-cat-head">
+            <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span>
+            <div>
+              <h4>Discover every opportunity to fulfil a mitzvah</h4>
+              <p>Imagine how many opportunities to fulfil Hashem's will pass us by simply because we are unaware of them.</p>
+            </div>
+          </div>
+          <details class="why-more"><summary>Explore 4 Torah teachings</summary>
+            <ul>
+              <li><b>Mesilas Yesharim:</b> Do not lose the countless opportunities to earn Olam Haba.</li>
+              <li><b>Sefer HaMitzvos HaKatzer:</b> Knowing the mitzvos enables us to fulfil them with the appropriate kavana.</li>
+              <li><b>Bamidbar 15:39, Tzitzis:</b> The mitzvah of tzitzis reminds us of all the mitzvos so that we may perform them.</li>
+              <li><b>Chafetz Chaim, Shmiras HaLashon:</b> Like a merchant who must know what he came to buy, we must know the mitzvos in order to remember and fulfil them.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="why-cat">
+          <div class="why-cat-head">
+            <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 20h10"/><path d="M12 20v-7"/><path d="M12 13c0-3.5-2.5-5.5-6.5-5.5 0 4 2 6.5 6.5 5.5Z"/><path d="M12 10c0-3.5 2.5-5.5 6.5-5.5 0 4-2 6.5-6.5 5.5Z"/></svg></span>
+            <div>
+              <h4>Grow into a better person</h4>
+              <p>Knowing the mitzvos gives us the tools to refine our character, overcome our weaknesses and recognize where we need to grow.</p>
+            </div>
+          </div>
+          <details class="why-more"><summary>Explore 3 Torah teachings</summary>
+            <ul>
+              <li><b>Sefer Chareidim:</b> How can we do complete teshuva if we do not know all the prohibitions?</li>
+              <li><b>Rambam, Hilchos Temura:</b> The mitzvos help us overcome the Yetzer Hara and refine our character.</li>
+              <li><b>Shelah HaKadosh:</b> Learning the Taryag Mitzvos leads to their performance and develops yiras chet.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="why-cat">
+          <div class="why-cat-head">
+            <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3Z"/></svg></span>
+            <div>
+              <h4>Build a foundation for all your Torah learning</h4>
+              <p>Mastering the Taryag Mitzvos provides a framework upon which a lifetime of Torah learning can be built.</p>
+            </div>
+          </div>
+          <details class="why-more"><summary>Explore 5 Torah teachings</summary>
+            <ul>
+              <li><b>Ohr HaYashar:</b> Learn the Rambam's Mishneh Torah or Sefer HaMitzvos to understand the mitzvos in depth.</li>
+              <li><b>R' Moshe Leib of Sassov:</b> First master the Taryag Mitzvos thoroughly, before advancing to pilpul.</li>
+              <li><b>Ohr HaShanim:</b> Every melamed should teach his students the Taryag Mitzvos, or at least those applicable today.</li>
+              <li><b>R' Mottel Slonimer:</b> Teach children the Taryag Mitzvos by heart.</li>
+              <li><b>Shulchan Aruch HaRav:</b> Happy is the person who comes to the next world with his learning in his hand — understood here as knowledge of the Taryag Mitzvos.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="why-cat">
+          <div class="why-cat-head">
+            <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 4.5 12.3 8.2 16 9.5l-3.7 1.3L11 14.5 9.7 10.8 6 9.5l3.7-1.3Z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/><path d="M18 3v3M16.5 4.5h3"/></svg></span>
+            <div>
+              <h4>Connect with all 613 mitzvos</h4>
+              <p>Even when we cannot practically perform certain mitzvos, learning and reciting them has profound spiritual significance.</p>
+            </div>
+          </div>
+          <details class="why-more"><summary>Explore 5 Torah teachings</summary>
+            <ul>
+              <li><b>Smak:</b> Reciting the Taryag Mitzvos is considered as though one performed them. Learn two or three in depth each day.</li>
+              <li><b>R' Chaim Vital:</b> A Jew should connect with all 613 mitzvos through thought, speech and action.</li>
+              <li><b>Shach, Poel Tzedek:</b> Reciting the Taryag Mitzvos daily fulfils the principle that Torah should not depart from one's mouth.</li>
+              <li><b>Rabbeinu Yitzchak Katz:</b> Reciting all 613 is considered as though one performed them, with significance regarding gilgul.</li>
+              <li><b>Chida:</b> Recite the Taryag Mitzvos at least once a week; it is considered as though one performed them.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="why-cat">
+          <div class="why-cat-head">
+            <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 4A3 3 0 0 0 6.5 7 3.5 3.5 0 0 0 4.5 10.2 3.5 3.5 0 0 0 6 16.5a3 3 0 0 0 3.5 3.5c1.4 0 2.5-1.1 2.5-2.5v-11C12 5.1 10.9 4 9.5 4Z"/><path d="M14.5 4A3 3 0 0 1 17.5 7a3.5 3.5 0 0 1 2 3.2 3.5 3.5 0 0 1-1.5 6.3 3 3 0 0 1-3.5 3.5c-1.4 0-2.5-1.1-2.5-2.5v-11C12 5.1 13.1 4 14.5 4Z"/><path d="M8.5 9c.9.8.9 2.2 0 3M15.5 9c-.9.8-.9 2.2 0 3"/></svg></span>
+            <div>
+              <h4>Carry the Torah with you throughout your life</h4>
+              <p>Once the mitzvos become part of your memory, you can review them anytime and anywhere.</p>
+            </div>
+          </div>
+          <details class="why-more"><summary>Explore 7 Torah teachings</summary>
+            <ul>
+              <li><b>Sefer Chareidim:</b> Review the Taryag Mitzvos daily or weekly and commit them to memory.</li>
+              <li><b>Sefer Chareidim:</b> Begin the day by reading all 613 mitzvos and then reciting them from memory.</li>
+              <li><b>Radvaz:</b> Carry a pocket list of the Taryag Mitzvos wherever you go and review them daily.</li>
+              <li><b>Sefer Derech Chaim:</b> Review 100 mitzvos each weekday and 13 on Shabbos.</li>
+              <li><b>R' Moshe Chassid of Prague:</b> Review three mitzvos a day so that they remain on the tip of your tongue.</li>
+              <li><b>Rabbi Greenwald of Poppa:</b> Discover a personal insight in each mitzvah to help you remember it.</li>
+              <li><b>Harav from Petisberg, Hadras Melech:</b> Review the mitzvos every month until you know them by heart.</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+      <div class="why-close">
+        <h4>Make the 613 part of your life</h4>
+        <p>For generations, our Gedolim have encouraged us not merely to learn the Taryag Mitzvos, but to master them.</p>
+        <p>The Rambam Learning Engine is designed to help you achieve precisely that — systematically, interactively and in just a few minutes a day.</p>
+      </div>
     </div></details>
     <details class="mt-about intro-sec"><summary>Building a map of the Torah</summary><div class="mt-about-body">
       <p>The goal of this app is to give you a <b>frame of reference for all your Torah learning.</b></p>
@@ -6125,7 +6266,6 @@ document.addEventListener("click", function (e) {
 }, true);
 try{ if(/[?&]new\b/.test(location.search)){ localStorage.removeItem("rle_entered"); localStorage.removeItem("rle_guest"); history.replaceState(null,"",location.pathname); } }catch(x){}
 document.addEventListener("click",function(e){document.querySelectorAll(".mt-about").forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});
-document.addEventListener("click",function(e){var t=e.target;if(t&&t.id==="srcOpen"){e.preventDefault();var m=document.getElementById("srcModal");m.hidden=false;document.querySelectorAll(".mt-about").forEach(function(d){d.open=false;});}else if(t&&(t.classList&&t.classList.contains("src-x")||t.id==="srcModal")){document.getElementById("srcModal").hidden=true;}});
 try{ if(/[?&]login\b/.test(location.search)){ localStorage.removeItem('rle_entered'); localStorage.removeItem('rle_guest'); } }catch(x){}
 function rleBarSync(){ var b=document.getElementById("homeBar"); if(!b) return; var hide=!!user; try{ hide = hide || sessionStorage.getItem("rle_skip")==="1"; }catch(x){} b.hidden=hide; }
 document.addEventListener("click", function(e){ var t=e.target; if(!t||!t.id) return;
@@ -6195,7 +6335,6 @@ auth.onAuthStateChanged((u) => {
 });
 }
 </script>
-<div id="srcModal" hidden><div class="src-card"><button type="button" class="src-x" aria-label="Close">✕</button><h3>Why learn the 613: 29 sources</h3><ol><li><b>Sefer Chareidim &amp; Divrei Chayim:</b> &quot;I want to be a good soldier.&quot; A soldier must know the King&#x27;s orders.</li><li><b>Mesilas Yesharim:</b> If I really love my beloved, I will search out every nuance that makes him happy. Show your love for Hashem.</li><li><b>Sefer Chareidim:</b> How else can I do teshuva if I don&#x27;t know all the prohibitions?</li><li><b>Mesilas Yesharim:</b> I will not lose the countless opportunities to earn Olam Haba.</li><li><b>Rambam, Hilchos Lulav:</b> Being happy and in love with Hashem.</li><li><b>Rambam, Hilchos Temura:</b> The mitzvos have the power to help me overcome the Yetzer Hara and refine my character.</li><li><b>Sefer HaMitzvos HaKatzer:</b> Mitzvos d&#x27;Oraisa need kavana, so one has to know them all to have kavana for them.</li><li><b>Bamidbar 15:39, Tzitzis:</b> Predicated on knowing the 613 mitzvos in order to do them.</li><li><b>Sefer Chareidim:</b> Recite the Taryag Mitzvos every day or week, to be aware of every opportunity, and learn them by heart.</li><li><b>Sefer Chareidim:</b> Start the day with a verbal reading of all the Taryag Mitzvos, then recite them from memory.</li><li><b>The Smak:</b> Reciting the Taryag Mitzvos counts as having done them. Learn two or three mitzvos a day in depth.</li><li><b>R&#x27; Chaim Vital:</b> A Jew has to fulfil all 613 in thought, words and action. Reciting all 613 fulfils all three.</li><li><b>Ohr HaYashar:</b> Learn the Rambam&#x27;s Mishneh Torah or his Sefer HaMitzvos in order to know the Taryag Mitzvos in depth too.</li><li><b>The Shach, Poel Tzedek:</b> Reciting the Taryag Mitzvos each day fulfils &quot;this Torah shall not depart from your mouth.&quot;</li><li><b>Rabbeinu Yitzchak Katz:</b> Reciting all 613 counts as though one did them, saving oneself from a gilgul.</li><li><b>The Chida:</b> Follow the Shach: recite all the Taryag Mitzvos at least once a week. It counts as though he did them all.</li><li><b>The Radvaz:</b> Carry a pocket list of the Taryag Mitzvos wherever you go and review them daily.</li><li><b>Shelah HaKadosh:</b> Anyone who loves Hashem should commit the Taryag Mitzvos to memory.</li><li><b>Shelah HaKadosh:</b> Learn the Taryag Mitzvos first, because learning them brings one to do them and become a yerei chet.</li><li><b>Sefer Derech Chaim:</b> Learn 100 mitzvos a day and 13 on Shabbos, completing all 613 once a week.</li><li><b>Shulchan Aruch HaRav:</b> Happy is the one who comes here with his learning in his hand. &quot;His learning&quot; refers to the Taryag Mitzvos.</li><li><b>Ohr HaShanim:</b> Every melamed should teach his students all the Taryag Mitzvos in the pesukim with Rashi, or at least those that apply today.</li><li><b>R&#x27; Moshe Leib of Sassov:</b> First master the Taryag Mitzvos thoroughly, only then learn pilpul.</li><li><b>R&#x27; Moshe Chassid of Prague:</b> Once you know the Taryag Mitzvos by heart, you can review them anytime. Review three a day and they will stay on the tip of your tongue.</li><li><b>Rabbi Greenwald of Poppa:</b> To remember the Taryag Mitzvos, find a new insight of your own in each one.</li><li><b>Chafetz Chaim, Shmiras HaLashon:</b> Without knowing the Taryag Mitzvos we can&#x27;t fully fulfil tzitzis. Like a merchant who must first know what he came to buy.</li><li><b>R&#x27; Mottel Slonimer:</b> Teach children all the Taryag Mitzvos by heart: &quot;place it in their mouths.&quot;</li><li><b>Harav from Petisberg, Hadras Melech:</b> Review the mitzvos every month until you know them by heart. Count them on your fingers.</li><li><b>Rav Yosef Chaim Zonnenfeld:</b> Taught his son the Taryag Mitzvos instead of a Bar Mitzvah drasha: how can he accept the yoke of mitzvos without knowing them?</li></ol></div></div>
 
 <script>
 /* Learning time: counts active minutes on learning screens (not home), saved on this device. */
