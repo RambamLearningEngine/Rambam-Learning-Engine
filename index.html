@@ -1388,14 +1388,14 @@ button.hm-row:hover{background:rgba(176,141,87,.07)}
 .ct-tile.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.35)}
 .ct-tile.lift{opacity:.25}
 .ct-slot .ct-tile{border:0;background:transparent;padding:2px 4px;box-shadow:none!important}
-.fall-stage{min-height:150px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
-.fall-card{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:linear-gradient(160deg,#fff,#f8f3ea);border:2.5px solid #1f2a44;border-radius:16px;box-shadow:5px 5px 0 #1f2a44;padding:18px 22px;text-align:center;max-width:340px;width:100%;animation:fallDrop .55s cubic-bezier(.2,.9,.3,1.15)}
+.fall-stage{--fall-distance:124px;min-height:268px;display:flex;align-items:flex-start;justify-content:center;padding:10px 8px calc(var(--fall-distance) + 14px);overflow:hidden;position:relative;border:1px dashed var(--line);border-radius:16px;background:linear-gradient(180deg,#fdfbf6,#f4eee1);margin-top:12px}.fall-stage:after{content:"";position:absolute;bottom:9px;left:8%;right:8%;height:3px;background:var(--line);border-radius:3px;pointer-events:none}.fall-card{position:relative;z-index:1}.fall-card.rc-ghost{animation:none!important;transform:none!important}.fall-card.lift{animation-play-state:paused;opacity:.28}.fall-card.settled{animation:none!important;transform:translateY(var(--fall-distance))}.fall-bucket.answer-right{outline:4px solid #238447;outline-offset:2px}.fall-bucket.answer-wrong{outline:3px solid #b7342b;outline-offset:2px}.fall-progress{height:6px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}.fall-progress i{display:block;height:100%;background:var(--gold);transition:width .2s}.review-diagnostic{text-align:left;margin:18px 0 8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.review-diagnostic h3{margin:0 0 6px;font-size:1rem}.review-diagnostic ul{margin:8px 0;padding-left:20px;line-height:1.5}.review-diagnostic li+li{margin-top:8px}.review-diagnostic .trans{font-size:.9rem}.review-diagnostic .q-quote{font-size:.9rem;padding:4px}.fall-bucket:focus-visible,.rc-tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}@media(max-width:520px){.fall-stage{--fall-distance:98px;min-height:222px}.fall-buckets{grid-template-columns:repeat(2,minmax(0,1fr))}.fall-card .fc-he{font-size:1.25rem}.fall-card{padding:12px 10px}}@media(prefers-reduced-motion:reduce){.fall-card.settled{transform:none}.fall-stage{--fall-distance:0px;min-height:130px}}
+.fall-card{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:linear-gradient(160deg,#fff,#f8f3ea);border:2.5px solid #1f2a44;border-radius:16px;box-shadow:5px 5px 0 #1f2a44;padding:18px 22px;text-align:center;max-width:340px;width:100%;animation:fallDrop 4.2s linear both}
 .fall-card .fc-he{font-family:"Frank Ruhl Libre","SBL Hebrew","Times New Roman",serif;font-size:1.6rem;font-weight:700;line-height:1.2}
 .fall-card .fc-en{font-weight:800;margin-top:3px}
 .fall-card .fc-drag{font-size:12px;color:var(--muted);font-weight:700;margin-top:7px}
 .fall-card.good{border-color:var(--good-border);background:var(--good-bg);box-shadow:5px 5px 0 var(--good-border)}
-.fall-card.bad{animation:shake .35s ease;border-color:var(--bad-border);background:var(--bad-bg)}
-@keyframes fallDrop{from{transform:translateY(-64px);opacity:0}to{transform:none;opacity:1}}
+.fall-card.bad{border-color:var(--bad-border);background:var(--bad-bg)}
+@keyframes fallDrop{from{transform:translateY(0)}to{transform:translateY(var(--fall-distance))}}
 .fall-buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:8px}
 .fall-bucket{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;border:2.5px solid #1f2a44;color:#fff;font-weight:800;box-shadow:3px 3px 0 #1f2a44;cursor:pointer}
 .fall-bucket .fb-he{font-family:"Frank Ruhl Libre","SBL Hebrew","Times New Roman",serif;font-size:1.15rem;line-height:1.15}
@@ -2976,7 +2976,21 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 }
 </style>
 
-</head>
+<style>
+/* Quiet, optional learning path. Preserve the existing shelf/menu layouts. */
+.game-tile small{display:block;font-size:.73rem;font-weight:600;color:#656d77;line-height:1.2;text-align:center}.selected-spine{outline:3px solid var(--gold)!important;outline-offset:3px}.focus-entry{display:grid;grid-template-columns:1fr auto;gap:4px 14px;text-align:left;width:min(100%,420px);margin:16px auto 8px;padding:16px 20px;position:relative;border-radius:18px;border:1.5px solid #b08d57;background:#fffdf8;color:#101827;box-shadow:0 6px 18px rgba(65,50,27,.09);cursor:pointer}
+.focus-entry strong,.focus-entry-kicker,.focus-entry>span:not(.focus-entry-arrow){grid-column:1}.focus-entry-kicker{font-weight:800;color:#8b6a38;font-size:.9rem}.focus-entry strong{font-size:1.15rem}.focus-entry>span:not(.focus-entry-kicker):not(.focus-entry-arrow){font-size:.86rem;color:#555c67}.focus-entry-arrow{grid-column:2;grid-row:1/4;align-self:center;font-size:1.8rem;color:#8b6a38}.focus-entry:hover,.focus-entry:focus-visible{border-color:#735529;box-shadow:0 10px 22px rgba(65,50,27,.15)}.focus-entry:focus-visible{outline:3px solid #b08d57;outline-offset:2px}
+.study-steps{display:flex;max-width:620px;margin:0 auto 14px;justify-content:center;align-items:center;gap:8px;font-size:.84rem;color:#666d78;flex-wrap:wrap}
+.study-steps span{padding:7px 12px;border:1px solid transparent;border-radius:999px}.study-steps .active{background:#f3e8ce;border-color:#b08d57;color:#5d451d;font-weight:850}.study-steps .done{color:#376c50;font-weight:700}.study-steps i{font-style:normal;color:#8d774f}
+body.focused-study #page-learn{background:radial-gradient(ellipse at 50% 10%,#fffdf8 0,#f7f4ee 68%);min-height:calc(100dvh - 65px)}
+body.focused-study #learnHost{max-width:780px;margin:0 auto;padding-bottom:32px}
+.focus-selection{max-width:620px;margin:auto}.focus-selection .goal-tracks button{min-height:72px}.focus-selection .goal-tracks strong{display:block;font-size:1.1rem}.focus-selection .goal-tracks small{display:block;margin-top:4px}.focus-selection .focus-note{margin-top:12px;color:#6b7280}
+@media(max-width:520px){.focus-entry{margin-top:12px}.study-steps{gap:3px}.study-steps span{padding:6px 8px;font-size:.82rem}}
+</style><style>
+#page-mitzvot .mz-stage .mz-pager:not(.all):not(.mz-test) .mz-arr{z-index:8}
+#hmMzDet .mz-detail-close{float:left;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;margin:0 0 6px 7px}
+#hmMzDet .mz-detail-close:focus-visible{outline:2px solid var(--gold)}
+</style></head>
 <body class="on-home">
 <div class="wrap">
   <div class="statusbar" role="banner">
@@ -3018,6 +3032,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
         <button class="level-sm" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button>
         <button class="level-sm" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button>
       </div>
+      <button type="button" class="focus-entry" id="focusEntry"><span class="focus-entry-kicker" lang="he" dir="rtl">סדר לימוד</span><strong>Focused learning</strong><span>Learn · Recall · Review</span><span class="focus-entry-arrow" aria-hidden="true">›</span></button>
       <button type="button" class="mt-entry" data-go="tree"><span class="mt-entry-he" lang="he" dir="rtl">ספר המדע</span><span>Madda tree</span><span class="mt-proto">Prototype</span></button>
       <div id="homeAcct"><div class="gate-card"><button type="button" class="primary" id="btnHomeSignIn">Sign in</button><button type="button" id="btnHomeGuest">Skip</button></div><div id="homeAcctSlot" hidden></div></div>
       
@@ -3035,7 +3050,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
       <details class="about"><summary>About</summary>
       Mitzvah lists, counts and sefer descriptions are the Rambam's own words from his introduction to Mishneh Torah.<br>
       Hebrew: Wikisource edition (CC-BY-SA). English: Moses Hyamson translation (public domain).<br>
-      Progress is saved on this device only.
+      Progress is saved on this device; sign-in can sync it across devices.
       </details>
     </footer>
   </div>
@@ -3310,7 +3325,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
       <li><b>7-9-6</b> = Zeraim, Avodah, Korbanot</li>
       <li><b>8-5-5-5-5</b> = Taharah, Nezikin, Kinyan, Mishpatim, Shoftim</li>
     </ul>
-    <p>Dial it once and you know all 14 sefarim and all 83 hilchot.</p>
+    <p>Dial it once and recall how many hilchot belong to each sefer.</p>
     <button type="button" class="primary big-btn" id="btnClosePhone">Got it</button>
   </div>
 </div>
@@ -3612,6 +3627,7 @@ POOL.bfill = BOOKS.map(function (b) { return "B.fill." + b.n; });
 POOL.bnext = BOOKS.slice(0, 13).map(function (b) { return "B.next." + b.n; });
 POOL.L1 = [].concat(POOL.bname, POOL.bnum, POOL.btheme, POOL.bdesc, POOL.bfill, POOL.bnext);
 POOL.hsort = HIL.map(function (h) { return "H.sefer." + h.a; });
+POOL.horder = HIL.map(function(h){return "H.order."+h.a;});
 POOL.hcount = BOOKS.map(function (b) { return "H.count." + b.n; });
 POOL.hmc = HIL.map(function (h) { return "H.mc." + h.a; });
 POOL.L2 = [].concat(POOL.hsort, POOL.hcount, POOL.hmc);
@@ -3622,8 +3638,10 @@ POOL.mhil = locMZ.map(function (m) { return "M.hil." + m.a + "." + m.i; });
 POOL.msef = locMZ.map(function (m) { return "M.sef." + m.a + "." + m.i; });
 POOL.L3 = [].concat(POOL.mtype, POOL.mhil, POOL.msef);
 POOL.hname = HIL.map(function (h) { return "H.name." + h.a; });
+POOL.morder = locMZ.filter(function(m){return m.h.n>1;}).map(function(m){return "M.order."+m.a+"."+m.i;});
 POOL.men = drillMZ.map(function (m) { return "M.en." + m.a + "." + m.i; });
 POOL.ALL = [].concat(POOL.L1, POOL.L2, POOL.L3, POOL.hname, POOL.men);
+function rleReviewPool(scope){var base=scope===1?POOL.L1:scope===2?POOL.L2.concat(POOL.hname):scope===3?POOL.L3.concat(POOL.men):POOL.ALL;var order=scope===1?[]:scope===2?POOL.horder:scope===3?POOL.morder:POOL.horder.concat(POOL.morder);return base.concat(order.filter(function(k){return !!S.L[k];}));}
 function keysForSefer(n) { return ["B.name." + n, "B.num." + n, "B.theme." + n, "B.desc." + n].concat(n < 14 ? ["B.next." + n] : []); }
 function keysForHilchah(a) {
   var h = HMAP[a]; var k = ["H.sefer." + a, "H.mc." + a];
@@ -3690,12 +3708,9 @@ function confetti() {
   }
 }
 function celebrate(title, sub) {
-  confetti(); sfx(true);
-  var w = document.createElement("div"); w.className = "celebrate";
-  w.innerHTML = '<div class="cbox" role="alert"><div class="cbig">🎉</div><h3 style="margin:6px 0">' + esc(title) + '</h3><p class="trans" style="margin:0 0 12px">' + esc(sub || "") + '</p><button type="button" class="primary">Keep going</button></div>';
-  document.body.appendChild(w);
-  var close = function () { w.remove(); };
-  w.querySelector("button").onclick = close; setTimeout(close, 4500);
+  sfx(true);
+  // Acknowledge a milestone without covering the learner's next action.
+  toast(title + (sub ? " · " + sub : ""));
 }
 
 /* ---------- navigation ---------- */
@@ -3796,6 +3811,7 @@ function go(page, backTo) {
   if (!document.getElementById("page-" + page)) page = "home"; /* stale routes land on Home instead of breaking */
   if (page === "tree" && !SHOW_TREE_PROTOTYPE) { page = backTo || "home"; backTo = null; } /* Dec 22: tree prototype parked — see SHOW_TREE_PROTOTYPE */
   if (lightTimer && page !== "lightning") stopLightning(true);
+  $$(".celebrate").forEach(function(el){el.remove();});
   $$(".page").forEach(function (p) { p.classList.remove("active"); });
   $("#page-" + page).classList.add("active");
   current = page;
@@ -3803,6 +3819,7 @@ function go(page, backTo) {
   $("#sbHome").setAttribute("data-go", backTo || "home");
   $("#sbHome").innerHTML = backTo && backTo !== "home" ? "&larr; Back" : "&larr; Home";
   document.body.classList.toggle("on-home", page === "home");
+  document.body.classList.toggle("focused-study", page === "learn");
   ["play", "learn", "browse", "goal"].forEach(function (p) { if (p !== page) { var hh = $("#" + p + "Host"); if (hh) hh.innerHTML = ""; } });
   [1, 2, 3].forEach(function (k) { var lh = $("#lvl" + k); if (lh && LEVEL_PAGE[page] !== k) lh.innerHTML = ""; });
   $("#sbTitle").textContent = LEVEL_PAGE[page] ? LVL_HE[LEVEL_PAGE[page]] + " · " + LVL_EN[LEVEL_PAGE[page]] : (TITLES[page] || "");
@@ -3908,6 +3925,19 @@ function build(key, optPool) {
       q.correct = b.n; q.layout = "sefer"; q.sayText = "הלכות " + h.he;
       q.explain = "<b>" + esc(h.tr) + "</b> is hilchah " + h.a.split(".")[1] + " of " + hilOfSefer(h.s).length + " in " + esc(b.translit) + ' · <span dir="rtl">' + esc(b.hebrew) + "</span>.";
       break;
+    case "H.order":
+      h=HMAP[p[2]+"."+p[3]]; b=seferOf(h.s);
+      q.kicker="Hilchah order";q.prompt="What is this hilchah's position in its sefer?";
+      q.media='<div class="q-quote"><span lang="he" dir="rtl">הלכות '+esc(h.he)+'</span><br>'+esc(h.tr)+' · Sefer '+esc(b.translit)+'</div>';
+      q.correct=+h.a.split(".")[1];q.layout="two";
+      opts=numOpts(q.correct,1,hilOfSefer(h.s).length).map(function(n){return{id:n,html:String(n)};});
+      q.explain='<b>'+esc(h.tr)+'</b> is hilchah '+q.correct+' of '+hilOfSefer(h.s).length+' in '+esc(b.translit)+'.';break;
+    case "M.order":
+      m=mzOf(p[2]+"."+p[3],+p[4]);h=m.h;
+      q.kicker="Mitzvah order";q.prompt="Where in this hilchah is this mitzvah listed?";
+      q.media=mzBlock(m)+'<p class="q-sub">Hilchot '+esc(h.tr)+'</p>';
+      q.correct=m.i+1;q.layout="two";opts=numOpts(q.correct,1,h.n).map(function(n){return{id:n,html:String(n)};});
+      q.explain='Mitzvah <b>'+q.correct+' of '+h.n+'</b> in Hilchot '+esc(h.tr)+' · '+esc(cap(m.en))+'.';break;
     case "H.count":
       b = seferOf(+p[2]); var cnt = hilOfSefer(b.n).length;
       q.kicker = SHOW_PHONE ? "Phone number" : "How many hilchot"; q.prompt = 'How many hilchot are in <span class="heb" dir="rtl">' + esc(b.hebrew) + "</span>?";
@@ -3985,10 +4015,10 @@ function build(key, optPool) {
 
 /* ---------- lesson runner ---------- */
 function Runner(host, opts) {
-  this.host = host; this.o = opts || {}; this.queue = []; this.idx = 0; this.right = 0; this.asked = 0; this.streak = 0; this.best = 0; this.xp = 0; this.requeued = {};
+  this.host = host; this.o = opts || {}; this.queue = []; this.idx = 0; this.right = 0; this.asked = 0; this.streak = 0; this.best = 0; this.xp = 0; this.requeued = {}; this.firstResults = {}; this.recovered = {};
 }
 Runner.prototype.start = function (keys) {
-  this.queue = keys.slice(); this.total = keys.length; this.idx = 0; this.right = 0; this.asked = 0; this.streak = 0; this.best = 0; this.xp = 0; this.requeued = {};
+  this.queue = keys.slice(); this.total = keys.length; this.idx = 0; this.right = 0; this.asked = 0; this.streak = 0; this.best = 0; this.xp = 0; this.requeued = {}; this.firstResults = {}; this.recovered = {};
   if (!keys.length) { this.host.innerHTML = '<div class="card empty">Nothing here yet.</div>'; return; }
   this.show();
 };
@@ -3996,7 +4026,7 @@ Runner.prototype.show = function () {
   var self = this; var key = this.queue[this.idx]; var q = build(key, this.o.optPool); this.q = q; this.answered = false;
   var pct = Math.round(this.idx / this.queue.length * 100);
   this.host.innerHTML =
-    '<div class="q-wrap">' +
+    (this.o.study ? studySteps(1) : '') + '<div class="q-wrap">' +
     '<div class="q-head"><button type="button" class="icon-btn" data-quit aria-label="End lesson">✕</button><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span class="chip">' + (this.idx + 1) + "/" + this.queue.length + "</span></div>" +
     '<div class="card q-card">' +
     '<div class="q-kicker">' + esc(this.o.kickerFor ? this.o.kickerFor(key) : (this.o.kicker || q.kicker)) + "</div>" +
@@ -4014,6 +4044,8 @@ Runner.prototype.answer = function (btn) {
   if (this.answered) return; this.answered = true;
   var q = this.q; var id = btn.getAttribute("data-id"); var ok = String(q.correct) === id;
   this.asked++;
+  if (!Object.prototype.hasOwnProperty.call(this.firstResults, q.key)) this.firstResults[q.key] = ok;
+  else if (!this.firstResults[q.key] && ok) this.recovered[q.key] = true;
   $$(".opt", this.host).forEach(function (b) { var bid = b.getAttribute("data-id"); if (bid === String(q.correct)) b.classList.add("right"); else if (b !== btn) b.classList.add("dim"); b.disabled = true; });
   if (!ok) btn.classList.add("wrong");
   grade(q.key, ok); sfx(ok);
@@ -4024,7 +4056,7 @@ Runner.prototype.answer = function (btn) {
   }
   var fb = $(".feedback-host", this.host);
   var self = this;
-  fb.innerHTML = '<div class="feedback ' + (ok ? "good" : "bad") + '"><strong>' + (ok ? pick(["Correct.", "Yes!", "Exactly.", "Right."]) + (this.streak >= 3 ? " " + this.streak + " in a row." : "") : "Not quite. This one will come back soon.") + "</strong><br>" + q.explain +
+  fb.innerHTML = '<div class="feedback ' + (ok ? "good" : "bad") + '"><strong>' + (ok ? pick(["Correct.", "Yes!", "Exactly.", "Right."]) + (this.streak >= 3 ? " " + this.streak + " in a row." : "") : (this.o.noRequeue || this.requeued[q.key] && this.queue.slice(this.idx + 1).indexOf(q.key) < 0 ? "Not quite. Read the correct answer." : "Not quite. This one will come back soon.")) + "</strong><br>" + q.explain +
     '<div class="row-actions"><button type="button" class="primary" data-next>' + (this.idx + 1 >= this.queue.length ? "Finish" : "Next") + "</button>" + (q.sayText ? sayBtn(q.sayText) : "") + "</div></div>";
   var nb = $("[data-next]", fb); nb.onclick = function () { self.next(); }; nb.focus({ preventScroll: true });
   fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -4035,14 +4067,17 @@ Runner.prototype.finish = function (quit) {
   var self = this;
   if (!quit && this.asked) { addXP(5, true); this.xp += 5; tyDone(); }
   var acc = this.asked ? Math.round(this.right / this.asked * 100) : 0;
-  if (this.o.onFinish) { this.o.onFinish({ quit: quit, right: this.right, asked: this.asked, points: this.xp, acc: acc }); return; }
-  if (!quit && acc === 100 && this.asked >= 5) confetti();
+  var firstKeys = Object.keys(this.firstResults), missed = firstKeys.filter(function (k) { return !self.firstResults[k]; }), firstCorrect = firstKeys.length - missed.length, recovered = Object.keys(this.recovered).length;
+  var firstAcc = firstKeys.length ? Math.round(firstCorrect / firstKeys.length * 100) : 0;
+  if (this.o.onFinish) { this.o.onFinish({ quit: quit, right: this.right, asked: this.asked, points: this.xp, acc: acc, firstCorrect: firstCorrect, firstAsked: firstKeys.length, missed: missed, recovered: recovered }); return; }
+  if (!quit && firstAcc === 100 && firstKeys.length >= 5) confetti();
   this.host.innerHTML = '<div class="q-wrap"><div class="card summary">' +
     '<div class="q-kicker">' + (quit ? "Lesson ended" : "Lesson complete") + "</div>" +
-    '<div class="big">' + acc + "%</div><p class=\"trans\">" + this.right + " of " + this.asked + " correct</p>" +
+    '<div class="big">' + firstAcc + '%</div><p class="trans">' + firstCorrect + ' of ' + firstKeys.length + ' correct on the first attempt' + (recovered ? ' · ' + recovered + ' recovered on retry' : '') + '</p>' +
     '' +
-    (acc < 100 && this.asked ? '<p class="trans">The ones you missed will come back in Smart Review.</p>' : "") +
-    '<div class="row-actions" style="justify-content:center"><button type="button" class="primary" data-again>Another round</button><button type="button" data-home>Done</button></div></div></div>';
+    rleDiagnosticHTML(missed, recovered) +
+    '<div class="row-actions" style="justify-content:center">' + (missed.length ? '<button class="primary" type="button" data-retry>Practise missed items</button>' : '') + '<button type="button" class="primary" data-again>Another round</button><button type="button" data-home>Done</button></div></div></div>';
+  var retry = $("[data-retry]", this.host); if (retry) retry.onclick = function () { self.start(missed); };
   $("[data-again]", this.host).onclick = function () { if (self.o.again) self.o.again(); };
   $("[data-home]", this.host).onclick = function () { if (self.o.done) self.o.done(); else go("home"); };
 };
@@ -4146,7 +4181,7 @@ function renderExplore(host) {
 function OrderGame(host, items, opts) {
   this.host = host; this.items = items; this.o = opts || {}; this.reset();
 }
-OrderGame.prototype.reset = function () { this.placed = []; this.pool = shuffle(this.items.map(function (x, i) { return i; })); this.checked = false; this.render(); };
+OrderGame.prototype.reset = function () { this.placed = []; this.pool = shuffle(this.items.map(function (x, i) { return i; })); this.checked = false; this.shown = false; this.firstCheck = true; this.render(); };
 OrderGame.prototype.render = function () {
   var self = this, it = this.items;
   var label = function (i) { var x = it[i]; return (x.img ? '<img src="' + x.img + '" alt="">' : "") + '<span>' + x.html + "</span>"; };
@@ -4169,35 +4204,35 @@ OrderGame.prototype.render = function () {
   $("[data-show]", this.host).onclick = function () { self.placed = it.map(function (x, i) { return i; }); self.pool = []; self.checked = true; self.shown = true; self.render(); };
   $("[data-check]", this.host).onclick = function () {
     self.checked = true; var c = self.placed.filter(function (i, p) { return i === p; }).length;
-    tyDone(); if (!self.shown) { if (c === it.length) { addXP(it.length >= 10 ? 30 : 15); sfx(true); confetti(); } else { sfx(false); } }
-    if (self.o.onCheck) self.o.onCheck(c === it.length);
+    tyDone(); if (!self.shown && self.firstCheck) { self.firstCheck=false; if(c===it.length){addXP(it.length>=10?30:15);confetti();} if(self.o.onCheck)self.o.onCheck(c===it.length,self.placed.slice()); } sfx(c===it.length);
     self.render();
   };
   if (this.o.afterRender) this.o.afterRender(this.host);
 };
 tabRender["books-order"] = function (h) {
-  new OrderGame(h, BOOKS.map(function (b) { return { img: b.img, html: '<span class="heb" dir="rtl" style="font-size:17px">' + esc(b.hebrew) + '</span> <span class="trans">' + esc(b.translit) + "</span>" }; }), { title: "Put the 14 sefarim in order", sub: "Click the sefarim from 1 to 14. Click a placed one to send it back." });
+  new OrderGame(h, BOOKS.map(function (b) { return { img: b.img, html: '<span class="heb" dir="rtl" style="font-size:17px">' + esc(b.hebrew) + '</span> <span class="trans">' + esc(b.translit) + "</span>" }; }), { title: "Put the 14 sefarim in order", sub: "Click the sefarim from 1 to 14. Click a placed one to send it back.", onCheck:function(ok,placed){placed.forEach(function(n,i){grade("B.num."+(i+1),n===i);});} });
 };
 /* picture match */
 tabRender["books-match"] = function (host) {
-  var set = shuffle(BOOKS).slice(0, 6); var sel = null, left = 6, moves = 0, t0 = Date.now();
+  var set = shuffle(BOOKS).slice(0, 6); var sel = null, left = 6, moves = 0, t0 = Date.now(),wrong={};
   var tiles = shuffle(set.map(function (b) { return { n: b.n, k: "p", html: '<img src="' + b.img + '" alt="Picture">' }; }).concat(set.map(function (b) { return { n: b.n, k: "w", html: '<span class="heb" dir="rtl" style="font-size:17px">' + esc(b.hebrew) + '</span><span class="trans">' + esc(b.translit) + "</span>" }; })));
   host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Picture match</h3><p class="trans" style="margin:0">Click a picture, then its sefer. Six pairs.</p><div class="row-actions"><span class="chip" id="mMoves">Moves: 0</span><button type="button" id="mNew">New board</button></div><div class="match-grid">' +
     tiles.map(function (t, i) { return '<button type="button" class="tile" data-t="' + i + '">' + t.html + "</button>"; }).join("") + '</div><div id="mDone" aria-live="polite"></div></div>';
   $("#mNew").onclick = function () { tabRender["books-match"](host); };
   $$(".tile", host).forEach(function (el) {
     el.onclick = function () {
-      var t = tiles[+el.getAttribute("data-t")];
+      if(el.disabled||!host.isConnected)return;var t = tiles[+el.getAttribute("data-t")];
       if (!sel) { sel = { el: el, t: t }; el.classList.add("sel"); return; }
       if (sel.el === el) { el.classList.remove("sel"); sel = null; return; }
+      if(sel.t.k===t.k){sel.el.classList.remove("sel");sel={el:el,t:t};el.classList.add("sel");return;}
       moves++; $("#mMoves").textContent = "Moves: " + moves;
       if (sel.t.n === t.n && sel.t.k !== t.k) {
-        var a = sel.el; a.classList.remove("sel"); grade("B.name." + t.n, true); sfx(true);
-        setTimeout(function () { a.classList.add("done"); el.classList.add("done"); }, 150);
+        var a = sel.el; a.classList.remove("sel"); if(!wrong[t.n]) grade("B.name." + t.n, true); sfx(true);a.disabled=true;el.disabled=true;
+        a.classList.add("done"); el.classList.add("done");
         left--; sel = null;
-        if (!left) { tyDone(); var secs = Math.round((Date.now() - t0) / 1000); addXP(20); confetti(); $("#mDone").innerHTML = '<div class="good" style="margin-top:12px"><strong>All matched in ' + moves + " moves, " + secs + 's.</strong><div class="row-actions"><button type="button" class="primary" id="mAgain">Play again</button></div></div>'; $("#mAgain").onclick = function () { tabRender["books-match"](host); }; }
+        if (!left) { tyDone(); var secs = Math.round((Date.now() - t0) / 1000); addXP(20); confetti(); $("#mDone",host).innerHTML = '<div class="good" style="margin-top:12px"><strong>All matched in ' + moves + " moves, " + secs + 's.</strong>' + rleDiagnosticHTML(Object.keys(wrong).map(function(n){return "B.name."+n;})) + '<div class="row-actions"><button type="button" class="primary" id="mAgain">Play again</button></div></div>'; $("#mAgain").onclick = function () { tabRender["books-match"](host); }; }
       } else {
-        sfx(false); var b = sel.el; b.classList.remove("sel"); b.classList.add("miss"); el.classList.add("miss");
+        var photo=sel.t.k==="p"?sel.t:t;wrong[photo.n]=true;grade("B.name."+photo.n,false);sfx(false);var b = sel.el; b.classList.remove("sel"); b.classList.add("miss"); el.classList.add("miss");
         setTimeout(function () { b.classList.remove("miss"); el.classList.remove("miss"); }, 400); sel = null;
       }
     };
@@ -4252,7 +4287,7 @@ tabRender["hilchot-horder"] = function (host) {
   var picker = '<div style="margin-top:10px"><select id="hoSel" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);width:100%;max-width:360px">' + BOOKS.map(function (b) { return '<option value="' + b.n + '"' + (b.n === orderSefer ? " selected" : "") + ">" + b.n + " · " + esc(b.translit) + " (" + hilOfSefer(b.n).length + ")</option>"; }).join("") + "</select></div>";
   new OrderGame(host, hs.map(function (h) { return { html: "<b>" + esc(h.tr) + '</b> <span class="trans" dir="rtl">' + esc(h.he) + "</span>" }; }), {
     title: "Order the hilchot of " + seferOf(orderSefer).translit, sub: "Click them in the Rambam's order.", picker: picker,
-    onCheck: function (ok) { hs.forEach(function (h) { if (ok) grade("H.sefer." + h.a, true); }); },
+    onCheck: function (ok,placed) { hs.forEach(function (h,i) { grade("H.order." + h.a, placed[i]===i); }); },
     afterRender: function (el) { var s = $("#hoSel", el); if (s) s.onchange = function () { orderSefer = +this.value; tabRender["hilchot-horder"](host); }; }
   });
 };
@@ -4293,6 +4328,8 @@ function rcDrag(root, sel, cb) {
   });
   root.addEventListener("pointerup", function (e) { end(e, false); });
   root.addEventListener("pointercancel", function (e) { end(e, true); });
+  $$(sel, root).forEach(function (el) { if (!el.matches("button, a, input") && !el.hasAttribute("tabindex")) { el.tabIndex = 0; el.setAttribute("role", "button"); } });
+  root.addEventListener("keydown", function (e) { var el = e.target.closest(sel); if (!el || el.getAttribute("data-locked") || !cb.tap || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); cb.tap(el); });
   root.addEventListener("contextmenu", function (e) { if (e.target.closest(sel)) e.preventDefault(); });
 }
 /* sortable: tiles inside box reorder by drag; tap one then another to swap */
@@ -4322,18 +4359,18 @@ var gameFrom = "home";
 function rcDone() { if (gameFrom && gameFrom !== "home") { go(gameFrom); return; } go("test"); }
 var RC_FIRST = { 1: ["fill", "shelf", "dorder", "missing", "typeit"], 2: ["tsort", "hdrag", "hmissing"], 3: ["mdrag"] }, RC_GROUP = { 1: "Sefarim", 2: "Hilchot", 3: "Mitzvot" };
 function shelfGameRender(host) {
-  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Bookshelf</h3><p class="trans" style="margin:0 0 10px">The 14 sefarim are mixed up on the shelf. Drag them back into order, 1 on the right to 14 on the left, then click Check.</p><div class="sf-case" id="shGame"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="Sefer"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-game"><span class="sh-msg"></span><span class="sh-btns"><button type="button" class="sh-check">Check</button><button type="button" class="sh-shuf">Shuffle again</button></span></div></div></div>';
+  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Bookshelf</h3><p class="trans" style="margin:0 0 10px">The 14 sefarim are mixed up on the shelf. Drag them back into order, 1 on the right to 14 on the left. Or tap two books to swap them; then click Check.</p><div class="sf-case" id="shGame"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="Sefer"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-game"><span class="sh-msg"></span><span class="sh-btns"><button type="button" class="sh-check">Check</button><button type="button" class="sh-shuf">Shuffle again</button></span></div></div></div>';
   var shf = $("#shGame", host);
   shelfGameWire(shf);
   shf.classList.add("game");
   shf.querySelector(".sh-shuf").click();
 }
-function shelfGameWire(shf) { var row = $(".sh-row", shf), msg = $(".sh-msg", shf), btns = $(".sh-btns", shf), play = { hidden: false, addEventListener: function () {} }, cap = { hidden: false };
+function shelfGameWire(shf) { var firstShelfCheck=true, selectedSpine=null; var row = $(".sh-row", shf), msg = $(".sh-msg", shf), btns = $(".sh-btns", shf), play = { hidden: false, addEventListener: function () {} }, cap = { hidden: false };
       function spines() { return $$(".sh-bk", row); }
-      function shuffle() { var a = spines(), ok = true; for (var t = 0; t < 20 && ok; t++) { a.sort(function () { return Math.random() - .5; }); ok = a.every(function (s, i) { return +s.getAttribute("data-k") === i; }); } a.forEach(function (s) { s.classList.remove("good", "bad"); row.appendChild(s); }); msg.textContent = "Drag the sefarim into order, 1 on the right to 14 on the left"; }
+      function shuffle() { firstShelfCheck=true;selectedSpine=null;var a = spines(), ok = true; for (var t = 0; t < 20 && ok; t++) { a.sort(function () { return Math.random() - .5; }); ok = a.every(function (s, i) { return +s.getAttribute("data-k") === i; }); } a.forEach(function (s) { s.classList.remove("good", "bad","selected-spine"); row.appendChild(s); }); msg.textContent = "Drag or tap to swap; 1 on the right to 14 on the left"; }
       function start() { shf.classList.remove("picked"); spines().forEach(function (s) { s.classList.remove("on"); }); shf.classList.add("game"); play.hidden = true; btns.hidden = false; cap.hidden = true; shuffle(); }
       function quit() { shf.classList.remove("game"); play.hidden = false; btns.hidden = true; cap.hidden = false; msg.textContent = ""; var a = spines(); a.sort(function (x, y) { return x.getAttribute("data-k") - y.getAttribute("data-k"); }); a.forEach(function (s) { s.classList.remove("good", "bad"); row.appendChild(s); }); }
-      function check() { if (shf.id === "shGame") tyDone(); var a = spines(), right = 0; a.forEach(function (s, i) { var g = +s.getAttribute("data-k") === i; if (g) right++; s.classList.toggle("good", g); s.classList.toggle("bad", !g); }); msg.textContent = right === 14 ? "Perfect! All 14 in order 🎉" : right + " of 14 in the right place. Green ones are correct, keep going"; if (right === 14) shf.classList.add("won"); }
+      function check() { if (shf.id === "shGame") tyDone(); var a = spines(), right = 0; a.forEach(function (s, i) { var g = +s.getAttribute("data-k") === i; if (g) right++; s.classList.toggle("good", g); s.classList.toggle("bad", !g); }); msg.textContent = right === 14 ? "Perfect! All 14 in order 🎉" : right + " of 14 in the right place. Green ones are correct, keep going"; if(firstShelfCheck){firstShelfCheck=false;a.forEach(function(el,i){grade("B.num."+(i+1),+el.getAttribute("data-k")===i);});if(right===14){addXP(30);confetti();}} if (right === 14) shf.classList.add("won"); }
       play.addEventListener("click", function (e) { e.stopPropagation(); start(); });
       var _q = $(".sh-quit", shf); if (_q) _q.addEventListener("click", function (e) { e.stopPropagation(); shf.classList.remove("won"); quit(); });
       $(".sh-shuf", shf).addEventListener("click", function (e) { e.stopPropagation(); shf.classList.remove("won"); shuffle(); });
@@ -4345,7 +4382,9 @@ function shelfGameWire(shf) { var row = $(".sh-row", shf), msg = $(".sh-msg", sh
         var best = lines[0], bd = 1e9; lines.forEach(function (L) { var d = e.clientY < L.t ? L.t - e.clientY : (e.clientY > L.b ? e.clientY - L.b : 0); if (d < bd) { bd = d; best = L; } });
         var tgt = null; for (var i = 0; i < best.items.length; i++) { var r = best.items[i].getBoundingClientRect(); if (e.clientX > r.left + r.width / 2) { tgt = best.items[i]; break; } }
         if (tgt) { if (drag.nextSibling !== tgt) row.insertBefore(drag, tgt); } else { var last = best.items[best.items.length - 1]; if (last.nextSibling !== drag) row.insertBefore(drag, last.nextSibling); } });
-      function end() { if (!drag) return; drag.classList.remove("drag"); drag = null; }
+      function selectSpine(el){if(!el)return;if(!selectedSpine){selectedSpine=el;el.classList.add("selected-spine");msg.textContent="Now choose the book to swap with.";return;} if(selectedSpine!==el){var marker=document.createElement("i");row.insertBefore(marker,el);row.insertBefore(el,selectedSpine);row.insertBefore(selectedSpine,marker);marker.remove();}selectedSpine.classList.remove("selected-spine");selectedSpine=null;spines().forEach(function(x){x.classList.remove("good","bad");});msg.textContent="Check your new order.";shf.classList.remove("won");}
+      function end(e) { if (!drag) return; var landed=drag;drag.classList.remove("drag"); drag = null;if(!moved && e.type==="pointerup")selectSpine(landed);else if(selectedSpine){selectedSpine.classList.remove("selected-spine");selectedSpine=null;} }
+      row.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest(".sh-bk")){e.preventDefault();selectSpine(e.target.closest(".sh-bk"));}});
       row.addEventListener("pointerup", end); row.addEventListener("pointercancel", end);
       shf.addEventListener("click", function (ev) { if (shf.classList.contains("game") && ev.target.closest(".sh-bk")) ev.stopImmediatePropagation(); }, true);
     
@@ -4363,13 +4402,18 @@ var testLvl = 1;
 function openTest(lvl) { testLvl = +lvl || testLvl; go("test", LEVEL_INFO[testLvl].page); }
 var tyGame = null;
 function tyDone() { if (!tyGame || RLE_PREVIEW) return; if (!S.tyDone || typeof S.tyDone !== "object") S.tyDone = {}; if (!S.tyDone[tyGame]) { S.tyDone[tyGame] = Date.now(); save(); } }
-function rcSummary(host, right, total, again) {
-  var acc = total ? Math.round(right / total * 100) : 0; tyDone();
+function rleDiagnosticHTML(keys, recovered) {
+  if (!keys || !keys.length) return "";
+  return '<section class="review-diagnostic"><h3>What to review (' + keys.length + ')</h3><p class="trans">Revisit these items before your next session. ' + (recovered ? recovered + " recovered during this round." : "Try them again without looking.") + '</p><ul>' + keys.map(function (key) { var q = build(key); return '<li><strong>' + esc(q.kicker || "Review") + '</strong> · ' + (q.explain || "") + '</li>'; }).join("") + '</ul></section>';
+}
+function rcSummary(host, right, total, again, missed, retry) {
+  var acc = total ? Math.round(right / total * 100) : 0; if (total) tyDone();
   if (acc === 100 && total >= 5) confetti();
-  addXP(5, true);
+  if (total) addXP(5, true);
   host.innerHTML = '<div class="q-wrap"><div class="card summary"><div class="q-kicker">Round complete</div><div class="big">' + acc + '%</div><p class="trans">' + right + " of " + total + " correct</p>" +
-    (acc < 100 ? '<p class="trans">The ones you missed will come back in Smart Review.</p>' : "") +
-    '<div class="row-actions" style="justify-content:center"><button type="button" class="primary" data-again>Another round</button><button type="button" data-home>Done</button></div></div></div>';
+    (acc < 100 && total ? '<p class="trans">Keep practising the items you missed. Smart Review will help you revisit them.</p>' : "") + rleDiagnosticHTML(missed) +
+    '<div class="row-actions" style="justify-content:center">' + (retry && missed && missed.length ? '<button type="button" class="primary" data-retry>Practise missed items</button>' : '') + '<button type="button" class="primary" data-again>Another round</button><button type="button" data-home>Done</button></div></div></div>';
+  if (retry && $("[data-retry]", host)) $("[data-retry]", host).onclick = retry;
   $("[data-again]", host).onclick = again; $("[data-home]", host).onclick = rcDone;
 }
 function rcShuffleNot(a) { if (a.length < 2) return a.slice(); var s; do { s = shuffle(a); } while (s.every(function (x, i) { return x === a[i]; })); return s; }
@@ -4457,7 +4501,7 @@ function rcSlotOrder(host) {
     var right = 0;
     $$(".og-slot", card).forEach(function (s, i) { var t = $(".og-tile", s), ok = !!t && +t.getAttribute("data-n") === i + 1; if (ok) right++; s.classList.toggle("ok", ok); s.classList.toggle("no", !ok); });
     var all = right === 14; tyDone();
-    if (first) { first = false; BOOKS.forEach(function (b) { var s = slotOf(b.n), t = s && $(".og-tile", s); grade("B.num." + b.n, !!t); }); if (all && !shown) { addXP(30); confetti(); } }
+    if (first && !shown) { first = false; BOOKS.forEach(function (b) { var s = slotOf(b.n), t = s && $(".og-tile", s); grade("B.num." + b.n, !!t && +t.getAttribute("data-n") === b.n); }); if (all && !shown) { addXP(30); confetti(); } }
     sfx(all);
     msg.innerHTML = '<div class="' + (all ? "good" : "bad") + '"><strong>' + (all ? "Perfect order — all 14 sefarim in place." : right + " of 14 in the right place.") + "</strong>" + (all ? "" : ' <span class="trans">Pull the red ones into their right spaces and check again.</span>') + "</div>";
   };
@@ -4472,7 +4516,7 @@ function rcHilOrder(host) {
   var picker = '<div style="margin-top:10px"><select id="rcHSel" style="font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);width:100%;max-width:360px">' + BOOKS.map(function (b) { return '<option value="' + b.n + '"' + (b.n === rcHSef ? " selected" : "") + ">" + b.n + " · " + esc(b.translit) + " (" + hilOfSefer(b.n).length + ")</option>"; }).join("") + "</select></div>";
   rcOrderBoard(host, hs.map(function (h, i) { return { k: i, html: "<span><b>" + esc(h.tr) + '</b> <span class="trans" dir="rtl">' + esc(h.he) + "</span></span>" }; }), {
     title: "The hilchot of " + esc(seferOf(rcHSef).translit), sub: "Drag them into the Rambam's order. Or click two to swap them.", list: true, extra: picker,
-    onFirstCheck: function (oks) { oks.forEach(function (ok, i) { if (ok) grade("H.sefer." + hs[i].a, true); }); },
+    onFirstCheck: function (oks) { oks.forEach(function (ok, i) { grade("H.order." + hs[i].a, ok); }); },
     onNew: function () { rcHilOrder(host); },
     after: function (el) { $("#rcHSel", el).onchange = function () { rcHSef = +this.value; rcHilOrder(host); }; }
   });
@@ -4485,7 +4529,7 @@ function rcMzOrder(host) {
   var run = h.m.slice(st, st + len);
   rcOrderBoard(host, run.map(function (m, i) { return { k: i, html: '<span>' + esc(m[2]) + "</span>" }; }), {
     title: "Hilchot " + esc(h.tr), sub: "These " + len + " mitzvot come one after another. Drag them into the Rambam's order.", list: true, startNum: st + 1,
-    onFirstCheck: function (oks) { oks.forEach(function (ok, i) { if (ok && (h.amb || []).indexOf(st + i) < 0) grade("M.hil." + h.a + "." + (st + i), true); }); },
+    onFirstCheck: function (oks) { oks.forEach(function (ok, i) { if ((h.amb || []).indexOf(st + i) < 0) grade("M.order." + h.a + "." + (st + i), ok); }); },
     onNew: function () { rcMzOrder(host); }
   });
 }
@@ -4526,9 +4570,9 @@ function rcTopicSort(host) {
 
 /* 3. What's missing? (sefarim or hilchot) */
 function rcMissing(host, kind) {
-  var N = 8, i = 0, right = 0, keys = [];
+  var N = 8, i = 0, right = 0, keys = [], missed = [];
   function next() {
-    if (i >= N) { rcSummary(host, right, N, function () { rcMissing(host, kind); }); return; }
+    if (i >= N) { rcSummary(host, right, N, function () { rcMissing(host, kind); }, missed); return; }
     var run, blank, opts, cellHTML, optHTML, key, ans;
     if (kind === "s") {
       var st = 1 + Math.floor(Math.random() * 10); run = BOOKS.slice(st - 1, st + 4); blank = Math.floor(Math.random() * 5); ans = run[blank];
@@ -4540,7 +4584,7 @@ function rcMissing(host, kind) {
       var sf = pick(BOOKS.filter(function (b) { return hilOfSefer(b.n).length >= 3; })), hs = hilOfSefer(sf.n), len = Math.min(5, hs.length), st2 = Math.floor(Math.random() * (hs.length - len + 1));
       run = hs.slice(st2, st2 + len); blank = Math.floor(Math.random() * len); ans = run[blank];
       var same = shuffle(hs.filter(function (h) { return run.indexOf(h) < 0; })), other = shuffle(HIL.filter(function (h) { return h.s !== sf.n; }));
-      opts = shuffle([ans].concat(same.concat(other).slice(0, 3))); key = "H.sefer." + ans.a;
+      opts = shuffle([ans].concat(same.concat(other).slice(0, 3))); key = "H.order." + ans.a;
       cellHTML = '<p class="trans" style="margin:10px 0 0">Sefer ' + esc(sf.translit) + '</p><div class="rc-hrun">' + run.map(function (h, j) { return j === blank ? '<div class="rc-cell blank" id="rcBlank">?</div>' : '<div class="rc-cell"><span>' + esc(h.tr) + "</span></div>"; }).join("") + "</div>";
       optHTML = function (h) { return "<span>" + esc(h.tr) + "</span>"; };
     }
@@ -4548,13 +4592,13 @@ function rcMissing(host, kind) {
     host.innerHTML = '<div class="q-wrap"><div class="q-head"><button type="button" class="icon-btn" data-quit aria-label="End">✕</button><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span class="chip">' + (i + 1) + "/" + N + '</span></div><div class="card q-card"><div class="q-kicker">What\'s missing?</div>' +
       '<div class="q-prompt" style="font-size:19px">Which one fills the gap?</div>' + cellHTML +
       '<div class="opts rc-optgrid' + (kind === "s" ? "" : " rc-optlist") + '">' + opts.map(function (x, j) { return '<button type="button" class="opt rc-opt' + (kind === "s" ? "" : " row") + '" data-j="' + j + '">' + optHTML(x) + "</button>"; }).join("") + '</div><div class="feedback-host" aria-live="polite"></div></div></div>';
-    $("[data-quit]", host).onclick = function () { rcSummary(host, right, i, function () { rcMissing(host, kind); }); };
+    $("[data-quit]", host).onclick = function () { rcSummary(host, right, i + (host._ans ? 1 : 0), function () { rcMissing(host, kind); }, missed); };
     $$(".opt", host).forEach(function (btn) {
       btn.onclick = function () {
         if (host._ans) return; host._ans = 1;
         var x = opts[+btn.getAttribute("data-j")], ok = x === ans;
         $$(".opt", host).forEach(function (b2) { var y = opts[+b2.getAttribute("data-j")]; if (y === ans) b2.classList.add("right"); else if (b2 !== btn) b2.classList.add("dim"); b2.disabled = true; });
-        if (!ok) btn.classList.add("wrong"); else right++;
+        if (!ok) { btn.classList.add("wrong"); if (missed.indexOf(key) < 0) missed.push(key); } else right++;
         grade(key, ok); sfx(ok); if (ok) addXP(10);
         var bl = $("#rcBlank", host); bl.classList.add("filled"); bl.innerHTML = kind === "s" ? '<img src="' + ans.img + '" alt=""><span>' + esc(ans.translit) + "</span>" : '<span class="rc-n">✓</span><span>' + esc(ans.tr) + "</span>";
         $(".feedback-host", host).innerHTML = '<div class="' + (ok ? "good" : "bad") + '" style="margin-top:12px"><strong>' + (ok ? "Yes." : "It's " + esc(kind === "s" ? ans.translit : ans.tr) + ".") + '</strong></div><div class="row-actions" style="justify-content:center"><button type="button" class="primary" id="rcNext">Next</button></div>';
@@ -4582,17 +4626,17 @@ function rcTypeOk(b, typed) {
   });
 }
 function rcTypeIt(host) {
-  var N = 8, i = 0, right = 0, list = pickKeys(POOL.bname, N).map(function (k) { return seferOf(+k.split(".")[2]); });
+  var N = 8, i = 0, right = 0, missed = [], list = pickKeys(POOL.bname, N).map(function (k) { return seferOf(+k.split(".")[2]); });
   function next() {
-    if (i >= N) { rcSummary(host, right, N, function () { rcTypeIt(host); }); return; }
-    var b = list[i], hinted = false, pct = Math.round(i / N * 100);
+    if (i >= N) { rcSummary(host, right, N, function () { rcTypeIt(host); }, missed); return; }
+    var b = list[i], hinted = false, finished = false, pct = Math.round(i / N * 100);
     host.innerHTML = '<div class="q-wrap"><div class="q-head"><button type="button" class="icon-btn" data-quit aria-label="End">✕</button><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span class="chip">' + (i + 1) + "/" + N + '</span></div><div class="card q-card"><div class="q-kicker">Type it</div><div class="q-prompt" style="font-size:19px">Which sefer is this?</div>' +
       '<img class="rc-big" src="' + b.img + '" alt="Picture of a sefer">' +
       '<form id="rcForm" autocomplete="off"><input class="rc-type" id="rcIn" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the name" aria-label="Sefer name"><div class="row-actions" style="justify-content:center"><button type="submit" class="primary">Check</button><button type="button" id="rcHint">Hint</button><button type="button" id="rcSkip">I don\'t know</button></div></form><div class="feedback-host" aria-live="polite"></div></div></div>';
     var inp = $("#rcIn", host); setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 50);
-    $("[data-quit]", host).onclick = function () { rcSummary(host, right, i, function () { rcTypeIt(host); }); };
+    $("[data-quit]", host).onclick = function () { rcSummary(host, right, i + (finished ? 1 : 0), function () { rcTypeIt(host); }, missed); };
     function finish(ok) {
-      grade("B.name." + b.n, ok); sfx(ok); if (ok) { right++; addXP(hinted ? 8 : 12); }
+      if (finished) return; finished = true; var unassisted = ok && !hinted && !host._tried; grade("B.name." + b.n, unassisted); sfx(ok); if (unassisted) right++; else missed.push("B.name." + b.n); if (ok) addXP(unassisted ? 12 : 8);
       $("#rcForm", host).style.display = "none";
       $(".feedback-host", host).innerHTML = '<div class="' + (ok ? "good" : "bad") + '" style="margin-top:12px"><strong>' + (ok ? "Yes, " : "It's ") + esc(b.translit) + '</strong> <span class="trans">' + esc(b.english) + ' · <span dir="rtl">' + esc(b.hebrew) + '</span></span></div><div class="row-actions" style="justify-content:center"><button type="button" class="primary" id="rcNext">Next</button></div>';
       $("#rcNext", host).onclick = function () { i++; next(); };
@@ -4670,7 +4714,7 @@ function rcContentsOrder(host) {
     var left = $$(".ct-tile", pool).length;
     if (left) { msg.innerHTML = '<div class="bad"><strong>' + left + (left === 1 ? " hilchah is" : " hilchot are") + ' still off the page.</strong></div>'; return; }
     var right = 0;
-    $$(".ct-slot", card).forEach(function (s, i) { var t = $(".ct-tile", s), ok = !!t && t.getAttribute("data-a") === hs[i].a; if (ok) right++; s.classList.toggle("ok", ok); s.classList.toggle("no", !ok); if (first) grade("H.sefer." + hs[i].a, ok); });
+    $$(".ct-slot", card).forEach(function (s, i) { var t = $(".ct-tile", s), ok = !!t && t.getAttribute("data-a") === hs[i].a; if (ok) right++; s.classList.toggle("ok", ok); s.classList.toggle("no", !ok); if (first && !shown) grade("H.order." + hs[i].a, ok); });
     var all = right === hs.length; tyDone();
     if (first && all && !shown) { addXP(20); confetti(); }
     first = false; sfx(all);
@@ -4685,7 +4729,7 @@ var fallSel = null, fallCount = 12;
 var FALL_COLORS = ["#2f6db5", "#c0392b", "#2e8b57", "#d4a017", "#7b4fa0", "#e07b39", "#1f8a8a"];
 function rcFallSort(host) {
   if (!fallSel) { var s0 = (HM[2] && HM[2].s) || 1; fallSel = [s0, s0 % 14 + 1, (s0 + 1) % 14 + 1].filter(function (v, i, a) { return a.indexOf(v) === i; }); }
-  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Falling Hilchot</h3><p class="trans" style="margin:0">Choose the sefarim you want to be tested on, and how many hilchot fall. Each hilchah drops in from the top — drag it onto its sefer, or just tap the sefer.</p>' +
+  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Falling Hilchot</h3><p class="trans" style="margin:0">Choose the sefarim you want to be tested on, and how many hilchot fall. Each hilchah drops in from the top — drag it onto its sefer, or tap the sefer. If it lands, take your time — learning comes before speed.</p>' +
     '<p style="margin:14px 0 0"><b>Which sefarim?</b> <span class="trans">(' + fallSel.length + ' chosen — pick at least 2)</span></p><div class="pick-grid">' +
     BOOKS.map(function (b) { return '<button type="button" class="pick-chip' + (fallSel.indexOf(b.n) >= 0 ? " on" : "") + '" data-pick="' + b.n + '" aria-pressed="' + (fallSel.indexOf(b.n) >= 0) + '"><span class="pc-n">' + b.n + '</span><span>' + esc(b.translit) + "</span></button>"; }).join("") + '</div>' +
     '<p style="margin:12px 0 0"><b>How many hilchot?</b></p><div class="rc-opts">' + [8, 12, 20].map(function (n) { return '<button type="button" class="' + (fallCount === n ? "active" : "") + '" data-cnt="' + n + '">' + n + "</button>"; }).join("") + '</div>' +
@@ -4694,35 +4738,54 @@ function rcFallSort(host) {
   $$("[data-cnt]", host).forEach(function (ch) { ch.onclick = function () { fallCount = +ch.getAttribute("data-cnt"); rcFallSort(host); }; });
   var goBtn = $("#fallGo", host); if (goBtn) goBtn.onclick = function () { fallPlay(host, fallSel.slice(), fallCount); };
 }
-function fallPlay(host, books, count) {
+function fallPlay(host, books, count, retry) {
   var poolAll = []; books.forEach(function (n) { hilOfSefer(n).forEach(function (h) { poolAll.push(h); }); });
-  var queue = shuffle(poolAll).slice(0, Math.min(count, poolAll.length));
-  if (queue.length < count) { var extra = shuffle(poolAll); for (var e = 0; queue.length < count && e < extra.length * 2; e++) queue.push(extra[e % extra.length]); }
-  var i = 0, right = 0, busy = false, curH = null;
-  host.innerHTML = '<div class="card" id="fallCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Falling Hilchot</h3><span class="chip" id="fallProg"></span></div><p class="trans" style="margin:4px 0 0">Drag the falling hilchah onto its sefer — or tap the sefer.</p><div class="fall-stage" id="fallStage"></div><div class="fall-buckets" id="fallBuckets">' +
-    books.map(function (n) { var b = seferOf(n); return '<button type="button" class="fall-bucket" data-bucket="' + n + '" style="background:' + FALL_COLORS[n % 7] + '"><span class="fb-he" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="fb-en">' + n + " · " + esc(b.translit) + "</span></button>"; }).join("") + '</div><div class="rc-msg" id="fallMsg" aria-live="polite"></div></div>';
+  if (!poolAll.length) { rcFallSort(host); return; }
+  var queue = retry ? shuffle(retry) : shuffle(poolAll).slice(0, Math.min(count, poolAll.length));
+  if (!retry) while (queue.length < count) queue = queue.concat(shuffle(poolAll).slice(0, count - queue.length));
+  var i = 0, right = 0, streak = 0, busy = false, curH = null, misses = {};
+  host.innerHTML = '<div class="card" id="fallCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Falling Hilchot</h3><span class="chip" id="fallProg"></span></div><div class="fall-progress"><i id="fallBar"></i></div><p class="trans" style="margin:8px 0 0">Catch each hilchah by dragging it onto its sefer or tapping the sefer. There is no penalty for waiting.</p><div class="fall-stage" id="fallStage"></div><div class="fall-buckets" id="fallBuckets">' +
+    books.map(function (n) { var b = seferOf(n); return '<button type="button" class="fall-bucket" data-bucket="' + n + '" style="background:' + FALL_COLORS[n % 7] + '"><span class="fb-he" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="fb-en">' + n + " · " + esc(b.translit) + "</span></button>"; }).join("") + '</div><div class="rc-msg" id="fallMsg" aria-live="polite"></div><div class="row-actions"><button type="button" id="fallSkip">Not sure</button><button type="button" id="fallEnd">End round</button></div></div>';
   var wrap = $("#fallCard", host), stage = $("#fallStage", host), msg = $("#fallMsg", host), prog = $("#fallProg", host);
+  function active() { return wrap.isConnected && $("#fallCard", host) === wrap; }
+  function finish() {
+    if (!active()) return;
+    var wrong = Object.keys(misses).map(function (k) { return misses[k]; });
+    rcSummary(host, right, i, function () { rcFallSort(host); }, wrong.map(function (h) { return "H.sefer." + h.a; }), wrong.length ? function () { fallPlay(host, books, wrong.length, wrong); } : null);
+  }
   function render() {
+    if (!active()) return;
+    if (i >= queue.length) { finish(); return; }
     busy = false; curH = queue[i];
     prog.textContent = (i + 1) + " of " + queue.length + " · " + right + " caught";
+    $("#fallBar", wrap).style.width = (i / queue.length * 100) + "%";
     msg.innerHTML = "";
     stage.innerHTML = '<div class="fall-card" id="fallOne" role="img" aria-label="Hilchot ' + esc(curH.tr) + '"><div class="fc-he" lang="he" dir="rtl">הלכות ' + esc(curH.he) + '</div><div class="fc-en">Hilchot ' + esc(curH.tr) + '</div><div class="fc-drag">Which sefer does this belong to?</div></div>';
-    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = false; bk.classList.remove("hot"); });
+    $("#fallSkip", wrap).disabled = false;
+    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = false; bk.classList.remove("hot", "answer-right", "answer-wrong"); });
   }
   function answer(n) {
-    if (busy || !curH) return; busy = true;
-    var ok = curH.s === n; grade("H.sefer." + curH.a, ok); sfx(ok);
-    var cardEl = $("#fallOne", wrap); if (cardEl) cardEl.classList.add(ok ? "good" : "bad");
-    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = true; });
-    if (ok) { right++; addXP(8); msg.innerHTML = '<div class="good"><strong>Caught it.</strong> Hilchot ' + esc(curH.tr) + " belongs to Sefer " + esc(seferOf(curH.s).translit) + ".</div>"; }
-    else msg.innerHTML = '<div class="bad"><strong>Not that sefer.</strong> Hilchot ' + esc(curH.tr) + " belongs to Sefer " + esc(seferOf(curH.s).translit) + ".</div>";
-    setTimeout(function () { i++; if (i >= queue.length) { rcSummary(host, right, queue.length, function () { rcFallSort(host); }); } else render(); }, ok ? 620 : 1250);
+    if (busy || !curH || !active()) return; busy = true;
+    var h = curH, b = seferOf(h.s), ok = h.s === n; grade("H.sefer." + h.a, ok); sfx(ok);
+    var cardEl = $("#fallOne", wrap); if (cardEl) { cardEl.classList.add("settled", ok ? "good" : "bad"); }
+    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = true; var v = +bk.getAttribute("data-bucket"); bk.classList.toggle("answer-right", v === h.s); bk.classList.toggle("answer-wrong", !ok && v === n); });
+    $("#fallSkip", wrap).disabled = true;
+    if (ok) { right++; streak++; addXP(8); } else { streak = 0; misses[h.a] = h; }
+    i++;
+    prog.textContent = i + " of " + queue.length + " · " + right + " caught";
+    $("#fallBar", wrap).style.width = (i / queue.length * 100) + "%";
+    msg.innerHTML = '<div class="' + (ok ? "good" : "bad") + '"><strong>' + (ok ? "Caught it!" + (streak >= 3 ? " " + streak + " in a row." : "") : "Remember this one:") + '</strong> Hilchot ' + esc(h.tr) + ' is hilchah ' + h.a.split(".")[1] + ' of Sefer ' + esc(b.translit) + ' (' + esc(b.english) + '). <span lang="he" dir="rtl">' + esc(b.hebrew) + '</span></div><div class="row-actions"><button class="primary" type="button" id="fallNext">' + (i === queue.length ? "See results" : "Next hilchah") + '</button></div>';
+    $("#fallNext", wrap).onclick = render;
   }
   $$(".fall-bucket", wrap).forEach(function (bk) { bk.onclick = function () { answer(+bk.getAttribute("data-bucket")); }; });
+  $("#fallSkip", wrap).onclick = function () { answer(null); };
+  $("#fallEnd", wrap).onclick = function(){finish();window.scrollTo(0,0);};
   rcDrag(wrap, ".fall-card", {
+    start: function (el) { el.style.animationPlayState = "paused"; },
     move: function (el, t) { var bk = t && t.closest(".fall-bucket"); $$(".fall-bucket", wrap).forEach(function (x) { x.classList.toggle("hot", x === bk); }); },
     drop: function (el, t) { var bk = t && t.closest(".fall-bucket"); $$(".fall-bucket", wrap).forEach(function (x) { x.classList.remove("hot"); }); if (bk) answer(+bk.getAttribute("data-bucket")); },
-    tap: function () { }
+    after: function () { var cardEl = $("#fallOne", wrap); if (cardEl && !busy) cardEl.style.animationPlayState = ""; },
+    tap: function () {}
   });
   render();
 }
@@ -4919,7 +4982,7 @@ function renderHome() {
   if (S.lgoal) { gl.hidden = false; gl.innerHTML = '<span class="gl-main">' + esc(goalLine()) + '</span><span class="gl-est">' + esc(finishEstimate(S.lgoal.track, S.lgoal.per)) + "</span>"; }
   else gl.hidden = true;
   var m1 = mastery(POOL.L1), m2 = mastery(POOL.L2), m3 = mastery(POOL.L3);
-  var due = POOL.ALL.filter(function (k) { var r = S.L[k]; return r && r.d <= Date.now(); }).length;
+  var due = rleReviewPool(0).filter(function (k) { var r = S.L[k]; return r && r.d <= Date.now(); }).length;
   $("#homeDetails").innerHTML =
     '<div class="det-row"><span>Daily goal</span><b>' + (S.lgoal ? S.lgoal.per + " " + (S.lgoal.per === 1 ? TRACKS[S.lgoal.track].one : TRACKS[S.lgoal.track].many) + " a day" : "None") + ' <button type="button" class="mini-link" id="detGoal">Change</button></b></div>' +
     '<div class="det-row"><span>Streak</span><b>🔥 ' + S.streak + (S.streak === 1 ? " day" : " days") + "</b></div>" +
@@ -4933,6 +4996,17 @@ function renderHome() {
 function homeTab(tab) {
   $$("[data-htab]").forEach(function (b) { var on = b.getAttribute("data-htab") === tab; b.classList.toggle("active", on); b.setAttribute("aria-selected", String(on)); });
   $("#home-learn").hidden = tab !== "learn";
+}
+function studySteps(step) {
+  return '<div class="study-steps" aria-label="Learning session progress">' + ["Learn","Recall","Review"].map(function (label,i) { return '<span class="' + (i===step ? "active" : i<step ? "done" : "") + '"' + (i===step ? ' aria-current="step"' : '') + '>' + (i<step ? "✓ " : "") + label + '</span>'; }).join('<i aria-hidden="true">›</i>') + '</div>';
+}
+function openFocusSelection() {
+  go("goal", "home");
+  var host = $("#goalHost"), suggested = nextLevel() || 1;
+  host.innerHTML = '<div class="card calm-card focus-selection"><div class="cbig" lang="he" dir="rtl">סדר לימוד</div><h3>A few minutes of focused learning</h3><p class="trans">Choose a place in the Mishneh Torah. Learn a small set, recall it without looking, and see what you should review.</p>' + studySteps(0) +
+    '<div class="goal-tracks">' + [1,2,3].map(function(l){var total=SEQ[l].length;return '<button type="button" data-focus-level="' + l + '" class="' + (l===suggested?"active":"") + '"><strong>' + esc(LEVEL_INFO[l].name) + '</strong><small>' + ipos(l) + ' / ' + total + ' visited' + (l===suggested?' · Suggested':'') + '</small></button>';}).join("") + '</div><p class="focus-note">Go at your own pace. You can leave whenever you need, and your place is saved on this device.</p><button type="button" class="link-btn" id="focusReview">Just review what I know</button></div>';
+  $$("[data-focus-level]",host).forEach(function(b){b.onclick=function(){var lvl=+b.getAttribute("data-focus-level"); if(levelDone(lvl)){go("test");openGame("review");return;}startBite(lvl);};});
+  $("#focusReview",host).onclick=function(){go("test");openGame("review");};
 }
 function continueLearning() {
   if (!S.lgoal && !S.goalAsked) { openGoal("start"); return; }
@@ -4991,7 +5065,7 @@ function hlWheelWire(host, st) {
   var card = $("#hlCard", host), shf = $("#hlShelf", host); if (!card) return;
   var cur = Math.min(Math.max((st.s || 1) - 1, 0), 13);
   /* Nov 12b: a clicked tab turns the open book to that hilchah's page (no panel under the book) */
-  function pgAct(t) { if (!t) return false; var la = t.getAttribute("data-learn"), ta = t.getAttribute("data-tomz"), te = t.getAttribute("data-testh"), ts = t.getAttribute("data-testsf"); if (te) { testHilchahNow(te, "hilchot"); return true; } if (ts) { testSeferHilchotNow(+ts); return true; } if (la) { hmStartAt(2, la); return true; } if (ta) { HM[3].s = HMAP[ta].s; HM[3].a = ta; HM[3].view = "mz"; go("mitzvot"); return true; } return false; }
+  function pgAct(t) { if (!t) return false; var la = t.getAttribute("data-learn"), ta = t.getAttribute("data-tomz"), te = t.getAttribute("data-testh"), ts = t.getAttribute("data-testsf"); if (te) { testHilchahNow(te, "hilchot"); return true; } if (ts) { testSeferHilchotNow(+ts); return true; } if (la) { hmStartAt(2, la); return true; } if (ta) { HM[3].s = HMAP[ta].s; HM[3].a = ta; HM[3].view = "mz"; HM[3].bookOpen = true; go("mitzvot"); return true; } return false; }
   function detail(a) {
     var bk = $(".sf-book", card), pg = bk && bk.querySelector(".hl-pg"); if (!pg) return;
     var x = HMAP[a];
@@ -5084,11 +5158,11 @@ function renderHM(lvl) {
          at Joshua's request earlier today). */
     } else {
     html += '<div class="mz-mzpage bk-c' + (B.n % 7) + '">' + langBtn + '<div class="mz-flex"><button type="button" class="mz-back" id="mzBack"><span class="mz-lng-en">&#8249; Back</span><span class="mz-lng-he" lang="he" dir="rtl">&#8250; חזרה</span></button><div class="hm-card"><div class="hm-title" lang="he" dir="rtl">הלכות ' + esc(H.he) + '</div><div class="hm-sub">Hilchot ' + esc(H.tr) + ' · ' + esc(H.en) + '</div>' +
-      (H.n ? '<div class="mz-viewbar"><button type="button" class="rv-btn" id="mzReviewBtn" aria-label="Review the mitzvot of Hilchot ' + esc(H.tr) + '"><span class="mz-lng-he" lang="he" dir="rtl">↻ שינון</span><span class="mz-lng-en">↻ Review these mitzvot</span></button>' + (mzAll ? '' : '<span class="mz-pos" id="mzPos" aria-live="polite">' + (st.mzIdx + 1) + ' of ' + mzShown.length + '</span>') + '<button type="button" class="mz-vbtn" id="mzViewBtn" aria-pressed="' + mzAll + '">' + (mzAll ? 'One at a time' : 'Show all cards') + '</button></div>' +
+      (H.n ? '<div class="mz-viewbar"><button type="button" class="mz-vbtn" data-testnow="' + H.a + '">Quick check</button><button type="button" class="rv-btn" id="mzReviewBtn" aria-label="Review the mitzvot of Hilchot ' + esc(H.tr) + '"><span class="mz-lng-he" lang="he" dir="rtl">↻ שינון</span><span class="mz-lng-en">↻ Review these mitzvot</span></button>' + (mzAll ? '' : '<span class="mz-pos" id="mzPos" aria-live="polite">' + (st.mzIdx + 1) + ' of ' + mzShown.length + '</span>') + '<button type="button" class="mz-vbtn" id="mzViewBtn" aria-pressed="' + mzAll + '">' + (mzAll ? 'One at a time' : 'Show all cards') + '</button></div>' +
         '<div class="mz-pager' + (mzAll ? ' all' : '') + '" id="mzPager"><button type="button" class="mz-arr" id="mzNext" aria-label="Next mitzvah"' + (mzAll || st.mzIdx >= mzShown.length - 1 ? ' disabled' : '') + '>‹</button><div class="mz-grid' + (mzAll ? ' all' : '') + '" dir="rtl">' + mzShown.map(function (x, xi) { return '<button type="button" class="mzpic' + (!mzAll && xi === st.mzIdx ? ' mz-cur' : '') + '" data-mzk="' + x.k + '" aria-label="Mitzvah ' + (x.k + 1) + '"><span class="mzpic-n" aria-hidden="true">' + (x.k + 1) + '</span><span class="mzpic-im"><img src="' + mzPicURL(H.a, x.k) + '" alt=""><span class="mzpic-fb" hidden><span class="hr-he" lang="he" dir="rtl">' + esc(x.m[1]) + '</span><span class="hr-en" dir="ltr">' + esc(cap(x.m[2])) + '</span></span></span></button>'; }).join("") + '</div><button type="button" class="mz-arr" id="mzPrev" aria-label="Previous mitzvah"' + (mzAll || st.mzIdx <= 0 ? ' disabled' : '') + '>›</button></div><div class="mz-det" id="hmMzDet" dir="rtl" hidden></div>' +
         ''
         : '<p class="hm-none">' + (H.rab ? "This hilchah has no mitzvah from the 613. Its laws are rabbinic." : "No counted mitzvah in this hilchah.") + '</p>' + (H.d ? '<p class="hm-d">' + esc(H.d) + '</p>' : '')) +
-      '</div>' + (H.n && MZKW[H.a] ? '<aside class="mz-panel" id="mzPanel"><button type="button" class="mz-pbtn primary" id="mzMatchBtn">Match the keyword to the picture</button><button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Shuffle and Correct the order wake up once a test starts.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div></aside>' : '') + '</div></div>';
+      '</div>' + (H.n ? '<aside class="mz-panel" id="mzPanel">' + (MZKW[H.a] ? '<button type="button" class="mz-pbtn primary" id="mzMatchBtn">Match the keyword to the picture</button>' : '<p class="trans">Picture-keyword matching will be available when its keywords are added.</p>') + '<button type="button" class="mz-pbtn" id="mzOrderBtn">Put the cards in order</button><button type="button" class="mz-pbtn" id="mzCheckBtn" disabled>Check order</button><button type="button" class="mz-pbtn" id="mzShuffleBtn" disabled>Shuffle</button><button type="button" class="mz-pbtn" id="mzFixBtn" disabled>Correct the order</button><p class="mz-status" id="mzStatus" aria-live="polite">Shuffle and Correct the order wake up once a test starts.</p><div class="mz-tray mz-ptray" id="mzTray" dir="rtl" hidden></div></aside>' : '') + '</div></div>';
     }
   }
   if (lvl !== 2) html += '</div>';
@@ -5154,7 +5228,7 @@ function renderHM(lvl) {
         if (mzSel === k) { mzSel = -1; card.classList.remove("on"); if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; } return; }
         mzSel = k;
         $$(".mzpic", host).forEach(function (x) { x.classList.toggle("on", x === card); });
-        if (mzDet) { mzDet.innerHTML = mzDetailHTML(H, k); mzDet.hidden = false; }
+        if (mzDet) { mzDet.innerHTML = '<button type="button" class="mz-detail-close" aria-label="Close mitzvah details">✕</button>' + mzDetailHTML(H, k); mzDet.hidden = false; mzDet.querySelector(".mz-detail-close").onclick = function(){mzSel=-1;card.classList.remove("on");mzDet.hidden=true;mzDet.innerHTML="";card.focus();}; }
       };
     });
     /* Single view: the arrows either side of the picture step one mitzvah at a
@@ -5188,7 +5262,7 @@ function renderHM(lvl) {
       tray.innerHTML = mzMT.waiting.map(function (k) { return '<button type="button" class="mz-nchip" data-ck="' + k + '" lang="he" dir="rtl">' + esc(KW[k]) + '</button>'; }).join("");
       $$(".mz-nchip", host).forEach(function (ch) { mzChipWire(ch); });
     }
-    function mzScore() { mzStatus(mzMT.placed + " of " + mzMT.total + " matched" + (mzMT.placed === mzMT.total ? " — all correct!" : ".")); }
+    function mzScore() { mzStatus(mzMT.placed + " of " + mzMT.total + " matched" + (mzMT.placed === mzMT.total ? " — " + mzMT.bySelf + " matched without reveal, " + (mzMT.total - mzMT.bySelf) + " revealed." : ".")); }
     function mzPlace(card, k, auto) {
       var i = mzMT.waiting.indexOf(k); if (i >= 0) mzMT.waiting.splice(i, 1);
       mzMT.placed++; if (!auto) mzMT.bySelf++;
@@ -5595,7 +5669,7 @@ function startBite(lvl, repeat) {
   go("learn", LEVEL_INFO[lvl].page);
   $("#sbTitle").textContent = LVL_HE[lvl] + " · " + LVL_EN[lvl];
   var isGoal = lvl === goalLvl() && !repeat && goalLeft() > 0;
-  var head = '<div class="bite-head"><div class="level-kicker" style="margin:0">' + (isGoal ? "Today's " + (items.length === 1 ? TRACKS[TRACK_OF[lvl]].one : TRACKS[TRACK_OF[lvl]].many) : (repeat ? "Once more" : "")) + '</div>' + (lvl === 1 ? '<div class="bite-label">' + esc(items.length > 1 ? items[0] + " to " + items[items.length - 1] + " of 14" : biteLabel(lvl, items)) + "</div>" : '<div class="bite-label he" lang="he" dir="rtl">' + esc(hmBiteHe(lvl, items)) + '</div><div class="bite-sub">' + esc(biteLabel(lvl, items)) + "</div>") + "</div>";
+  var head = studySteps(0) + '<div class="bite-head"><div class="level-kicker" style="margin:0">' + (isGoal ? "Today's " + (items.length === 1 ? TRACKS[TRACK_OF[lvl]].one : TRACKS[TRACK_OF[lvl]].many) : (repeat ? "Once more" : "")) + '</div>' + (lvl === 1 ? '<div class="bite-label">' + esc(items.length > 1 ? items[0] + " to " + items[items.length - 1] + " of 14" : biteLabel(lvl, items)) + "</div>" : '<div class="bite-label he" lang="he" dir="rtl">' + esc(hmBiteHe(lvl, items)) + '</div><div class="bite-sub">' + esc(biteLabel(lvl, items)) + "</div>") + "</div>";
   new Flash(host, items.map(function (it) { return cardFor(lvl, it); }), {
     head: head, start: repeat ? 0 : (S.flow.card || 0), doneLabel: "Quick check",
     onIndex: function (i) { if (!repeat) { S.flow.card = i; save(); } },
@@ -5604,21 +5678,27 @@ function startBite(lvl, repeat) {
 }
 function checkIntro(lvl, bite, repeat) {
   var host = $("#learnHost"), nq = checkKeys(lvl, biteItems(bite)).length;
-  host.innerHTML = '<div class="card calm-card"><div class="cbig">✓</div><h3>Nice. Now a quick check.</h3><p class="trans">' + nq + " questions on just these cards.</p>" +
+  host.innerHTML = studySteps(1) + '<div class="card calm-card"><div class="cbig">✓</div><h3>Now recall what you learned.</h3><p class="trans">' + nq + " questions on just these cards.</p>" +
     '<button type="button" class="primary big-btn" id="ckGo">Start the check</button><button type="button" class="link-btn" id="ckBack">See the cards again</button></div>';
   $("#ckGo").onclick = function () { runCheck(lvl, bite, repeat); };
   $("#ckBack").onclick = function () { if (!repeat) { S.flow.card = 0; save(); } startBite(lvl, repeat); };
   window.scrollTo(0, 0);
 }
 function checkKeys(lvl, items) {
-  var it = shuffle(items), keys = [], i;
-  if (lvl === 1) { var kinds = shuffle(["B.name.", "B.num.", "B.theme."]); keys.push("B.fill." + it[0]); keys.push(kinds[0] + it[it.length - 1]); keys.push(kinds[1] + it[0]); }
-  if (lvl === 2) { for (i = 0; i < 3; i++) keys.push((i < it.length ? "H.name." : "H.sefer.") + it[i % it.length]); }
-  if (lvl === 3) {
-    var k3 = shuffle(["M.en.", "M.en.", "M.type."]);
-    for (i = 0; i < 3; i++) { var kind = k3[i]; if (i >= it.length) kind = keys[i % it.length].indexOf("M.en.") === 0 ? "M.type." : "M.en."; keys.push(kind + it[i % it.length]); }
+  var it = shuffle(items), keys = [];
+  if (!it.length) return [];
+  if (lvl === 1) {
+    var kinds = shuffle(["B.name.", "B.num.", "B.theme.", "B.fill."]);
+    it.forEach(function(k,i){keys.push(kinds[i%kinds.length]+k);});
+    if(it.length<3) keys.push("B.desc."+it[0], "B.num."+it[it.length-1]);
+  } else if (lvl === 2) {
+    it.forEach(function(k,i){keys.push((i%2?"H.sefer.":"H.name.")+k);});
+    if(it.length<3) keys.push("H.sefer."+it[0]);
+  } else {
+    it.forEach(function(k,i){keys.push((i%3===2?"M.type.":"M.en.")+k);});
+    if(it.length<3) keys.push("M.type."+it[0]);
   }
-  var seen = {}; return keys.filter(function (k) { if (seen[k]) return false; seen[k] = 1; return true; });
+  return Array.from(new Set(keys));
 }
 function runCheck(lvl, bite, repeat) {
   var host = $("#learnHost"), items = biteItems(bite);
@@ -5627,7 +5707,7 @@ function runCheck(lvl, bite, repeat) {
   /* plus up to 2 review questions that are due */
   var dueKeys = repeat ? [] : POOL.ALL.filter(function (k) { var r = S.L[k]; return r && r.d <= Date.now() && !mine[k]; }).sort(function (a, b) { return S.L[a].d - S.L[b].d; }).slice(0, 2);
   var r = new Runner(host, {
-    noRequeue: true, optPool: items,
+    noRequeue: true, optPool: items, study: true,
     kickerFor: function (k) { return mine[k] ? "Quick check" : "Review"; },
     onFinish: function (res) {
       if (res.quit) { startBite(lvl, repeat); return; }
@@ -5643,7 +5723,7 @@ function runCheck(lvl, bite, repeat) {
       var good = res.right >= Math.ceil(res.asked * 0.6);
       var msg = repeat ? "Good review." : lvlDone ? LEVEL_INFO[lvl].kicker + " complete! Well done." : wasGoal ? "Today's goal done ✅ See you tomorrow." : good ? "Well done." : "The ones you missed will come back in review.";
       var nextLbl = lvlDone ? (nextLevel() ? "Start " + LEVEL_INFO[nextLevel()].kicker : "Smart Review") : (goalMet() && lvl === goalLvl() ? "Learn a few more" : "Next");
-      host.innerHTML = '<div class="card calm-card"><div class="big">' + res.right + " of " + res.asked + '</div><p class="trans">' + msg + "</p>" + '<p class="lt-line lt-end"></p>' +
+      host.innerHTML = studySteps(2) + '<div class="card calm-card"><div class="big">' + res.right + " of " + res.asked + '</div><p class="trans">' + msg + "</p>" + rleDiagnosticHTML(res.missed, res.recovered) + '<p class="lt-line lt-end"></p>' +
         (wasGoal ? '<button type="button" class="primary big-btn" id="bStop">Done for today</button><button type="button" class="link-btn" id="bNext">' + nextLbl + "</button>"
           : good || repeat ? '<button type="button" class="primary big-btn" id="bNext">' + nextLbl + '</button><button type="button" class="link-btn" id="bAgain">Go over these again</button>'
             : '<button type="button" class="primary big-btn" id="bAgain">Go over these again</button><button type="button" class="link-btn" id="bNext">' + nextLbl + "</button>") +
@@ -5743,9 +5823,36 @@ function openBrowse(lvl, full) {
    Smart Review itself can be started whenever: runReview never
    dead-ends on "nothing to review". */
 function quizGame(poolFn, n) { return function (host, back) { var r = new Runner(host, { again: function () { r.start(pickKeys(poolFn(), n)); }, done: function () { if (back) { go(back); return; } rcDone(); } }); r.start(pickKeys(poolFn(), n)); }; }
+function runMapChallenge(host, supplied) {
+  var queue = supplied || pickKeys(POOL.msef, 6).map(function(k){var p=k.split(".");return mzOf(p[2]+"."+p[3],+p[4]);});
+  var i=0,step=0,right=0,answered=0,perfect=0,bookOK=false,missed=[],reviewM={};
+  function finish(){
+    var ret=Object.values(reviewM);
+    rcSummary(host,right,answered,function(){runMapChallenge(host);},missed,ret.length?function(){runMapChallenge(host,ret);}:null);
+    var summary=$(".summary",host);if(summary){var p=document.createElement("p");p.className="trans";p.textContent=perfect+" of "+i+" complete Torah addresses found on the first attempt.";summary.insertBefore(p,summary.querySelector(".review-diagnostic")||summary.querySelector(".row-actions"));}
+  }
+  function draw(){
+    if(i>=queue.length){finish();return;}
+    var m=queue[i],h=m.h,b=seferOf(h.s);
+    var options=step===0?shuffle([b].concat(distractSefarim(b.n,3))).map(function(x){return seferOpt(x,false);}):shuffle(hilOfSefer(h.s)).map(function(x){return{id:x.a,html:'<span lang="he" dir="rtl">'+esc(x.he)+'</span><span class="t">'+esc(x.tr)+'</span>'};});
+    var correct=step===0?b.n:h.a, key="M."+(step===0?"sef":"hil")+"."+m.a+"."+m.i;
+    host.innerHTML='<div class="q-wrap"><div class="q-head"><button type="button" class="icon-btn" id="mapEnd" aria-label="End round">✕</button><div class="bar"><i style="width:'+ Math.round((i*2+step)/(queue.length*2)*100)+'%"></i></div><span class="chip">'+(i+1)+'/'+queue.length+'</span></div><div class="study-steps"><span class="'+(step===0?'active':'done')+'">Sefer</span><i>›</i><span class="'+(step===1?'active':'')+'">Hilchah</span><i>›</i><span>Mitzvah</span></div><div class="card q-card"><div class="q-kicker">Torah map challenge</div><div class="q-prompt">'+(step===0?'Which sefer contains this mitzvah?':'Which hilchah within '+esc(b.translit)+'?')+'</div>'+mzBlock(m)+'<div class="opts '+(step===0?'sefer':'list')+'" role="group" aria-label="Answers">'+options.map(function(o){return '<button type="button" class="opt" data-map="'+esc(o.id)+'">'+o.html+'</button>';}).join("")+'</div><div class="feedback-host" aria-live="polite"></div></div></div>';
+    $("#mapEnd",host).onclick=finish;
+    var locked=false;
+    $$("[data-map]",host).forEach(function(bt){bt.onclick=function(){
+      if(locked)return;locked=true;var ok=String(correct)===bt.getAttribute("data-map");answered++;if(ok){right++;addXP(10);}else{missed.push(key);reviewM[m.a+"."+m.i]=m;}grade(key,ok);sfx(ok);
+      $$("[data-map]",host).forEach(function(el){el.disabled=true;if(el.getAttribute("data-map")===String(correct))el.classList.add("right");else if(el===bt)el.classList.add("wrong");else el.classList.add("dim");});
+      if(step===0)bookOK=ok;else if(bookOK&&ok)perfect++;
+      $(".feedback-host",host).innerHTML='<div class="feedback '+(ok?'good':'bad')+'"><strong>'+(ok?'Correct!':'Remember this address:')+'</strong><br>'+ (step===0?'Sefer '+b.n+' — '+esc(b.translit)+' · <span lang="he" dir="rtl">'+esc(b.hebrew)+'</span>':'Sefer '+esc(b.translit)+' › Hilchot '+esc(h.tr)+' › mitzvah '+(m.i+1)+' of '+h.n)+ '<div class="row-actions"><button type="button" class="primary" id="mapNext">'+(step===0?'Find the hilchah':i===queue.length-1?'See results':'Next mitzvah')+'</button></div></div>';
+      $("#mapNext",host).onclick=function(){if(step===0)step=1;else{step=0;i++;}draw();};$("#mapNext",host).focus({preventScroll:true});
+    };});
+  }
+  draw();
+}
 var GAMES = [
   { id: "review", group: "Review", icon: "↻", title: "Smart Review", intro: "Test yourself any time. Questions you missed come back first, then new ones fill the round. Short, regular review is what moves things into long-term memory.", run: function (host) { runReview(host); } },
   { id: "lightning", group: "Review", icon: "⚡", title: "Lightning Round", intro: "", run: null },
+  { id: "map", group: "Review", icon: "⌖", title: "Torah Map Challenge", intro: "Find the address of a mitzvah: first its sefer, then its hilchah. Build the mental map one connection at a time.", run: function(host){runMapChallenge(host);} },
   { id: "finder", group: "Review", icon: "⌕", title: "Where is it?", intro: "See a mitzvah from the Rambam's list and find its hilchah or sefer. Knowing where things live builds your mental map.", run: quizGame(function () { return POOL.mhil.concat(POOL.msef); }, 10) },
   { id: "fill", group: "Sefarim", icon: "✎", title: "Fill in the Blanks", intro: "Each sefer's summary — the one from the learning section — with two words taken out. Pick the pair that fills the gaps.", run: quizGame(function () { return POOL.bfill; }, 10) },
   { id: "shelf", group: "Sefarim", icon: "📚", title: "Bookshelf", intro: "The 14 sefarim get mixed up on a bookshelf, and you drag them back into order. Seeing the whole shelf builds the map in your mind.", run: function (host) { shelfGameRender(host); } },
@@ -5778,10 +5885,11 @@ var GAMES = [
 var GMAP = {}; GAMES.forEach(function (g) { GMAP[g.id] = g; });
 var gamesSel = null;
 function renderGames() {
-  var due = POOL.ALL.filter(function (k) { var r = S.L[k]; return r && r.d <= Date.now(); }).length;
+  var due = rleReviewPool(0).filter(function (k) { var r = S.L[k]; return r && r.d <= Date.now(); }).length;
   var host = $("#gamesList");
+  var tileLabels={review:"Targeted recall",lightning:"60 seconds",map:"Sefer → hilchah",finder:"Mitzvah location",fill:"Fill gaps",shelf:"Sequence",explore:"Self-test",name:"Pictures → names",number:"Name → number",order:"Place 14 books",theme:"Subjects",match:"6 pairs",palace:"Visual memory",words:"Rambam's text",clickorder:"Click in sequence",dorder:"Drag or tap",missing:"Fill the gap",typeit:"Free recall",phone:"Hilchot per sefer",hsort:"Hilchah → sefer",horder:"Click in sequence",tsort:"Sort into books",hdrag:"Drag or tap",hmissing:"Fill the gap",hcount:"Count the mitzvot",hcontents:"Contents page",hfall:"Catch and classify",mtype:"Positive or negative",mhil:"Mitzvah → hilchah",msef:"Mitzvah → sefer",mdrag:"Sequence"};
   var tile = function (g) {
-    return '<button type="button" class="game-tile" data-game="' + g.id + '"><span class="gi">' + g.icon + "</span><span>" + g.title + "</span>" + (g.id === "review" && due ? '<span class="badge">' + due + "</span>" : "") + "</button>";
+    return '<button type="button" class="game-tile" data-game="' + g.id + '"><span class="gi">' + g.icon + "</span><span>" + g.title + "</span><small>" + esc(tileLabels[g.id] || "") + "</small>" + (g.id === "review" && due ? '<span class="badge">' + due + "</span>" : "") + "</button>";
   };
   if (!gamesSel) {
     var lv = [["Sefarim", "14", "ספרים", "Sefarim"], ["Hilchot", "83", "הלכות", "Hilchot"], ["Mitzvot", "613", "מצוות", "Mitzvot"]];
@@ -5817,16 +5925,17 @@ function openGame(id) {
   $("#gStart").onclick = run;
 }
 function runReview(host) {
-  /* בחן / Smart Review is a self-test that can be started whenever, so it
-     never dead-ends on "nothing to review". pickKeys puts due/missed
-     questions first, then fresh ones, then the weakest not-yet-due ones,
-     so a full round of 10 is always available — even with nothing missed. */
-  var r = new Runner(host, { done: rcDone, again: function () { runReview(host); } });
-  r.start(pickKeys(POOL.ALL, 10));
+  var scope=nextLevel()||0;
+  function draw(){var pool=rleReviewPool(scope),due=pool.filter(function(k){return isDue(k);}).length;
+    host.innerHTML='<div class="card calm-card"><div class="cbig">↻</div><h3>Smart Review</h3><p class="trans">Choose the part of your Torah map to strengthen. Items due for review come first, followed by new or weaker items.</p><div class="goal-tracks">'+[1,2,3,0].map(function(l){return '<button type="button" data-review-scope="'+l+'" class="'+(l===scope?"active":"")+'">'+esc(l?LEVEL_INFO[l].name:"All levels")+'</button>';}).join("")+'</div><p class="trans">'+due+' due for review in this scope.</p><button type="button" class="primary big-btn" id="reviewGo">Start 10-question review</button></div>';
+    $$("[data-review-scope]",host).forEach(function(b){b.onclick=function(){scope=+b.getAttribute("data-review-scope");draw();};});
+    $("#reviewGo",host).onclick=function(){var r=new Runner(host,{done:rcDone,again:draw});r.start(pickKeys(rleReviewPool(scope),10));};
+  }
+  draw();
 }
 
 /* ---------- LIGHTNING ---------- */
-var lightTimer = null, lightEnd = 0, lightScore = 0, lightAsked = 0, lightLeft = 60;
+var lightTimer = null, lightNextTimer = null, lightEnd = 0, lightScore = 0, lightAsked = 0, lightLeft = 60, lightMissed = [];
 function lightKey() {
   var r = Math.random();
   if (r < 0.2) return pick(POOL.bname); if (r < 0.3) return pick(POOL.bnum); if (r < 0.37) return pick(POOL.bnext);
@@ -5840,7 +5949,7 @@ function renderLightStart() {
   $("#lgo").onclick = startLightning;
 }
 function startLightning() {
-  lightScore = 0; lightAsked = 0; lightEnd = Date.now() + 60000;
+  clearTimeout(lightNextTimer); clearInterval(lightTimer); lightMissed = []; lightScore = 0; lightAsked = 0; lightEnd = Date.now() + 60000;
   var host = $("#lightHost");
   host.innerHTML = '<div class="q-wrap"><div class="q-head"><div class="timer" style="flex:1"><i id="lbar"></i></div><span class="chip" id="lsecs">60s</span><span class="chip lscore" id="lsc" style="font-size:16px">0</span></div><div id="lq"></div></div>';
   lightNext();
@@ -5861,20 +5970,21 @@ function lightNext() {
       if (!lightTimer) return;
       var ok = String(q.correct) === btn.getAttribute("data-id"); lightAsked++;
       $$(".opt", host).forEach(function (b) { b.disabled = true; if (b.getAttribute("data-id") === String(q.correct)) b.classList.add("right"); });
-      if (!ok) btn.classList.add("wrong");
+      if (!ok) { btn.classList.add("wrong"); if (lightMissed.indexOf(q.key) < 0) lightMissed.push(q.key); var fb=document.createElement("div");fb.className="feedback bad";fb.innerHTML="<strong>Remember:</strong> "+q.explain;host.appendChild(fb); }
       grade(q.key, ok); sfx(ok);
       if (ok) { lightScore++; addXP(5, true); $("#lsc").textContent = lightScore; }
-      setTimeout(lightNext, ok ? 350 : 900);
+      lightNextTimer = setTimeout(function(){if(lightTimer && current==="lightning") lightNext();}, ok ? 350 : 1800);
     };
   });
 }
 function stopLightning(silent) {
-  clearInterval(lightTimer); lightTimer = null;
+  clearInterval(lightTimer); clearTimeout(lightNextTimer); lightTimer = null; lightNextTimer = null;
   if (silent) return;
   var host = $("#lightHost"); var newBest = lightScore > S.best; if (newBest) { S.best = lightScore; save(); }
   host.innerHTML = '<div class="card summary"><div class="q-kicker">Time!</div><div class="big">' + lightScore + '</div><p class="trans">correct out of ' + lightAsked + "</p>" +
     (newBest && lightScore ? '<p><span class="chip flame-on">New best!</span></p>' : '<p class="trans">Best: ' + S.best + "</p>") +
-    '<div class="row-actions" style="justify-content:center"><button type="button" class="primary" id="lagain">Go again</button><button type="button" data-go="home">Home</button></div></div>';
+    rleDiagnosticHTML(lightMissed) + '<div class="row-actions" style="justify-content:center">' + (lightMissed.length ? '<button type="button" id="lretry" class="primary">Practise missed items</button>' : '') + '<button type="button" class="primary" id="lagain">Go again</button><button type="button" data-go="home">Home</button></div></div>';
+  var lr=$("#lretry",host);if(lr)lr.onclick=function(){instantRun("Lightning review",lightMissed.slice(),"test");};
   if (newBest && lightScore >= 5) confetti();
   $("#lagain").onclick = startLightning;
   renderStatus();
@@ -6093,6 +6203,7 @@ document.addEventListener("click", function (ev) {
   var g = ev.target.closest("[data-go]"); if (g) { var gp = g.getAttribute("data-go"); if (gp === "test" && ["home", "intro", "books", "hilchot", "mitzvot"].indexOf(current) >= 0) gamesSel = null; go(gp, gp === "test" && ["intro", "books", "hilchot", "mitzvot"].indexOf(current) >= 0 ? current : null); return; }
 });
 $("#btnContinue").onclick = continueLearning;
+$("#focusEntry").onclick = openFocusSelection;
 $("#btnSettings").onclick = function () { renderSettings(); $("#settings").classList.add("open"); $("#btnCloseSettings").focus(); };
 $("#btnCloseSettings").onclick = function () { $("#settings").classList.remove("open"); if (current === "home") renderHome(); };
 $("#settings").onclick = function (e) { if (e.target === this) { this.classList.remove("open"); if (current === "home") renderHome(); } };
@@ -6265,7 +6376,6 @@ document.addEventListener("click", function (e) {
   if (e.target && e.target.id === "btnHomeGuest") { try { localStorage.setItem("rle_entered", "1"); } catch (x) {} rleCloseGate(); if (rlePending) { var pg = rlePending; rlePending = null; var bt = document.querySelector('#page-home .levels-sm [data-go="' + pg + '"]'); if (bt) bt.click(); } }
 }, true);
 try{ if(/[?&]new\b/.test(location.search)){ localStorage.removeItem("rle_entered"); localStorage.removeItem("rle_guest"); history.replaceState(null,"",location.pathname); } }catch(x){}
-document.addEventListener("click",function(e){document.querySelectorAll(".mt-about").forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});
 try{ if(/[?&]login\b/.test(location.search)){ localStorage.removeItem('rle_entered'); localStorage.removeItem('rle_guest'); } }catch(x){}
 function rleBarSync(){ var b=document.getElementById("homeBar"); if(!b) return; var hide=!!user; try{ hide = hide || sessionStorage.getItem("rle_skip")==="1"; }catch(x){} b.hidden=hide; }
 document.addEventListener("click", function(e){ var t=e.target; if(!t||!t.id) return;
@@ -6395,5 +6505,16 @@ auth.onAuthStateChanged((u) => {
 <script>/* Nov 11: shrink a spine name until it fits flat */
 (function(){function fit(){document.querySelectorAll(".sh-he").forEach(function(e){if(!e.offsetWidth)return;e.style.removeProperty("font-size");var fs=parseFloat(getComputedStyle(e).fontSize),w=e.parentElement.clientWidth-2,n=0;while(e.scrollWidth>w&&fs>8&&n<12){fs-=.5;e.style.setProperty("font-size",fs+"px","important");n++;}});}
 var t=null;function q(){clearTimeout(t);t=setTimeout(fit,30);}new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]});addEventListener("resize",q);q();})();</script>
+<script>
+/* Local learning controls must not depend on external authentication services. */
+(function(){
+  document.addEventListener("click",function(e){
+    var target=e.target;
+    document.querySelectorAll(".mt-about").forEach(function(d){if(d.open&&!d.contains(target))d.open=false;});
+    if(typeof firebase==="undefined"&&target.id==="hbSkip"){try{sessionStorage.setItem("rle_skip","1");localStorage.setItem("rle_entered","1");}catch(_){}var bar=document.getElementById("homeBar");if(bar)bar.hidden=true;}
+  });
+  if(typeof firebase==="undefined"){["hbLogin","hbCreate"].forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=true;el.title="Sign-in is unavailable offline. Learning progress is saved locally.";}});}
+})();
+</script>
 </body>
 </html>
