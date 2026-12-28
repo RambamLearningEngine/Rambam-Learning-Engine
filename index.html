@@ -1331,6 +1331,24 @@ button.hm-row:hover{background:rgba(176,141,87,.07)}
 .og-book .bk-fen{font-size:.58rem;line-height:1.1}
 .og-book .bk-pg{display:none}
 @media (max-width:600px){.og-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.og-slot{min-height:132px}}
+/* Sefarim level: pre-filled square order board. Separate Test layout remains unchanged. */
+#ogSlots.og-filled{display:grid!important;gap:12px;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px}
+.og-filled .og-slot{position:relative;display:block;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:10px;outline:2px solid var(--line);outline-offset:1px}
+.og-filled .og-slot.hot,.og-filled .og-slot:has(.sel){outline:3px solid var(--gold);outline-offset:2px}
+.og-filled .og-slot.ok{outline:3px solid var(--good-border);outline-offset:2px}
+.og-filled .og-slot.no{outline:3px solid var(--bad-border);outline-offset:2px}
+.og-square-tile{width:100%;height:100%;padding:0;margin:0;border-radius:10px;display:block;box-sizing:border-box}
+.og-square-tile .og-book,.og-square-tile .bk-cover{width:100%;height:100%;max-width:none;margin:0;box-sizing:border-box}
+.og-square-tile .bk-cover{border-radius:9px;overflow:hidden}
+.og-square-tile .bk-spine{width:10%;min-width:7px;border-right-width:2px}
+.og-square-tile .bk-front{gap:3px;padding:4px 2px;min-height:0;text-align:center;overflow:hidden}
+.og-square-tile .bk-pic{width:48%;height:auto;aspect-ratio:1;flex:none;min-width:24px;max-height:48%}
+.og-square-tile .bk-fhe{font-size:clamp(.6rem,1.3vw,.9rem);white-space:normal;padding:1px 3px;line-height:1.1}
+.og-square-tile .bk-fen{font-size:clamp(.56rem,1.1vw,.8rem);line-height:1.1;overflow-wrap:anywhere}
+.og-square-tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:840px){#ogSlots.og-filled{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){#ogSlots.og-filled{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+
 </style>
 <style>/* Hilchot contents page: each open book lists its sections as a numbered contents list */
 #hlCard .sf-book.open .bk-list{position:static!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;z-index:auto;direction:ltr;order:0;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:0!important;margin:4px 0 12px!important;padding:0!important;list-style:none}
@@ -2982,6 +3000,15 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 #page-mitzvot .mz-stage .mz-pager:not(.all):not(.mz-test) .mz-arr{z-index:8}
 #hmMzDet .mz-detail-close{float:left;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;margin:0 0 6px 7px}
 #hmMzDet .mz-detail-close:focus-visible{outline:2px solid var(--gold)}
+
+/* Approved consistent self-test control, immediately below the level navigation. */
+.level-test-entry{max-width:760px;margin:8px auto 28px;text-align:center}
+.level-test-entry>summary{display:inline-flex;align-items:center;justify-content:center;gap:10px;list-style:none;cursor:pointer;background:#fffdf8;color:#1f2a44;border:2px solid #b08d57;border-radius:12px;font-size:17px;font-weight:800;padding:11px 24px;box-shadow:0 3px 8px rgba(32,42,68,.08)}
+.level-test-entry>summary::-webkit-details-marker{display:none}
+.level-test-entry>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.level-test-check{color:#88652d}.level-test-arrow{font-size:12px}
+.level-test-entry[open] .level-test-arrow{transform:rotate(180deg)}
+.level-test-entry>.lvl-practice{margin:12px auto 0!important}
 </style></head>
 <body class="on-home">
 <div class="wrap">
@@ -4385,11 +4412,12 @@ function practiceGames(lvl) {
   return gs;
 }
 function practiceBox(lvl) {
-  // Approved Dec 28: two practice games on Sefarim only.
-  if (lvl !== 1) return "";
-  return '<section class="lvl-practice" aria-labelledby="sfPracticeTitle"><h3 class="games-h" id="sfPracticeTitle">Practise the 14 Sefarim</h3><div class="games-grid ty-grid">' +
+  // Approved Dec 28: same entry at the top of each learning level.
+  var cards = lvl === 1 ?
     '<button type="button" class="game-tile" data-game="order"><span class="gi" aria-hidden="true">↕</span><span>Put the Sefarim in order</span><small>Place all 14 books</small></button>' +
-    '<button type="button" class="game-tile" data-game="theme"><span class="gi" aria-hidden="true">◎</span><span>Match Sefarim to subjects</span><small>Match all 14 to their halachic themes</small></button></div></section>';
+    '<button type="button" class="game-tile" data-game="theme"><span class="gi" aria-hidden="true">◎</span><span>Match Sefarim to subjects</span><small>Match all 14 to their halachic themes</small></button>' :
+    GAMES.filter(function(g){return g.group===RC_GROUP[lvl];}).map(function(g){return '<button type="button" class="game-tile" data-game="'+g.id+'"><span class="gi" aria-hidden="true">'+g.icon+'</span><span>'+esc(g.title)+'</span></button>';}).join("");
+  return '<details class="level-test-entry"><summary><span class="level-test-check" aria-hidden="true">✓</span> Test Yourself <span class="level-test-arrow" aria-hidden="true">▼</span></summary><section class="lvl-practice" aria-label="Practice games"><div class="games-grid ty-grid">'+cards+'</div></section></details>';
 }
 var testLvl = 1;
 function openTest(lvl) { testLvl = +lvl || testLvl; go("test", LEVEL_INFO[testLvl].page); }
@@ -4459,7 +4487,47 @@ function rcSeferOrder(host) {
 function ogBookHTML(b) {
   return '<span class="og-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.translit) + " · " + esc(b.english) + '</span></span></span></span>';
 }
+function rcFilledOrder(host) {
+  var first = true, shown = false, selected = null;
+  var mixed = BOOKS.slice();
+  for (var i = 0; i < 40; i++) { mixed = shuffle(BOOKS); if (mixed.every(function (b,k) { return b.n !== k+1; })) break; }
+  if (mixed.some(function (b,k) { return b.n === k+1; })) mixed = BOOKS.slice(1).concat(BOOKS.slice(0,1));
+  host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Put the 14 sefarim in order</h3><p class="trans" style="margin:0">Each book starts in the wrong box. Arrange from left to right, row by row. Drag or tap two books to swap them, then check your order.</p>' +
+    '<div class="og-slots og-filled" id="ogSlots">' + mixed.map(function (b,k) { return '<div class="og-slot" data-slot="' + k + '"><button type="button" class="og-tile og-square-tile" data-n="' + b.n + '" aria-pressed="false" aria-label="' + esc(b.translit) + ', box ' + (k+1) + '">' + ogBookHTML(b) + '</button></div>'; }).join("") + '</div>' +
+    '<div class="rc-msg" id="ogMsg" aria-live="polite"></div><div class="row-actions"><button type="button" class="primary" id="ogCheck">Check order</button><button type="button" id="ogShow">Show correct order</button><button type="button" id="ogNew">Shuffle again</button></div></div>';
+  var card = $(".card",host), msg = $("#ogMsg",host), board = $("#ogSlots",host);
+  function slots() { return $$(".og-slot",board); }
+  function labels() { slots().forEach(function(s,i){var tile=$(".og-tile",s);if(tile)tile.setAttribute("aria-label",seferOf(+tile.dataset.n).translit+", box "+(i+1));}); }
+  function clearMarks() { slots().forEach(function(s){s.classList.remove("ok","no");});msg.innerHTML=""; }
+  function unselect() { if(selected){selected.classList.remove("sel");selected.setAttribute("aria-pressed","false");selected=null;} }
+  function hot(slot) { slots().forEach(function(s){s.classList.toggle("hot",s===slot);}); }
+  function swap(tile,target) {
+    if(shown || !tile || !target || tile===target)return;
+    var src=tile.parentElement, dst=target.parentElement;
+    dst.appendChild(tile);src.appendChild(target);unselect();clearMarks();labels();
+  }
+  function choose(tile) {
+    if(shown)return;if(selected===tile){unselect();return;}
+    if(selected){swap(selected,tile);return;}
+    selected=tile;tile.classList.add("sel");tile.setAttribute("aria-pressed","true");
+  }
+  rcDrag(board,".og-square-tile",{
+    start:function(){unselect();},
+    move:function(el,t){if(!shown)hot(t&&t.closest(".og-slot"));},
+    drop:function(el,t){hot(null);var slot=t&&t.closest(".og-slot");if(slot&&board.contains(slot))swap(el,$(".og-square-tile",slot));},
+    tap:choose,after:function(){hot(null);}
+  });
+  $("#ogCheck",host).onclick=function(){
+    if(shown)return;unselect();var right=0;
+    slots().forEach(function(s,i){var tile=$(".og-tile",s),ok=+tile.dataset.n===i+1;right+=ok?1:0;s.classList.toggle("ok",ok);s.classList.toggle("no",!ok);});
+    if(first){first=false;slots().forEach(function(s,i){grade("B.num."+(i+1),+$(".og-tile",s).dataset.n===i+1);});tyDone();if(right===14){addXP(30);confetti();}}
+    sfx(right===14);msg.innerHTML='<div class="'+(right===14?"good":"bad")+'"><strong>'+(right===14?"Perfect order — all 14 sefarim in place.":right+" of 14 in the right place.")+'</strong>'+(right===14?"":' <span class="trans">Swap the red ones and check again.</span>')+'</div>';
+  };
+  $("#ogShow",host).onclick=function(){shown=true;unselect();var tiles=$$(".og-tile",board);slots().forEach(function(s,i){s.appendChild(tiles.find(function(t){return +t.dataset.n===i+1;}));s.classList.remove("no");s.classList.add("ok");});labels();$("#ogCheck",host).disabled=true;msg.innerHTML='<div class="good"><strong>Here is the right order.</strong> <span class="trans">Click Shuffle again to try it yourself.</span></div>';};
+  $("#ogNew",host).onclick=function(){rcFilledOrder(host);};
+}
 function rcSlotOrder(host) {
+  if (gameFrom === "books") { rcFilledOrder(host); return; }
   var first = true, shown = false, selEl = null;
   host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Put the 14 sefarim in order</h3><p class="trans" style="margin:0">The books are mixed up. Pull each book into its numbered space, 1 to 14. Or tap a book, then tap a space. Tap a placed book to send it back.</p>' +
     '<div class="og-slots" id="ogSlots">' + BOOKS.map(function (b, i) { return '<div class="og-slot" data-slot="' + i + '"><span class="og-pos">' + (i + 1) + '</span></div>'; }).join("") + '</div>' +
@@ -5108,7 +5176,7 @@ function renderHM(lvl) {
      keeps a slim row of its own. (Nov 30e: still no section heading here —
      the top nav's highlighted box already names the section.) */
   var langBtn = '<button type="button" class="lang-toggle" aria-label="Switch the names on this page between Hebrew and English"><span class="lt-opt lt-he">עברית</span><span class="lt-opt lt-en">English</span></button>';
-  var html = '<div class="hm">' +
+  var html = practiceBox(lvl) + '<div class="hm">' +
     (lvl === 2 && SHOW_PHONE ? '<div class="hm-head"><button type="button" class="hm-link" id="phoneHelp">☎ The Rambam\'s phone number</button></div>' : '') +
     (lvl === 2 ? '' : '<div class="mz-stage">' + langBtn + '<div class="hm-wheel"><button type="button" class="hm-arr hm-arr-l" data-dir="1" aria-label="Next sefer">‹</button><div class="hm-strip" id="hmSef" dir="rtl"><span class="hm-spacer" aria-hidden="true"></span>' + BOOKS.map(function (b) { var sel = b.n === st.s, opn = sel && (st.bookOpen || st.view === "mz"); return '<button type="button" class="hm-chip' + (sel ? ' on' : '') + (opn ? ' open' : '') + '" data-s="' + b.n + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + (sel ? ' — tap to open its hilchot' : '') + '"' + (sel ? ' aria-pressed="true"' : '') + '><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span>' + (sel && !opn ? '<span class="mz-open-btn"><span class="mz-lng-en">Open</span><span class="mz-lng-he" lang="he" dir="rtl">פתח</span></span>' : '') + '</span></button>'; }).join("") + '<span class="hm-spacer" aria-hidden="true"></span></div><button type="button" class="hm-arr hm-arr-r" data-dir="-1" aria-label="Previous sefer">›</button></div>' +
       (st.bookOpen || st.view === "mz" ? '<div class="mz-page mz-hilpage bk-c' + (B.n % 7) + '"><div class="mz-page-head"><button type="button" class="mz-hil-back" id="mzHilBack" aria-label="Back"><span class="mz-lng-en">&#8249; Back</span><span class="mz-lng-he" lang="he" dir="rtl">&#8250; חזרה</span></button><span class="mz-page-t mz-lng-he" lang="he" dir="rtl">' + esc(B.hebrew) + '</span><span class="mz-page-t mz-lng-en">' + esc(B.english) + '</span>' + langBtn + '<button type="button" class="mz-page-x" id="mzBookClose" aria-label="Close the sefer">✕</button></div><div class="mz-page-list">' + HL.map(function (x, xi) { return '<button type="button" class="mz-pick-row mz-pick-sm' + (st.view === "mz" && st.a === x.a ? ' on' : '') + '" data-pick="' + x.a + '" aria-label="Hilchot ' + esc(x.tr) + '"><span class="mz-pick-n">' + (xi + 1) + '</span><span class="mz-pick-main"><span class="hc-he" lang="he" dir="rtl">הלכות ' + esc(x.he) + '</span><span class="hc-en">Hilchot ' + esc(x.tr) + '</span><span class="mz-pick-sub hc-en">' + esc(x.en) + '</span></span>' + (x.n ? '' : '<span class="mz-pick-count"><span class="mz-lng-en">' + (x.rab ? 'Rabbinic' : 'No counted mitzvah') + '</span><span class="mz-lng-he" lang="he" dir="rtl">' + (x.rab ? 'דרבנן' : 'אין מצוה מנויה') + '</span></span>') + '<span class="mz-pick-arr" aria-hidden="true">›</span></button>'; }).join("") + '</div></div>' : ''));
@@ -5148,7 +5216,7 @@ function renderHM(lvl) {
     }
   }
   if (lvl !== 2) html += '</div>';
-  html += practiceBox(lvl) + '</div>';
+  html += '</div>';
   host.innerHTML = html;
   /* Center the selected chip in its strip by setting scrollLeft from the rects.
      scrollIntoView({inline:"center"}) is NOT used: in an RTL strip it lands the
@@ -5467,14 +5535,13 @@ function renderLevel(lvl) {
   var info = LEVEL_INFO[lvl], host = $("#lvl" + lvl), p = ipos(lvl), n = SEQ[lvl].length, done = p >= n;
   var mm = mastery(POOL["L" + lvl]);
   var nextTxt = done ? "All done ✅" : "Next: " + (function(it){ return lvl === 1 && it.length > 1 ? it[0] + " to " + it[it.length - 1] + " of 14" : biteLabel(lvl, it); })(biteItems(biteFor(lvl)));
-  host.innerHTML =
+  host.innerHTML = practiceBox(lvl) +
     '<div class="lvl-head">' +
     (lvl === 2 && SHOW_PHONE ? '<button type="button" class="help-btn" id="phoneHelp" aria-label="How the phone number works">?</button>' : "") + "</div>" +
     (lvl === 1 ? "" : introBox("level" + lvl, info.intro)) +
     (lvl === 1 ? '<div class="sf-bar" id="sfBar"></div>' : "") +
     (lvl === 1 ? '<div class="sf-grid" id="sfGrid">' + BOOKS.map(function (b, k) { return '<button type="button" class="sf-tile mc-tile' + (k < p ? ' sf-learned' : '') + '" data-k="' + k + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + '"><span class="sf-chk" aria-hidden="true">✓</span><span class="mc-book"><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt="" loading="lazy"></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span></span></span><span class="sf-vinfo"><span class="sf-vhe" lang="he" dir="rtl">' + esc(b.hebrew) + '</span><span class="sf-ven">' + b.n + ' of 14 · ' + esc(b.translit) + ' — ' + esc(b.english) + '</span><span class="sf-vth">' + seferPointsHTML(b) + '</span><span class="instant-btn" role="button" tabindex="0" data-test-sefer="' + b.n + '" aria-label="Test sefer ' + b.n + ', ' + esc(b.translit) + ' now"><span class="mz-lng-he" lang="he" dir="rtl">⚡ בחן את הספר עכשיו</span><span class="mz-lng-en">⚡ Test this sefer now</span></span></span><span class="sf-varr" aria-hidden="true">›</span></button>'; }).join("") + '</div>' : "") +
     (lvl === 1 ? '<div class="sf-detail" id="sfDetail" hidden><div class="sf-view-pane" id="sfShelfView"><div class="sf-stage" id="sfStage"><div class="sf-case" id="sfShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Hover to preview · Click a sefer to keep it on the side</div></div><div class="sf-wheel sf-simple" id="sfWheel"><button type="button" id="sfPopBack">‹ Back</button><div class="sf-card" id="sfCard"></div></div></div><div class="sf-preview" id="sfPreview" hidden></div><div class="sf-showall-row"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="true">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="false">Vertical list</button></div></div></div><div class="sf-view-pane" id="sfAllHost" hidden><div class="sf-listback"><div class="view-toggle" role="group" aria-label="How to see the 14 sefarim"><button type="button" class="vt-opt" data-view="shelf" aria-pressed="false">Bookshelf</button><button type="button" class="vt-opt" data-view="list" aria-pressed="true">Vertical list</button></div></div></div></div>' : "") +
-    (lvl === 1 ? practiceBox(1) : "") +
     '<div' + (lvl === 1 ? ' hidden' : '') + '>' + '<button type="button" class="continue-btn" id="lvlGo"><span class="cb-label">' + (done ? "Go through it again" : (p ? "Continue" : "Start")) + '</span><span class="cb-sub">' + esc(nextTxt) + "</span></button>" +
     '<button type="button" class="link-btn" id="lvlBrowse">Browse the cards</button>' +
     '<details class="extras"><summary>Details</summary><div class="extras-body">' +
@@ -5484,7 +5551,7 @@ function renderLevel(lvl) {
     
     (lvl > 1 ? '<label class="jump"><span>Jump to a sefer</span><select id="lvlJump"><option value="">Choose…</option>' + BOOKS.map(function (b) { return '<option value="' + b.n + '">' + b.n + " · " + esc(b.translit) + "</option>"; }).join("") + "</select></label>" : "") +
     '<button type="button" class="link-btn" id="lvlReset" style="margin-top:8px">Start again from the beginning</button>' +
-    "</div></details></div>" + (lvl > 1 ? practiceBox(lvl) : "");
+    "</div></details></div>";
   wireIntro(host);
   if (lvl === 1) (function () {
     var cur = Math.min(Math.max(p, 0), n - 1), card = $("#sfCard", host);
@@ -5887,6 +5954,7 @@ function renderGames() {
 }
 function openGame(id) {
   var g = GMAP[id];
+  if (id === "order" && (current === "books" || (current === "play" && gameFrom === "books"))) g = Object.assign({},g,{intro:"All 14 books start in the wrong boxes. Drag or tap two to arrange them from left to right, row by row."});
   if (id === "lightning") { go("lightning", current === "test" ? "test" : "home"); return; }
   gameFrom = (LEVEL_PAGE[current] || current === "test") ? current : (current === "play" ? gameFrom : "home");
   go("play", gameFrom);
