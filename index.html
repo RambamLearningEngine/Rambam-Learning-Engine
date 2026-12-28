@@ -2977,15 +2977,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 </style>
 
 <style>
-/* Quiet, optional learning path. Preserve the existing shelf/menu layouts. */
-.game-tile small{display:block;font-size:.73rem;font-weight:600;color:#656d77;line-height:1.2;text-align:center}.selected-spine{outline:3px solid var(--gold)!important;outline-offset:3px}.focus-entry{display:grid;grid-template-columns:1fr auto;gap:4px 14px;text-align:left;width:min(100%,420px);margin:16px auto 8px;padding:16px 20px;position:relative;border-radius:18px;border:1.5px solid #b08d57;background:#fffdf8;color:#101827;box-shadow:0 6px 18px rgba(65,50,27,.09);cursor:pointer}
-.focus-entry strong,.focus-entry-kicker,.focus-entry>span:not(.focus-entry-arrow){grid-column:1}.focus-entry-kicker{font-weight:800;color:#8b6a38;font-size:.9rem}.focus-entry strong{font-size:1.15rem}.focus-entry>span:not(.focus-entry-kicker):not(.focus-entry-arrow){font-size:.86rem;color:#555c67}.focus-entry-arrow{grid-column:2;grid-row:1/4;align-self:center;font-size:1.8rem;color:#8b6a38}.focus-entry:hover,.focus-entry:focus-visible{border-color:#735529;box-shadow:0 10px 22px rgba(65,50,27,.15)}.focus-entry:focus-visible{outline:3px solid #b08d57;outline-offset:2px}
-.study-steps{display:flex;max-width:620px;margin:0 auto 14px;justify-content:center;align-items:center;gap:8px;font-size:.84rem;color:#666d78;flex-wrap:wrap}
-.study-steps span{padding:7px 12px;border:1px solid transparent;border-radius:999px}.study-steps .active{background:#f3e8ce;border-color:#b08d57;color:#5d451d;font-weight:850}.study-steps .done{color:#376c50;font-weight:700}.study-steps i{font-style:normal;color:#8d774f}
-body.focused-study #page-learn{background:radial-gradient(ellipse at 50% 10%,#fffdf8 0,#f7f4ee 68%);min-height:calc(100dvh - 65px)}
-body.focused-study #learnHost{max-width:780px;margin:0 auto;padding-bottom:32px}
-.focus-selection{max-width:620px;margin:auto}.focus-selection .goal-tracks button{min-height:72px}.focus-selection .goal-tracks strong{display:block;font-size:1.1rem}.focus-selection .goal-tracks small{display:block;margin-top:4px}.focus-selection .focus-note{margin-top:12px;color:#6b7280}
-@media(max-width:520px){.focus-entry{margin-top:12px}.study-steps{gap:3px}.study-steps span{padding:6px 8px;font-size:.82rem}}
+.game-tile small{display:block;font-size:.73rem;font-weight:600;color:#656d77;line-height:1.2;text-align:center}.selected-spine{outline:3px solid var(--gold)!important;outline-offset:3px}
 </style><style>
 #page-mitzvot .mz-stage .mz-pager:not(.all):not(.mz-test) .mz-arr{z-index:8}
 #hmMzDet .mz-detail-close{float:left;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;margin:0 0 6px 7px}
@@ -3032,7 +3024,6 @@ body.focused-study #learnHost{max-width:780px;margin:0 auto;padding-bottom:32px}
         <button class="level-sm" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button>
         <button class="level-sm" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button>
       </div>
-      <button type="button" class="focus-entry" id="focusEntry"><span class="focus-entry-kicker" lang="he" dir="rtl">סדר לימוד</span><strong>Focused learning</strong><span>Learn · Recall · Review</span><span class="focus-entry-arrow" aria-hidden="true">›</span></button>
       <button type="button" class="mt-entry" data-go="tree"><span class="mt-entry-he" lang="he" dir="rtl">ספר המדע</span><span>Madda tree</span><span class="mt-proto">Prototype</span></button>
       <div id="homeAcct"><div class="gate-card"><button type="button" class="primary" id="btnHomeSignIn">Sign in</button><button type="button" id="btnHomeGuest">Skip</button></div><div id="homeAcctSlot" hidden></div></div>
       
@@ -3819,7 +3810,6 @@ function go(page, backTo) {
   $("#sbHome").setAttribute("data-go", backTo || "home");
   $("#sbHome").innerHTML = backTo && backTo !== "home" ? "&larr; Back" : "&larr; Home";
   document.body.classList.toggle("on-home", page === "home");
-  document.body.classList.toggle("focused-study", page === "learn");
   ["play", "learn", "browse", "goal"].forEach(function (p) { if (p !== page) { var hh = $("#" + p + "Host"); if (hh) hh.innerHTML = ""; } });
   [1, 2, 3].forEach(function (k) { var lh = $("#lvl" + k); if (lh && LEVEL_PAGE[page] !== k) lh.innerHTML = ""; });
   $("#sbTitle").textContent = LEVEL_PAGE[page] ? LVL_HE[LEVEL_PAGE[page]] + " · " + LVL_EN[LEVEL_PAGE[page]] : (TITLES[page] || "");
@@ -4026,7 +4016,7 @@ Runner.prototype.show = function () {
   var self = this; var key = this.queue[this.idx]; var q = build(key, this.o.optPool); this.q = q; this.answered = false;
   var pct = Math.round(this.idx / this.queue.length * 100);
   this.host.innerHTML =
-    (this.o.study ? studySteps(1) : '') + '<div class="q-wrap">' +
+    '<div class="q-wrap">' +
     '<div class="q-head"><button type="button" class="icon-btn" data-quit aria-label="End lesson">✕</button><div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span class="chip">' + (this.idx + 1) + "/" + this.queue.length + "</span></div>" +
     '<div class="card q-card">' +
     '<div class="q-kicker">' + esc(this.o.kickerFor ? this.o.kickerFor(key) : (this.o.kicker || q.kicker)) + "</div>" +
@@ -4997,17 +4987,6 @@ function homeTab(tab) {
   $$("[data-htab]").forEach(function (b) { var on = b.getAttribute("data-htab") === tab; b.classList.toggle("active", on); b.setAttribute("aria-selected", String(on)); });
   $("#home-learn").hidden = tab !== "learn";
 }
-function studySteps(step) {
-  return '<div class="study-steps" aria-label="Learning session progress">' + ["Learn","Recall","Review"].map(function (label,i) { return '<span class="' + (i===step ? "active" : i<step ? "done" : "") + '"' + (i===step ? ' aria-current="step"' : '') + '>' + (i<step ? "✓ " : "") + label + '</span>'; }).join('<i aria-hidden="true">›</i>') + '</div>';
-}
-function openFocusSelection() {
-  go("goal", "home");
-  var host = $("#goalHost"), suggested = nextLevel() || 1;
-  host.innerHTML = '<div class="card calm-card focus-selection"><div class="cbig" lang="he" dir="rtl">סדר לימוד</div><h3>A few minutes of focused learning</h3><p class="trans">Choose a place in the Mishneh Torah. Learn a small set, recall it without looking, and see what you should review.</p>' + studySteps(0) +
-    '<div class="goal-tracks">' + [1,2,3].map(function(l){var total=SEQ[l].length;return '<button type="button" data-focus-level="' + l + '" class="' + (l===suggested?"active":"") + '"><strong>' + esc(LEVEL_INFO[l].name) + '</strong><small>' + ipos(l) + ' / ' + total + ' visited' + (l===suggested?' · Suggested':'') + '</small></button>';}).join("") + '</div><p class="focus-note">Go at your own pace. You can leave whenever you need, and your place is saved on this device.</p><button type="button" class="link-btn" id="focusReview">Just review what I know</button></div>';
-  $$("[data-focus-level]",host).forEach(function(b){b.onclick=function(){var lvl=+b.getAttribute("data-focus-level"); if(levelDone(lvl)){go("test");openGame("review");return;}startBite(lvl);};});
-  $("#focusReview",host).onclick=function(){go("test");openGame("review");};
-}
 function continueLearning() {
   if (!S.lgoal && !S.goalAsked) { openGoal("start"); return; }
   var l = nextLevel();
@@ -5669,7 +5648,7 @@ function startBite(lvl, repeat) {
   go("learn", LEVEL_INFO[lvl].page);
   $("#sbTitle").textContent = LVL_HE[lvl] + " · " + LVL_EN[lvl];
   var isGoal = lvl === goalLvl() && !repeat && goalLeft() > 0;
-  var head = studySteps(0) + '<div class="bite-head"><div class="level-kicker" style="margin:0">' + (isGoal ? "Today's " + (items.length === 1 ? TRACKS[TRACK_OF[lvl]].one : TRACKS[TRACK_OF[lvl]].many) : (repeat ? "Once more" : "")) + '</div>' + (lvl === 1 ? '<div class="bite-label">' + esc(items.length > 1 ? items[0] + " to " + items[items.length - 1] + " of 14" : biteLabel(lvl, items)) + "</div>" : '<div class="bite-label he" lang="he" dir="rtl">' + esc(hmBiteHe(lvl, items)) + '</div><div class="bite-sub">' + esc(biteLabel(lvl, items)) + "</div>") + "</div>";
+  var head = '<div class="bite-head"><div class="level-kicker" style="margin:0">' + (isGoal ? "Today's " + (items.length === 1 ? TRACKS[TRACK_OF[lvl]].one : TRACKS[TRACK_OF[lvl]].many) : (repeat ? "Once more" : "")) + '</div>' + (lvl === 1 ? '<div class="bite-label">' + esc(items.length > 1 ? items[0] + " to " + items[items.length - 1] + " of 14" : biteLabel(lvl, items)) + "</div>" : '<div class="bite-label he" lang="he" dir="rtl">' + esc(hmBiteHe(lvl, items)) + '</div><div class="bite-sub">' + esc(biteLabel(lvl, items)) + "</div>") + "</div>";
   new Flash(host, items.map(function (it) { return cardFor(lvl, it); }), {
     head: head, start: repeat ? 0 : (S.flow.card || 0), doneLabel: "Quick check",
     onIndex: function (i) { if (!repeat) { S.flow.card = i; save(); } },
@@ -5678,7 +5657,7 @@ function startBite(lvl, repeat) {
 }
 function checkIntro(lvl, bite, repeat) {
   var host = $("#learnHost"), nq = checkKeys(lvl, biteItems(bite)).length;
-  host.innerHTML = studySteps(1) + '<div class="card calm-card"><div class="cbig">✓</div><h3>Now recall what you learned.</h3><p class="trans">' + nq + " questions on just these cards.</p>" +
+  host.innerHTML = '<div class="card calm-card"><div class="cbig">✓</div><h3>Nice. Now a quick check.</h3><p class="trans">' + nq + " questions on just these cards.</p>" +
     '<button type="button" class="primary big-btn" id="ckGo">Start the check</button><button type="button" class="link-btn" id="ckBack">See the cards again</button></div>';
   $("#ckGo").onclick = function () { runCheck(lvl, bite, repeat); };
   $("#ckBack").onclick = function () { if (!repeat) { S.flow.card = 0; save(); } startBite(lvl, repeat); };
@@ -5707,7 +5686,7 @@ function runCheck(lvl, bite, repeat) {
   /* plus up to 2 review questions that are due */
   var dueKeys = repeat ? [] : POOL.ALL.filter(function (k) { var r = S.L[k]; return r && r.d <= Date.now() && !mine[k]; }).sort(function (a, b) { return S.L[a].d - S.L[b].d; }).slice(0, 2);
   var r = new Runner(host, {
-    noRequeue: true, optPool: items, study: true,
+    noRequeue: true, optPool: items,
     kickerFor: function (k) { return mine[k] ? "Quick check" : "Review"; },
     onFinish: function (res) {
       if (res.quit) { startBite(lvl, repeat); return; }
@@ -5723,7 +5702,7 @@ function runCheck(lvl, bite, repeat) {
       var good = res.right >= Math.ceil(res.asked * 0.6);
       var msg = repeat ? "Good review." : lvlDone ? LEVEL_INFO[lvl].kicker + " complete! Well done." : wasGoal ? "Today's goal done ✅ See you tomorrow." : good ? "Well done." : "The ones you missed will come back in review.";
       var nextLbl = lvlDone ? (nextLevel() ? "Start " + LEVEL_INFO[nextLevel()].kicker : "Smart Review") : (goalMet() && lvl === goalLvl() ? "Learn a few more" : "Next");
-      host.innerHTML = studySteps(2) + '<div class="card calm-card"><div class="big">' + res.right + " of " + res.asked + '</div><p class="trans">' + msg + "</p>" + rleDiagnosticHTML(res.missed, res.recovered) + '<p class="lt-line lt-end"></p>' +
+      host.innerHTML = '<div class="card calm-card"><div class="big">' + res.right + " of " + res.asked + '</div><p class="trans">' + msg + "</p>" + rleDiagnosticHTML(res.missed, res.recovered) + '<p class="lt-line lt-end"></p>' +
         (wasGoal ? '<button type="button" class="primary big-btn" id="bStop">Done for today</button><button type="button" class="link-btn" id="bNext">' + nextLbl + "</button>"
           : good || repeat ? '<button type="button" class="primary big-btn" id="bNext">' + nextLbl + '</button><button type="button" class="link-btn" id="bAgain">Go over these again</button>'
             : '<button type="button" class="primary big-btn" id="bAgain">Go over these again</button><button type="button" class="link-btn" id="bNext">' + nextLbl + "</button>") +
@@ -6203,7 +6182,6 @@ document.addEventListener("click", function (ev) {
   var g = ev.target.closest("[data-go]"); if (g) { var gp = g.getAttribute("data-go"); if (gp === "test" && ["home", "intro", "books", "hilchot", "mitzvot"].indexOf(current) >= 0) gamesSel = null; go(gp, gp === "test" && ["intro", "books", "hilchot", "mitzvot"].indexOf(current) >= 0 ? current : null); return; }
 });
 $("#btnContinue").onclick = continueLearning;
-$("#focusEntry").onclick = openFocusSelection;
 $("#btnSettings").onclick = function () { renderSettings(); $("#settings").classList.add("open"); $("#btnCloseSettings").focus(); };
 $("#btnCloseSettings").onclick = function () { $("#settings").classList.remove("open"); if (current === "home") renderHome(); };
 $("#settings").onclick = function (e) { if (e.target === this) { this.classList.remove("open"); if (current === "home") renderHome(); } };
