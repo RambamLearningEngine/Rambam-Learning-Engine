@@ -4385,8 +4385,11 @@ function practiceGames(lvl) {
   return gs;
 }
 function practiceBox(lvl) {
-  /* Nov 19: the Test Yourself section was removed at Josh's request — no button on the level pages and no standalone test page. Kept as an empty stub so the render call sites stay as they are. */
-  return "";
+  // Approved Dec 28: two practice games on Sefarim only.
+  if (lvl !== 1) return "";
+  return '<section class="lvl-practice" aria-labelledby="sfPracticeTitle"><h3 class="games-h" id="sfPracticeTitle">Practise the 14 Sefarim</h3><div class="games-grid ty-grid">' +
+    '<button type="button" class="game-tile" data-game="order"><span class="gi" aria-hidden="true">↕</span><span>Put the Sefarim in order</span><small>Place all 14 books</small></button>' +
+    '<button type="button" class="game-tile" data-game="theme"><span class="gi" aria-hidden="true">◎</span><span>Match Sefarim to subjects</span><small>Match all 14 to their halachic themes</small></button></div></section>';
 }
 var testLvl = 1;
 function openTest(lvl) { testLvl = +lvl || testLvl; go("test", LEVEL_INFO[testLvl].page); }
@@ -5839,7 +5842,7 @@ var GAMES = [
   { id: "name", group: "Sefarim", icon: "🖼", title: "Name It", intro: "You'll see a sefer's picture and pick its name. Linking a picture to a name gives your memory a hook.", run: quizGame(function () { return POOL.bname; }, 10) },
   { id: "number", group: "Sefarim", icon: "#", title: "Number", intro: "Give each sefer its number, 1 to 14. Knowing the numbers lets you place any sefer instantly.", run: quizGame(function () { return POOL.bnum; }, 10) },
   { id: "order", group: "Sefarim", icon: "↕", title: "Order", intro: "The 14 sefarim are mixed up. Drag each book into its numbered space, 1 to 14. Getting the sequence right builds the backbone everything else hangs on.", run: function (h) { rcSlotOrder(h); } },
-  { id: "theme", group: "Sefarim", icon: "◎", title: "Themes", intro: "Match each sefer to what it covers. Once you know the theme, you can guess where any law lives.", run: quizGame(function () { return POOL.btheme; }, 10) },
+  { id: "theme", group: "Sefarim", icon: "◎", title: "Themes", intro: "Match each sefer to what it covers. Once you know the theme, you can guess where any law lives.", run: function (h) { quizGame(function () { return POOL.btheme; }, gameFrom === "books" ? 14 : 10)(h); } },
   { id: "match", group: "Sefarim", icon: "◫", title: "Picture Match", intro: "Pair six pictures with their sefarim. Quick pairing strengthens the link between picture and name.", run: function (h) { tabRender["books-match"](h); } },
   { id: "palace", group: "Sefarim", icon: "🚶", title: "Memory Walk", intro: "Walk past all 14 pictures in order, one station at a time. A mental walk is one of the oldest ways to remember a list.", run: function (h) { tabRender["books-palace"](h); } },
   { id: "words", group: "Sefarim", icon: "❝", title: "In His Words", intro: "Read how the Rambam himself describes a sefer, then name it. His own words give each sefer real meaning.", run: quizGame(function () { return POOL.bdesc; }, 10) },
