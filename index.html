@@ -1332,7 +1332,8 @@ button.hm-row:hover{background:rgba(176,141,87,.07)}
 .og-book .bk-pg{display:none}
 @media (max-width:600px){.og-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.og-slot{min-height:132px}}
 /* Sefarim level: pre-filled square order board. Separate Test layout remains unchanged. */
-#ogSlots.og-filled{display:grid!important;gap:12px;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px}
+#ogSlots.og-filled{display:grid!important;gap:30px 12px;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:34px}
+.og-filled .og-position{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);display:grid;place-items:center;min-width:24px;height:21px;padding:0 5px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--navy);font-size:13px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;pointer-events:none}
 .og-filled .og-slot{position:relative;display:block;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:10px;outline:2px solid var(--line);outline-offset:1px}
 .og-filled .og-slot.hot,.og-filled .og-slot:has(.sel){outline:3px solid var(--gold);outline-offset:2px}
 .og-filled .og-slot.ok{outline:3px solid var(--good-border);outline-offset:2px}
@@ -1347,7 +1348,7 @@ button.hm-row:hover{background:rgba(176,141,87,.07)}
 .og-square-tile .bk-fen{font-size:clamp(.56rem,1.1vw,.8rem);line-height:1.1;overflow-wrap:anywhere}
 .og-square-tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:840px){#ogSlots.og-filled{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){#ogSlots.og-filled{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){#ogSlots.og-filled{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 10px}}
 
 </style>
 <style>/* Hilchot contents page: each open book lists its sections as a numbered contents list */
@@ -4493,7 +4494,7 @@ function rcFilledOrder(host) {
   for (var i = 0; i < 40; i++) { mixed = shuffle(BOOKS); if (mixed.every(function (b,k) { return b.n !== k+1; })) break; }
   if (mixed.some(function (b,k) { return b.n === k+1; })) mixed = BOOKS.slice(1).concat(BOOKS.slice(0,1));
   host.innerHTML = '<div class="card"><h3 style="margin:0 0 4px">Put the 14 sefarim in order</h3><p class="trans" style="margin:0">Each book starts in the wrong box. Arrange from left to right, row by row. Drag or tap two books to swap them, then check your order.</p>' +
-    '<div class="og-slots og-filled" id="ogSlots">' + mixed.map(function (b,k) { return '<div class="og-slot" data-slot="' + k + '"><button type="button" class="og-tile og-square-tile" data-n="' + b.n + '" aria-pressed="false" aria-label="' + esc(b.translit) + ', box ' + (k+1) + '">' + ogBookHTML(b) + '</button></div>'; }).join("") + '</div>' +
+    '<div class="og-slots og-filled" id="ogSlots">' + mixed.map(function (b,k) { return '<div class="og-slot" data-slot="' + k + '"><span class="og-position" aria-hidden="true">' + (k+1) + '</span><button type="button" class="og-tile og-square-tile" data-n="' + b.n + '" aria-pressed="false" aria-label="' + esc(b.translit) + ', box ' + (k+1) + '">' + ogBookHTML(b) + '</button></div>'; }).join("") + '</div>' +
     '<div class="rc-msg" id="ogMsg" aria-live="polite"></div><div class="row-actions"><button type="button" class="primary" id="ogCheck">Check order</button><button type="button" id="ogShow">Show correct order</button><button type="button" id="ogNew">Shuffle again</button></div></div>';
   var card = $(".card",host), msg = $("#ogMsg",host), board = $("#ogSlots",host);
   function slots() { return $$(".og-slot",board); }
