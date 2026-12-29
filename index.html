@@ -3009,7 +3009,48 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 .level-test-check{color:#88652d}.level-test-arrow{font-size:12px}
 .level-test-entry[open] .level-test-arrow{transform:rotate(180deg)}
 .level-test-entry>.lvl-practice{margin:12px auto 0!important}
-</style></head>
+</style>
+<style>
+/* Home only: vertical learning pathway. Inner page navigation is unchanged. */
+#page-home #home-learn > .levels-sm {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row;
+  width:min(100%,460px)!important;max-width:460px!important;left:auto;transform:none;
+  margin:24px auto 18px!important;padding:4px 0 8px;gap:23px!important;
+  justify-items:center;align-items:center!important;overflow:visible!important;direction:ltr!important;
+}
+#page-home #home-learn > .levels-sm > .level-sm {
+  grid-column:1!important;width:100%!important;min-height:76px!important;aspect-ratio:auto!important;
+  display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+  gap:16px!important;padding:12px 20px!important;border-radius:17px;position:relative;
+}
+#page-home #home-learn > .levels-sm > .level-sm .ls-num {
+  min-width:72px!important;text-align:center;font-size:2.2rem!important;
+}
+#page-home #home-learn > .levels-sm > .level-sm .ls-txt {align-items:center!important}
+#page-home #home-learn > .levels-sm > .level-sm .ls-main {font-size:1.28rem}
+#page-home #home-learn > .levels-sm > .level-sm .ls-main.he-word {font-size:1.65rem!important}
+#page-home #home-learn > .levels-sm > .level-sm:is([data-go="intro"],[data-go="test"]) {
+  width:min(76%,300px)!important;min-height:54px!important;padding:9px 14px!important;gap:10px!important;
+  border-radius:14px;background:#faf7ef;
+}
+#page-home #home-learn > .levels-sm > .level-sm:is([data-go="intro"],[data-go="test"]) .ls-num {
+  font-size:1.45rem!important;min-width:36px!important;
+}
+#page-home #home-learn > .levels-sm > .level-sm:is([data-go="intro"],[data-go="test"]) .ls-main {font-size:1.08rem}
+#page-home #home-learn > .levels-sm > .level-sm:is([data-go="intro"],[data-go="test"]) .ls-main.he-word {font-size:1.35rem!important}
+#page-home #home-learn > .levels-sm > .level-sm:not([data-go="test"])::after {
+  content:"↓";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);
+  height:20px;line-height:20px;color:#86601f;font-size:17px;font-weight:700;pointer-events:none;
+}
+#page-home #home-learn > .levels-sm > .level-sm:is(:hover,:focus-visible,.lv-on),
+#page-home #home-learn > .levels-sm:not(:hover):not(:focus-within):not(:has(.lv-on)) .level-sm:first-of-type {transform:none!important}
+@media(max-width:420px){
+  #page-home #home-learn > .levels-sm {width:100%!important;gap:23px!important}
+  #page-home #home-learn > .levels-sm > .level-sm {min-height:70px!important;padding:10px 14px!important;gap:11px!important}
+  #page-home #home-learn > .levels-sm > .level-sm .ls-num {font-size:1.95rem!important;min-width:58px!important}
+}
+</style>
+</head>
 <body class="on-home">
 <div class="wrap">
   <div class="statusbar" role="banner">
