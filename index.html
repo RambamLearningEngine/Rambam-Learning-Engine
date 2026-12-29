@@ -3051,7 +3051,85 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
   #page-home #home-learn > .levels-sm > .level-sm .ls-num {font-size:1.95rem!important;min-width:58px!important}
 }
 </style>
-</head>
+<style>/* Home language switch: same saved preference as the existing level-page toggle. */
+#page-home .home-lang-row{display:flex;justify-content:center;align-items:center;margin:12px auto 0}
+#page-home #homeLangToggle{margin:0}
+</style>
+<style>
+/* Approved macro/micro learning path: the existing content and controls remain. */
+.macro-layout > .intro-next.nav-top {margin:10px 0 20px!important;min-width:0}
+.macro-layout > .intro-next.nav-top > .in-nav {position:static!important;left:auto!important;transform:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:22px!important;width:min(100%,420px)!important;max-width:420px!important;margin:0 auto!important;padding:8px 10px 12px!important;overflow:visible!important;direction:ltr!important}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm {grid-column:1!important;width:100%!important;min-height:50px!important;aspect-ratio:auto!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:9px!important;padding:8px 10px!important;border-radius:13px;position:relative}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm .ls-num{font-size:1.65rem!important;min-width:35px!important;text-align:center}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm .ls-main{font-size:1rem!important}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm .ls-main.he-word{font-size:1.2rem!important}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm:not(:last-of-type)::after {content:"↓";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);height:20px;line-height:20px;font-size:15px;color:#86601f;pointer-events:none}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm:is(:hover,:focus-visible,.in-cur){transform:none!important}
+.macro-layout > .intro-next.nav-top > .in-nav > .level-sm:has(.macro-nav-note){flex-wrap:wrap!important}
+.macro-nav-note{display:block;flex:0 0 100%;line-height:1.32;font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;white-space:normal;overflow-wrap:anywhere}
+.macro-nav-note span{display:block}
+.macro-layout > .intro-next .in-nav > .in-spacer{display:none!important}
+.macro-layout>.level-page,.macro-layout>.intro-list,.macro-layout>#gamesList{min-width:0;width:100%;box-sizing:border-box}
+@media(min-width:980px){
+ body:has(#page-intro.active,#page-books.active,#page-hilchot.active,#page-mitzvot.active,#page-test.active) .wrap{max-width:1400px!important}
+ #page-intro.active>.intro-page.macro-layout,#page-books.active.macro-layout,#page-hilchot.active.macro-layout,#page-mitzvot.active.macro-layout,#page-test.active.macro-layout{display:grid!important;max-width:none!important;width:100%;grid-template-columns:190px minmax(0,1fr);grid-template-areas:"path content";align-items:start;gap:22px;direction:ltr!important}
+ html:not(.lng-en) #page-intro.active>.intro-page.macro-layout,html:not(.lng-en) #page-books.active.macro-layout,html:not(.lng-en) #page-hilchot.active.macro-layout,html:not(.lng-en) #page-mitzvot.active.macro-layout,html:not(.lng-en) #page-test.active.macro-layout{grid-template-columns:minmax(0,1fr) 190px;grid-template-areas:"content path"}
+ .macro-layout > .intro-next.nav-top{grid-area:path;position:sticky;top:72px;max-height:calc(100vh - 84px);overflow-y:auto;overflow-x:hidden;background:var(--soft);border:1px solid var(--line);border-radius:17px;padding:8px}
+ .macro-layout>.level-page,.macro-layout>.intro-list,.macro-layout>#gamesList{grid-area:content;min-width:0}
+ .macro-layout>.intro-list{max-width:760px;margin:0 auto}
+ .macro-layout > .intro-next.nav-top > .in-nav{width:100%!important;max-width:none!important;padding:6px 2px 10px!important;gap:21px!important}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm{min-height:57px!important;flex-direction:column!important;padding:8px 6px!important;gap:3px!important}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm .ls-main{font-size:.9rem!important}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm .ls-main.he-word{font-size:1.2rem!important}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm:has(.macro-nav-note){min-height:88px!important;flex-wrap:nowrap!important}
+ .macro-nav-note{flex:none;font-size:11px}
+ #page-hilchot.macro-layout #lvl2,#page-mitzvot.macro-layout #lvl3{max-width:none!important;margin:0 auto}
+}
+@media(max-width:979px){
+ .macro-layout > .intro-next.nav-top{margin:0 auto 14px!important}
+ .macro-layout > .intro-next.nav-top > .in-nav{width:min(100%,420px)!important;padding:4px 0 8px!important;gap:20px!important}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm{min-height:42px!important;padding:5px 8px!important}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm:not(:last-of-type)::after{bottom:-20px}
+ .macro-layout > .intro-next.nav-top > .in-nav > .level-sm .ls-num{font-size:1.4rem!important}
+ .macro-nav-note{font-size:11px}
+}
+#page-hilchot #hlDetail.hl-pop #hlShelf{display:block!important;margin-bottom:16px}
+#page-hilchot #hlDetail.hl-pop #hlShelf .sh-bk:not(.on){opacity:1;filter:none;transform:none}
+#page-hilchot #hlDetail.hl-pop #hlWheel{display:flex!important;flex-direction:column!important;gap:10px!important;max-width:none!important;width:100%}
+#page-hilchot #hlCard{order:1}
+#page-hilchot #hlBranch{order:2}
+#page-hilchot #hlDetail:has(#hlCard .sf-book.open) #hlBranch{order:1;padding-top:50px}
+#page-hilchot #hlDetail:has(#hlCard .sf-book.open) #hlCard{order:2}
+.macro-branches{width:100%;max-width:980px;margin:0 auto;padding:8px 0 12px;text-align:center}
+.macro-branch-sefer{display:none;align-items:center;justify-content:center;gap:10px;margin:0 auto 10px;color:var(--ink);font-weight:800}
+#hlDetail:has(#hlCard .sf-book.open) .macro-branch-sefer{display:flex}
+.macro-branch-sefer img{width:32px;height:32px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:7px}
+.macro-branch-heading{font-weight:800;color:#86601f;font-size:16px;margin:8px 0 16px}
+.macro-branch-grid{display:grid;grid-template-columns:repeat(var(--branch-cols,5),minmax(0,1fr));gap:17px 9px;position:relative;padding-top:17px;direction:ltr}
+.macro-branch-grid::before{content:"";position:absolute;top:1px;left:calc(100% / var(--branch-cols,5) / 2);right:calc(100% / var(--branch-cols,5) / 2);height:2px;background:#b08d57}
+.macro-branch-heading::after{content:"";display:block;width:2px;height:14px;background:#b08d57;margin:4px auto -11px}
+.macro-branch-button{min-width:0;min-height:80px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 5px;border:1.5px solid #d9c9a8;border-radius:12px;background:var(--panel);color:var(--ink);line-height:1.2;font-weight:800}
+.macro-branch-button::before{content:"";position:absolute;width:2px;height:15px;top:-16px;left:50%;background:#b08d57}
+.macro-branch-button[aria-pressed="true"]{border:2px solid #86601f;background:#f7edcf}
+.macro-branch-number{color:#86601f;font-size:13px}
+.macro-branch-label{font-size:13px;overflow-wrap:anywhere}
+.macro-branch-label[lang="he"]{font-size:15px}
+@media(max-width:650px){.macro-branch-grid{--branch-cols:2!important}.macro-branch-grid::before{left:25%;right:25%}.macro-branch-button{min-height:65px}}
+.macro-mini-shelf{margin:6px auto 12px;max-width:800px;padding:8px 5px;border-bottom:6px solid #c9a976;border-radius:0 0 6px 6px}
+.macro-mini-title{font-size:13px;text-align:center;color:#86601f;font-weight:800;margin:0 0 7px}
+.macro-mini-row{display:flex;gap:3px;justify-content:flex-start;overflow-x:auto;padding:4px 3px;scrollbar-width:thin;direction:ltr}
+.macro-mini-book{flex:1 0 37px;min-width:37px;max-width:none!important;min-height:59px;padding:3px 2px;border:1.5px solid #1f2a44;border-radius:5px;background:var(--mc);color:#fff;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;box-shadow:inset 3px 0 rgba(0,0,0,.13)}
+.macro-mini-book.on{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-3px)}
+.macro-mini-book .macro-mini-label{font-size:9px;line-height:1.1;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.macro-mini-book .macro-mini-label[lang="he"]{font-size:11px}
+.macro-mini-book.bk-c0{--mc:#2f6db5}.macro-mini-book.bk-c1{--mc:#c0392b}.macro-mini-book.bk-c2{--mc:#2e8b57}.macro-mini-book.bk-c3{--mc:#d4a017}.macro-mini-book.bk-c4{--mc:#7b4fa0}.macro-mini-book.bk-c5{--mc:#e07b39}.macro-mini-book.bk-c6{--mc:#1f8a8a}
+.macro-crumb{max-width:800px;margin:0 auto 12px;padding:9px 12px;border:1px solid #d9c9a8;border-radius:12px;text-align:center;background:var(--panel);font-size:13px;font-weight:750;color:#86601f;line-height:1.4}
+@media(max-width:979px){.macro-crumb{position:sticky;top:58px;z-index:8}}
+</style>
+<style>/* Approved heading: keep all three learning levels visible. */
+#page-home #home-learn > .levels-sm > .home-learn-heading{grid-column:1;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;font-weight:800;color:#86601f;letter-spacing:.035em;margin:-6px 0 -9px;text-align:center}
+#page-home .home-learn-heading::before,#page-home .home-learn-heading::after{content:"";height:1px;flex:1;max-width:90px;background:#d9c9a8}
+</style></head>
 <body class="on-home">
 <div class="wrap">
   <div class="statusbar" role="banner">
@@ -3074,6 +3152,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
         <p class="hero-sub" style="white-space:nowrap;font-size:.9rem">The Mishneh Torah, step by step · <span class="he-inline" lang="he" dir="rtl">משנה תורה</span></p>
       </div>
     </header>
+    <div class="home-lang-row"><button type="button" id="homeLangToggle" class="lang-toggle" aria-label="Switch the names between Hebrew and English"><span class="lt-opt lt-he">עברית</span><span class="lt-opt lt-en">English</span></button></div>
     
 
         <div class="home-tabs" role="tablist">
@@ -3088,6 +3167,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 
       <div class="levels-sm">
         <button class="level-sm" type="button" data-go="intro" data-nogate="1"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button>
+        <div class="home-learn-heading"><span class="mz-lng-he" lang="he" dir="rtl">לימוד התוכן</span><span class="mz-lng-en">Learn the content</span></div>
         <button class="level-sm" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button>
         <button class="level-sm" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button>
         <button class="level-sm" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button>
@@ -3116,7 +3196,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
   </div>
 
   <!-- LEVELS -->
-  <div id="page-intro" class="page"><div class="intro-page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="intro-list"><details class="mt-about intro-sec"><summary>What is the Mishneh Torah?</summary><div class="mt-about-body">
+  <div id="page-intro" class="page"><div class="intro-page macro-layout"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="intro-list"><details class="mt-about intro-sec"><summary>What is the Mishneh Torah?</summary><div class="mt-about-body">
       <p>The Mishneh Torah (<span lang="he" dir="rtl">משנה תורה</span>) is the Rambam's complete code of Jewish law, written around 1180.</p>
       <p>It covers all of halacha in clear Hebrew, arranged in <b>14 books</b>, <b>83 topics</b> and all <b>613 commandments</b>.</p>
       <p>This app takes you through it step by step.</p>
@@ -3345,9 +3425,9 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
         <div class="how-foot"><p class="how-foot-t">Master each step through interactive learning tools, spending just a few minutes a day.</p></div>
       </div>
     </div></details></div></div></div>
-  <div id="page-books" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl1"></div></div>
-  <div id="page-hilchot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl2"></div></div>
-  <div id="page-mitzvot" class="page"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl3"></div></div>
+  <div id="page-books" class="page macro-layout"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl1"></div></div>
+  <div id="page-hilchot" class="page macro-layout"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl2"></div></div>
+  <div id="page-mitzvot" class="page macro-layout"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-go" type="button" data-go="test"><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div class="level-page" id="lvl3"></div></div>
 
   <!-- MADDA TREE (prototype: sefer -> hilchot -> mitzvot, one branch at a time) -->
   <div id="page-tree" class="page"><div id="treeHost"></div></div>
@@ -3359,7 +3439,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
   <!-- DAILY GOAL -->
   <div id="page-goal" class="page"><div id="goalHost"></div></div>
   <!-- TEST (בחן): every review option, quiz and game -->
-  <div id="page-test" class="page"><div id="gamesList"></div></div>
+  <div id="page-test" class="page macro-layout"><div class="intro-next nav-top"><div class="levels-sm in-nav"><button class="level-sm in-go" type="button" data-go="intro"><span class="ls-num">✦</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מבוא</span><span class="ls-main mz-lng-en">Intro</span></span></button><button class="level-sm in-go" type="button" data-go="books"><span class="ls-num">14</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">ספרים</span><span class="ls-main mz-lng-en">Books</span></span></button><button class="level-sm in-go" type="button" data-go="hilchot"><span class="ls-num">83</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">הלכות</span><span class="ls-main mz-lng-en">Topics</span></span></button><button class="level-sm in-go" type="button" data-go="mitzvot"><span class="ls-num">613</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">מצוות</span><span class="ls-main mz-lng-en">Commandments</span></span></button><button class="level-sm in-cur" type="button" aria-current="page" disabled><span class="ls-num">✓</span><span class="ls-txt"><span class="ls-main he-word mz-lng-he" lang="he" dir="rtl">בחן</span><span class="ls-main mz-lng-en">Test</span></span></button></div></div><div id="gamesList"></div></div>
   <!-- GAMES -->
   <div id="page-play" class="page"><div id="playHost"></div></div>
   <!-- QUIZ (today / hilchah practice) -->
@@ -3618,6 +3698,7 @@ load();
 function applyLang() { document.documentElement.classList.toggle("lng-en", S.lang === "en"); $$(".lang-toggle").forEach(function (b) { b.setAttribute("aria-pressed", S.lang === "en" ? "true" : "false"); }); }
 function setLang(v) { S.lang = v === "en" ? "en" : "he"; save(); applyLang(); }
 applyLang();
+$("#homeLangToggle").onclick=function(){setLang(S.lang === "en" ? "he" : "en");};
 /* Nov 12: the small Preview pill, shown only while preview mode is on */
 function rlePreviewPill() { if (!RLE_PREVIEW || document.getElementById("rlePreviewPill")) return; var b = document.createElement("button"); b.type = "button"; b.id = "rlePreviewPill"; b.textContent = "Preview";
   b.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:9999;font:600 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a6a2f;background:rgba(253,248,238,.92);border:1px solid #c9a96a;border-radius:999px;padding:4px 8px;opacity:.75;cursor:pointer";
@@ -5153,12 +5234,64 @@ function hmWheelWire(host, lvl) {
 }
 /* Nov 12: the Hilchot copy of the Sefarim wheel. Separate ids (#hlWheel, #hlCard, #hlShelf); the Sefarim #sfWheel code is not shared or changed. */
 var hlKeysOn = false, hlShowCur = null;
+
+/* Context follows the selected data, not a second independent learning state. */
+function macroPair(he,en) {
+  return '<span class="mz-lng-he" lang="he" dir="rtl">'+esc(he)+'</span><span class="mz-lng-en">'+esc(en)+'</span>';
+}
+function macroPathUpdate(lvl,st,opts) {
+  opts=opts||{}; var B=seferOf(st.s||1), HL=B?hilOfSefer(B.n):[]; if(!B)return;
+  var page=$("#page-"+(lvl===2?"hilchot":"mitzvot")), nav=page&&$(".in-nav",page);
+  if(!nav)return;
+  var buttons=$$(".level-sm",nav);
+  $$(".macro-nav-note",nav).forEach(function(el){el.remove();});
+  var H=lvl===2?(!opts.hideHil&&st.open?HMAP[st.open]:null):(st.view==="mz"?HMAP[st.a]:null);
+  if(H&&H.s!==B.n)H=null;
+  var hIdx=H?HL.indexOf(H)+1:0, hCount=HL.length;
+  function note(idx,markup){if(!buttons[idx]||!markup)return;var n=document.createElement("span");n.className="macro-nav-note";n.innerHTML=markup;buttons[idx].appendChild(n);}
+  note(1,macroPair(B.n+". "+B.hebrew,B.n+". "+B.translit)+macroPair(B.n+" מתוך 14", "Sefer "+B.n+" of 14"));
+  var hNote=macroPair(hCount+" הלכות בספר זה",hCount+(hCount===1?" hilchah in ":" hilchos in ")+B.translit);
+  if(H)hNote+=macroPair(hIdx+". "+H.he+" · "+hIdx+" מתוך "+hCount,hIdx+". "+H.tr+" · "+hIdx+" of "+hCount);
+  note(2,hNote);
+  var position="";
+  if(H){
+    if(H.n){
+      var nNote=macroPair(H.n+" מצוות בהלכה זו",H.n+(H.n===1?" mitzvah in ":" mitzvos in ")+H.tr);
+      if(lvl===3){
+        if(opts.practice)position=macroPair("תרגול","Practice");
+        else if(opts.index!=null&&opts.index>=0&&opts.index<H.n)position=macroPair("מצוה "+(opts.index+1)+" מתוך "+H.n,"Mitzvah "+(opts.index+1)+" of "+H.n);
+        else if(opts.all)position=macroPair("כל המצוות בהלכה","All mitzvos in this hilchah");
+      }
+      note(3,nNote+position);
+    }else note(3,macroPair(H.rab?"דרבנן · אין מצוה מנויה":"אין מצוה מנויה",H.rab?"Rabbinic · no counted mitzvah":"No counted mitzvah"));
+  }
+  var crumb=$(".macro-crumb",page);
+  if(crumb) {
+    var he=B.n+". "+B.hebrew+" ("+B.n+"/14)  ›  "+hCount+" הלכות";
+    var en=B.n+". "+B.translit+" ("+B.n+"/14)  ›  "+hCount+" hilchos";
+    if(H){he+="  ›  הלכות "+H.he+" ("+hIdx+"/"+hCount+")";en+="  ›  Hilchos "+H.tr+" ("+hIdx+"/"+hCount+")";}
+    crumb.innerHTML=macroPair(he,en)+(H?position:"");
+  }
+}
+function macroShelfHTML(st) {
+  return '<div class="macro-mini-shelf"><p class="macro-mini-title">'+macroPair("משנה תורה · 14 ספרים","Mishneh Torah · all 14 sefarim")+'</p><div class="macro-mini-row" role="group" aria-label="Select a sefer">'+BOOKS.map(function(b){
+    var on=b.n===st.s;
+    return '<button type="button" class="macro-mini-book bk-c'+(b.n%7)+(on?' on':'')+'" data-macro-s="'+b.n+'" aria-pressed="'+(on?'true':'false')+'" aria-label="Sefer '+b.n+', '+esc(b.translit)+'"><span>'+b.n+'</span><span class="macro-mini-label mz-lng-he" lang="he" dir="rtl">'+esc(b.shortHebrew||b.hebrew)+'</span><span class="macro-mini-label mz-lng-en">'+esc(b.translit)+'</span></button>';
+  }).join("")+'</div></div>';
+}
+function macroBranchHTML(b,HL,open) {
+  return '<div class="macro-branch-sefer"><img src="'+b.img+'" alt=""><span>'+macroPair(b.n+". "+b.hebrew,b.n+". "+b.translit)+'</span></div><div class="macro-branch-heading">'+macroPair(HL.length+" הלכות בספר זה",HL.length+(HL.length===1?" hilchah in this sefer":" hilchos in this sefer"))+'</div><div class="macro-branch-grid" style="--branch-cols:'+Math.min(HL.length,5)+'" role="group" aria-label="Hilchos in this sefer">'+HL.map(function(h,i){
+    return '<button type="button" class="macro-branch-button" data-macro-hil="'+esc(h.a)+'" aria-pressed="'+(open===h.a?'true':'false')+'"><span class="macro-branch-number">'+(i+1)+'</span><span class="macro-branch-label mz-lng-he" lang="he" dir="rtl">'+esc(h.he)+'</span><span class="macro-branch-label mz-lng-en">'+esc(h.tr)+'</span></button>';
+  }).join("")+'</div>';
+}
+
 function hlWheelWire(host, st) {
-  var card = $("#hlCard", host), shf = $("#hlShelf", host); if (!card) return;
+  var card = $("#hlCard", host), shf = $("#hlShelf", host), branch=$("#hlBranch",host); if (!card) return;
   var cur = Math.min(Math.max((st.s || 1) - 1, 0), 13);
   /* Nov 12b: a clicked tab turns the open book to that hilchah's page (no panel under the book) */
   function pgAct(t) { if (!t) return false; var la = t.getAttribute("data-learn"), ta = t.getAttribute("data-tomz"), te = t.getAttribute("data-testh"), ts = t.getAttribute("data-testsf"); if (te) { testHilchahNow(te, "hilchot"); return true; } if (ts) { testSeferHilchotNow(+ts); return true; } if (la) { hmStartAt(2, la); return true; } if (ta) { HM[3].s = HMAP[ta].s; HM[3].a = ta; HM[3].view = "mz"; HM[3].bookOpen = true; go("mitzvot"); return true; } return false; }
   function detail(a) {
+    macroPathUpdate(2,st); if(branch)$$("[data-macro-hil]",branch).forEach(function(btn){btn.setAttribute("aria-pressed",btn.getAttribute("data-macro-hil")===a?"true":"false");});
     var bk = $(".sf-book", card), pg = bk && bk.querySelector(".hl-pg"); if (!pg) return;
     var x = HMAP[a];
     if (!x) { bk.classList.remove("hl-reading"); pg.innerHTML = '<span class="hl-pg-p">Pick a section from the contents to turn to its page</span>'; return; }
@@ -5174,12 +5307,12 @@ function hlWheelWire(host, st) {
     card.classList.remove("in-l", "in-r"); void card.offsetWidth; if (dir) card.classList.add(dir > 0 ? "in-r" : "in-l");
     if (shf) $$(".sh-bk", shf).forEach(function (s2, i) { s2.classList.toggle("on", i === cur); });
     if (keepOpen) { var bk0 = $(".sf-book", card); bk0.classList.add("open"); fit(bk0); }
-    detail(st.open);
+    if(branch)branch.innerHTML=macroBranchHTML(b,HL,st.open); detail(st.open);
   }
   /* Nov 19b: same pop-out as the Books page — a tapped sefer pops out over the Hilchot shelf; tapping the shelf caption (or the white backdrop) puts it back */
   var stage = $("#hlDetail", host);
-  function popBook(k) { if (shf) { shf.classList.add("picked"); shf.style.display = "none"; } if (stage) stage.classList.add("hl-pop"); show(k, k > cur ? 1 : -1); }
-  function putBookBack() { if (shf) { shf.classList.remove("picked"); shf.style.display = ""; } if (stage) stage.classList.remove("hl-pop"); }
+  function popBook(k) { if (shf) { shf.classList.add("picked"); shf.style.display = ""; } if (stage) stage.classList.add("hl-pop"); show(k, k > cur ? 1 : -1); }
+  function putBookBack() { if (shf) { shf.classList.remove("picked"); shf.style.display = ""; } if (stage) stage.classList.remove("hl-pop"); macroPathUpdate(2,st,{hideHil:true}); }
   /* Nov 30b: a visible way back from a popped sefer on this page too —
      the same pill the Books page has; it puts the sefer back on the shelf. */
   /* Nov 30g: the back pill is a generic "‹ Back" with back-stack steps —
@@ -5188,6 +5321,7 @@ function hlWheelWire(host, st) {
   var hpb = $("#hlPopBack", host); if (hpb) hpb.onclick = function () { var bk = $(".sf-book", card); if (bk && bk.classList.contains("open")) { bk.classList.remove("open"); st.open = ""; detail(""); fit(bk); return; } putBookBack(); };
   if (shf) shf.addEventListener("click", function (ev) { if (ev.target.closest(".sh-cap")) { putBookBack(); return; } var s2 = ev.target.closest(".sh-bk"); if (!s2) return; popBook(+s2.getAttribute("data-k")); });
   (function () { var w = $("#hlWheel", host); if (w) w.addEventListener("click", function (ev) { if (ev.target === w) putBookBack(); }); })();
+  if(branch)branch.addEventListener("click",function(ev){var t=ev.target.closest("[data-macro-hil]");if(!t)return;var bk=$(".sf-book",card);if(!bk)return;if(!bk.classList.contains("open")){bk.classList.add("open");fit(bk);}var key=t.getAttribute("data-macro-hil");var item=$$(".bk-list li",bk).find(function(li){return li.getAttribute("data-a")===key;});if(item)item.click();});
   card.addEventListener("click", function (ev) {
     var bk = ev.target.closest(".sf-book"); if (!bk) return;
     if (bk.classList.contains("open") && pgAct(ev.target.closest("[data-learn], [data-tomz], [data-testh], [data-testsf]"))) { ev.preventDefault(); return; }
@@ -5220,12 +5354,12 @@ function renderHM(lvl) {
   var langBtn = '<button type="button" class="lang-toggle" aria-label="Switch the names on this page between Hebrew and English"><span class="lt-opt lt-he">עברית</span><span class="lt-opt lt-en">English</span></button>';
   var html = practiceBox(lvl) + '<div class="hm">' +
     (lvl === 2 && SHOW_PHONE ? '<div class="hm-head"><button type="button" class="hm-link" id="phoneHelp">☎ The Rambam\'s phone number</button></div>' : '') +
-    (lvl === 2 ? '' : '<div class="mz-stage">' + langBtn + '<div class="hm-wheel"><button type="button" class="hm-arr hm-arr-l" data-dir="1" aria-label="Next sefer">‹</button><div class="hm-strip" id="hmSef" dir="rtl"><span class="hm-spacer" aria-hidden="true"></span>' + BOOKS.map(function (b) { var sel = b.n === st.s, opn = sel && (st.bookOpen || st.view === "mz"); return '<button type="button" class="hm-chip' + (sel ? ' on' : '') + (opn ? ' open' : '') + '" data-s="' + b.n + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + (sel ? ' — tap to open its hilchot' : '') + '"' + (sel ? ' aria-pressed="true"' : '') + '><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span>' + (sel && !opn ? '<span class="mz-open-btn"><span class="mz-lng-en">Open</span><span class="mz-lng-he" lang="he" dir="rtl">פתח</span></span>' : '') + '</span></button>'; }).join("") + '<span class="hm-spacer" aria-hidden="true"></span></div><button type="button" class="hm-arr hm-arr-r" data-dir="-1" aria-label="Previous sefer">›</button></div>' +
+    (lvl === 2 ? '' : (st.bookOpen || st.view === "mz" ? macroShelfHTML(st)+'<div class="macro-crumb" aria-live="polite"></div>' : '')+'<div class="mz-stage">' + langBtn + '<div class="hm-wheel"><button type="button" class="hm-arr hm-arr-l" data-dir="1" aria-label="Next sefer">‹</button><div class="hm-strip" id="hmSef" dir="rtl"><span class="hm-spacer" aria-hidden="true"></span>' + BOOKS.map(function (b) { var sel = b.n === st.s, opn = sel && (st.bookOpen || st.view === "mz"); return '<button type="button" class="hm-chip' + (sel ? ' on' : '') + (opn ? ' open' : '') + '" data-s="' + b.n + '" aria-label="Sefer ' + b.n + ', ' + esc(b.translit) + (sel ? ' — tap to open its hilchot' : '') + '"' + (sel ? ' aria-pressed="true"' : '') + '><span class="bk-cover bk-c' + (b.n % 7) + '"><span class="bk-spine"></span><span class="bk-front"><span class="bk-fn">' + b.n + '</span><span class="bk-pic"><img src="' + b.img + '" alt=""></span><span class="bk-fhe" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="bk-fen">' + esc(b.english) + '</span></span><span class="bk-pg"></span>' + (sel && !opn ? '<span class="mz-open-btn"><span class="mz-lng-en">Open</span><span class="mz-lng-he" lang="he" dir="rtl">פתח</span></span>' : '') + '</span></button>'; }).join("") + '<span class="hm-spacer" aria-hidden="true"></span></div><button type="button" class="hm-arr hm-arr-r" data-dir="-1" aria-label="Previous sefer">›</button></div>' +
       (st.bookOpen || st.view === "mz" ? '<div class="mz-page mz-hilpage bk-c' + (B.n % 7) + '"><div class="mz-page-head"><button type="button" class="mz-hil-back" id="mzHilBack" aria-label="Back"><span class="mz-lng-en">&#8249; Back</span><span class="mz-lng-he" lang="he" dir="rtl">&#8250; חזרה</span></button><span class="mz-page-t mz-lng-he" lang="he" dir="rtl">' + esc(B.hebrew) + '</span><span class="mz-page-t mz-lng-en">' + esc(B.english) + '</span>' + langBtn + '<button type="button" class="mz-page-x" id="mzBookClose" aria-label="Close the sefer">✕</button></div><div class="mz-page-list">' + HL.map(function (x, xi) { return '<button type="button" class="mz-pick-row mz-pick-sm' + (st.view === "mz" && st.a === x.a ? ' on' : '') + '" data-pick="' + x.a + '" aria-label="Hilchot ' + esc(x.tr) + '"><span class="mz-pick-n">' + (xi + 1) + '</span><span class="mz-pick-main"><span class="hc-he" lang="he" dir="rtl">הלכות ' + esc(x.he) + '</span><span class="hc-en">Hilchot ' + esc(x.tr) + '</span><span class="mz-pick-sub hc-en">' + esc(x.en) + '</span></span>' + (x.n ? '' : '<span class="mz-pick-count"><span class="mz-lng-en">' + (x.rab ? 'Rabbinic' : 'No counted mitzvah') + '</span><span class="mz-lng-he" lang="he" dir="rtl">' + (x.rab ? 'דרבנן' : 'אין מצוה מנויה') + '</span></span>') + '<span class="mz-pick-arr" aria-hidden="true">›</span></button>'; }).join("") + '</div></div>' : ''));
   if (lvl === 2) {
     /* Nov 12: Hilchot learn page in the same format as Sefarim: bookshelf + its own copy of the wheel (#hlWheel). Opening a book shows that sefer's hilchot. */
     html += '<div class="hl-detail" id="hlDetail"><div class="sf-case" id="hlShelf"><div class="sh-row">' + BOOKS.map(function (b, k) { return '<button type="button" class="sh-bk sh-c' + (b.n % 7) + '" data-k="' + k + '" aria-label="' + esc(b.english) + '"><span class="sh-n">' + b.n + '</span><span class="sh-he" lang="he" dir="rtl">' + (b.shortHebrew || b.hebrew).replace(/\s+/g, "").split("").map(function (ch) { return "<i>" + esc(ch) + "</i>"; }).join("") + '</span></button>'; }).join("") + '</div><div class="sh-board"></div><div class="sh-cap">Click a sefer to take it off the shelf</div></div>' +
-      '<div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<div class="sf-card" id="hlCard"></div></div></div>';
+      '<div class="sf-wheel sf-simple" id="hlWheel"><button type="button" id="hlPopBack">‹ Back</button>' + langBtn + '<div class="sf-card" id="hlCard"></div><div class="macro-branches" id="hlBranch"></div></div></div>';
   } else {
     var H = HMAP[st.a], c = hmTypeCount(H), cues = CUES[H.a];
     if (st.fa !== H.a) { st.fa = H.a; st.mzIdx = 0; }
@@ -5291,6 +5425,7 @@ function renderHM(lvl) {
      the strip, with the rightward arrow on it — opens the hilchot page to
      its right; the page's ✕ closes it and the mitzvot page with it. */
   $$("#hmSef .hm-chip", host).forEach(function (b) { b.onclick = function () { var s = +b.getAttribute("data-s"); if (s === st.s) { if (!st.bookOpen) { st.bookOpen = true; renderHM(lvl); } return; } st.s = s; st.a = ""; st.open = ""; st.view = "pick"; st.bookOpen = false; renderHM(lvl); }; });
+  $$("[data-macro-s]",host).forEach(function(b){b.onclick=function(){var n=+b.getAttribute("data-macro-s");if(n===st.s&&st.bookOpen)return;st.s=n;st.a="";st.open="";st.view="pick";st.bookOpen=true;renderHM(lvl);};});
   var _bkClose = $("#mzBookClose", host); if (_bkClose) _bkClose.onclick = function () { st.bookOpen = false; st.view = "pick"; renderHM(3); };
   var _hilBack = $("#mzHilBack", host); if (_hilBack) _hilBack.onclick = function () { st.bookOpen = false; st.view = "pick"; renderHM(3); };
   $$(".hm-row[data-a]", host).forEach(function (b) { b.onclick = function () { var a = b.getAttribute("data-a"); st.open = st.open === a ? "" : a; renderHM(lvl); }; });
@@ -5302,6 +5437,7 @@ function renderHM(lvl) {
     var mzRv = $("#mzReviewBtn", host);
     if (mzRv) mzRv.onclick = function () { reviewHilchah(H.a, "mitzvot"); };
     var mzDet = $("#hmMzDet", host), mzSel = -1;
+    function refreshMacroMitzvah(){macroPathUpdate(3,st,{index:mzSel>=0?mzSel:(st.showAll?null:st.mzIdx),all:!!st.showAll,practice:!!((mzMT&&mzMT.on)||(mzOT&&mzOT.on))});}
     $$(".mzpic", host).forEach(function (card) {
       var img = card.querySelector("img"), fb = card.querySelector(".mzpic-fb");
       var fail = function () { if (img) img.hidden = true; if (fb) fb.hidden = false; };
@@ -5317,10 +5453,10 @@ function renderHM(lvl) {
         var k = +card.getAttribute("data-mzk");
         if (mzOT.on) return;
         if (mzMT.on) { if (mzMT.sel !== null && !card.classList.contains("mz-done")) { var sk = mzMT.sel; mzMT.sel = null; $$(".mz-nchip", host).forEach(function (x) { x.classList.remove("mz-sel"); }); mzTry(card, sk); } return; }
-        if (mzSel === k) { mzSel = -1; card.classList.remove("on"); if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; } return; }
-        mzSel = k;
+        if (mzSel === k) { mzSel = -1; card.classList.remove("on"); if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; } refreshMacroMitzvah(); return; }
+        mzSel = k; refreshMacroMitzvah();
         $$(".mzpic", host).forEach(function (x) { x.classList.toggle("on", x === card); });
-        if (mzDet) { mzDet.innerHTML = '<button type="button" class="mz-detail-close" aria-label="Close mitzvah details">✕</button>' + mzDetailHTML(H, k); mzDet.hidden = false; mzDet.querySelector(".mz-detail-close").onclick = function(){mzSel=-1;card.classList.remove("on");mzDet.hidden=true;mzDet.innerHTML="";card.focus();}; }
+        if (mzDet) { mzDet.innerHTML = '<button type="button" class="mz-detail-close" aria-label="Close mitzvah details">✕</button>' + mzDetailHTML(H, k); mzDet.hidden = false; mzDet.querySelector(".mz-detail-close").onclick = function(){mzSel=-1;card.classList.remove("on");mzDet.hidden=true;mzDet.innerHTML="";card.focus();refreshMacroMitzvah();}; }
       };
     });
     /* Single view: the arrows either side of the picture step one mitzvah at a
@@ -5336,7 +5472,7 @@ function renderHM(lvl) {
       if (mzNext) mzNext.disabled = st.mzIdx >= mzShown.length - 1;
       if (mzPos) mzPos.textContent = (st.mzIdx + 1) + " of " + mzShown.length;
       mzSel = -1;
-      if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; }
+      if (mzDet) { mzDet.hidden = true; mzDet.innerHTML = ""; } refreshMacroMitzvah();
     }
     if (mzPrev) mzPrev.onclick = function () { mzShow(st.mzIdx - 1); };
     if (mzNext) mzNext.onclick = function () { mzShow(st.mzIdx + 1); };
@@ -5401,14 +5537,14 @@ function renderHM(lvl) {
       if (mzMT.on) {
         var tray0 = $("#mzTray", host); if (tray0) { tray0.hidden = true; tray0.innerHTML = ""; }
         $$(".mzpic", host).forEach(function (x) { x.classList.remove("mz-done", "mz-auto", "mz-wrong"); var s = x.querySelector(".mz-stuck"); if (s) s.remove(); var cv = x.querySelector(".mz-cover"); if (cv) cv.remove(); });
-        mzMT.on = false; mzMT.waiting = []; mzMT.placed = 0; mzMT.sel = null;
+        mzMT.on = false; mzMT.waiting = []; mzMT.placed = 0; mzMT.sel = null; refreshMacroMitzvah();
         if (!st.showAll) grid.classList.remove("all");
         var pager0 = $("#mzPager", host); if (pager0) pager0.classList.remove("mz-test");
         mzMatchBtn.textContent = "Match the keyword to the picture";
         $("#mzShuffleBtn", host).disabled = true; $("#mzFixBtn", host).disabled = true; var ob0 = $("#mzOrderBtn", host); if (ob0) ob0.disabled = false; mzStatus("Shuffle and Correct the order wake up once a test starts.");
         return;
       }
-      mzMT.on = true; mzMT.placed = 0; mzMT.bySelf = 0; mzMT.sel = null;
+      mzMT.on = true; mzMT.placed = 0; mzMT.bySelf = 0; mzMT.sel = null; refreshMacroMitzvah();
       grid.classList.add("all"); /* matching needs every picture on screen at once */
       mzFitGrid();
       var pager1 = $("#mzPager", host); if (pager1) pager1.classList.add("mz-test");
@@ -5447,7 +5583,7 @@ function renderHM(lvl) {
       var grid = $(".mz-grid", host); if (!grid) return;
       mzOrdSort();
       mzCards().forEach(function (c) { c.setAttribute("data-locked", "1"); c.classList.remove("on"); });
-      mzOT.on = false; mzOrdDeselect(); mzOrdClear();
+      mzOT.on = false; mzOrdDeselect(); mzOrdClear(); refreshMacroMitzvah();
       grid.classList.remove("mz-ordering"); if (!st.showAll) grid.classList.remove("all");
       mzFitGrid(); /* restore the fitted columns the vertical list replaced */
       var pager = $("#mzPager", host); if (pager) pager.classList.remove("mz-test");
@@ -5505,7 +5641,7 @@ function renderHM(lvl) {
       var grid = $(".mz-grid", host); if (!grid) return;
       if (mzOT.on) { mzOrderStop(); return; }
       if (mzShown.length < 2) { mzStatus("Only one card in this hilchah — nothing to put in order."); return; }
-      mzOT.on = true; mzOT.total = mzShown.length;
+      mzOT.on = true; mzOT.total = mzShown.length; refreshMacroMitzvah();
       grid.classList.add("all"); grid.classList.add("mz-ordering");
       mzFitGrid();
       var pager = $("#mzPager", host); if (pager) pager.classList.add("mz-test");
@@ -5567,6 +5703,7 @@ function renderHM(lvl) {
   var _lvlBrowse = $("#lvlBrowse", host); if (_lvlBrowse) _lvlBrowse.onclick = function () { if (lvl === 2) browseState[2] = st.s; else { browseState[3].s = st.s; browseState[3].a = st.a; } openBrowse(lvl); };
   var _lvlReset = $("#lvlReset", host); if (_lvlReset) _lvlReset.onclick = function () { S.flow.ipos[lvl] = 0; S.flow.bite = null; save(); st.s = 0; renderHM(lvl); toast("Back to the first " + (lvl === 2 ? "hilchah." : "mitzvah.")); };
   if (lvl === 2 && $("#phoneHelp", host)) { $("#phoneHelp", host).onclick = openPhone; }
+  if(lvl===3)refreshMacroMitzvah();
   $$(".lang-toggle", host).forEach(function (b) { b.setAttribute("aria-pressed", S.lang === "en" ? "true" : "false"); b.onclick = function () { setLang(S.lang === "en" ? "he" : "en"); }; });
 }
 
