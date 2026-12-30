@@ -5840,8 +5840,8 @@ function mountGuidedSefarim(host){
   modes.innerHTML='<button type="button" data-rg-mode="guide">Guided learning</button><button type="button" data-rg-mode="browse">Explore bookshelf</button>';
   var panel=document.createElement("section");panel.id="rleGuidePanel";panel.setAttribute("aria-label","Guided Sefarim learning preview");
   host.appendChild(modes);host.appendChild(panel);host.appendChild(browse);
-  function selectMode(v){rleGuide.mode=v;panel.hidden=v!=="guide";browse.hidden=v!=="browse";$("#rleGuideModes button",host).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rg-mode")===v));});if(v==="guide")renderGuidedSefarim(panel);}
-  $("#rleGuideModes button",host).forEach(function(x){x.onclick=function(){selectMode(x.getAttribute("data-rg-mode"));};});
+  function selectMode(v){rleGuide.mode=v;panel.hidden=v!=="guide";browse.hidden=v!=="browse";$$("#rleGuideModes button",host).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rg-mode")===v));});if(v==="guide")renderGuidedSefarim(panel);}
+  $$("#rleGuideModes button",host).forEach(function(x){x.onclick=function(){selectMode(x.getAttribute("data-rg-mode"));};});
   selectMode(rleGuide.mode);
 }
 
