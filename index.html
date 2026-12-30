@@ -3212,6 +3212,23 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 #rleGuidePanel .rg-review-card .sf-pts{display:block;text-align:left}
 #rleGuidePanel .rg-review-card .sf-pt{display:block;margin-top:3px}
 
+/* Desktop guided learning: one genuine wood shelf, all 14 places, lesson immediately below.
+   Smaller screens retain the original two rows so book names remain readable. */
+@media (min-width:980px){
+  #page-books #lvl1:has(#rleGuidePanel:not([hidden])){max-width:1080px}
+  #rleGuidePanel{max-width:1000px;container-type:inline-size}
+  #rleGuideModes{max-width:1000px}
+  #rleGuidePanel .rg-guide-shelf,#rleGuidePanel .rg-shelf-label{max-width:1000px}
+  #rleGuidePanel .rg-guide-shelf{margin-bottom:15px;padding:12px 10px 0}
+  #rleGuidePanel .rg-guide-shelf .sh-row{flex-wrap:nowrap;column-gap:5px;row-gap:0;background-image:linear-gradient(180deg,#3d2510 0%,#5e3a18 55%,#4e3011 100%)}
+  #rleGuidePanel .rg-guide-shelf .sh-bk{flex:1 1 0!important;max-width:none!important;--sh:112px}
+  #rleGuidePanel .rg-guide-shelf .sh-bk:nth-child(3n){--sh:120px}
+  #rleGuidePanel .rg-guide-shelf .sh-bk:nth-child(4n+1){--sh:106px}
+  #rleGuidePanel .rg-guide-shelf .sh-bk:nth-child(5n+2){--sh:116px}
+  #rleGuidePanel .rg-guide-shelf .sh-he{font-size:clamp(10px,1.65cqw,14px)!important;letter-spacing:-.035em}
+  #rleGuidePanel .rg-card{max-width:760px;margin:14px auto 0}
+}
+
 /* Broad subject descriptions: one short sentence rather than a list of subtopics. */
 .sf-type-only{display:block;line-height:1.5;font-weight:700}
 </style>
