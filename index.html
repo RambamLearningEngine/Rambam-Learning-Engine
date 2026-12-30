@@ -3149,7 +3149,48 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 #page-mitzvot .macro-mz-end-position{display:block;font-size:12px;font-weight:650}
 #page-mitzvot .macro-mz-branch-end::after{content:"↓";font-size:18px;line-height:1}
 @media(max-width:650px){#page-mitzvot .macro-mz-map .macro-branch-grid{gap:8px 6px}#page-mitzvot .macro-mz-map .macro-branch-button{min-height:44px}#page-mitzvot .macro-mz-map .macro-branch-button::before{display:none}#page-mitzvot .macro-mz-route{display:none}#page-mitzvot .macro-mz-route + .macro-mz-branch-end::before{display:block}}
-</style></head>
+</style><style id="rle-guided-sefarim-style">
+/* Guided Sefarim preview: scoped to this page and intentionally separate from saved progress. */
+#rleGuideModes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#rleGuideModes button{padding:9px 15px;font-size:14px;border-radius:999px;min-height:42px}
+#rleGuideModes button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#rleGuidePanel[hidden],#rleGuideBrowse[hidden]{display:none!important}
+#rleGuidePanel{max-width:760px;margin:0 auto;min-width:0}
+.rg-header{text-align:center;margin-bottom:14px}
+.rg-overline{color:#86601f;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em}
+.rg-header h2{margin:5px 0 4px;font-size:26px;line-height:1.12}
+.rg-header p{font-size:14px;color:var(--muted);margin:0;line-height:1.45}
+.rg-shelf-label{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;color:#86601f;font-size:13px;font-weight:800;margin:0 0 9px}
+.rg-shelf{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;padding:0 4px 8px;border-bottom:5px solid #c2a272;border-radius:0 0 8px 8px}
+.rg-slot{min-width:0;min-height:76px;border:1px dashed #cdbda0;background:rgba(241,234,223,.5);border-radius:6px 6px 3px 3px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:7px 2px 8px;text-align:center;color:#8e816e;position:relative}
+.rg-slot.rg-filled{background:var(--rgbook);border:1px solid rgba(16,24,39,.3);box-shadow:inset 4px 0 rgba(16,24,39,.15);color:#fff}
+.rg-slot.rg-current{outline:3px solid #b08d57;outline-offset:2px}
+.rg-slot.rg-ask{border:2px dashed #86601f;background:#fff8e8;color:#86601f}
+.rg-slot-n{font-size:12px;font-weight:900;line-height:1}
+.rg-slot-name{font-size:10px;font-weight:800;line-height:1.15;overflow-wrap:anywhere;max-width:100%}
+.rg-slot-mark{font-size:18px;line-height:1}
+.rg-card{margin:18px 0 0;background:var(--panel);border:1px solid #dacba9;border-radius:20px;padding:22px;text-align:center;box-shadow:0 7px 22px rgba(84,62,28,.09)}
+.rg-step-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#86601f;font-weight:900;margin:0 0 11px}
+.rg-learn-body{display:flex;align-items:center;justify-content:center;gap:20px;max-width:610px;margin:auto;text-align:left}
+.rg-cover{width:112px;min-width:112px;height:145px;border:2px solid #192338;border-radius:9px 12px 12px 9px;background:var(--rgbook);box-shadow:inset 8px 0 rgba(0,0,0,.22),4px 4px 0 #192338;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;color:white;text-align:center}
+.rg-cover img{width:66px;height:66px;object-fit:contain;border-radius:50%;background:white;border:2px solid #192338}
+.rg-cover strong{background:#fff;color:#192338;border:1px solid #192338;padding:3px 6px;border-radius:6px;font-size:12px;line-height:1.25}
+.rg-learn-text h3,.rg-card h3{font-size:23px;line-height:1.22;margin:0 0 7px}
+.rg-subtitle{font-size:15px;color:#86601f;font-weight:800;margin-bottom:7px}
+.rg-copy{font-size:16px;line-height:1.5;color:#374151;margin:0}
+.rg-next{display:block;width:min(100%,330px);margin:19px auto 0;padding:13px 16px;border-radius:12px;min-height:46px}
+.rg-choices{display:grid;gap:9px;max-width:540px;margin:15px auto 0}
+.rg-choice{padding:12px 15px;text-align:left;min-height:48px;line-height:1.3;border-radius:11px}
+.rg-choice.rg-correct{background:var(--good-bg);border-color:var(--good-border);color:var(--good-ink)}
+.rg-choice.rg-wrong{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad-ink);opacity:.8}
+.rg-feedback{font-weight:800;font-size:14px;line-height:1.5;min-height:21px;margin:12px auto 0;max-width:540px}
+.rg-feedback.good{color:var(--good-ink)}
+.rg-footer{text-align:center;margin:12px 0;color:var(--muted);font-size:12px}
+.rg-start-again{font-weight:700;font-size:12px;background:transparent;border:none;padding:7px;color:var(--muted);text-decoration:underline}
+@media(max-width:620px){.rg-shelf{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px;padding-bottom:8px}.rg-slot{min-height:60px}.rg-card{padding:17px 13px;margin-top:14px}.rg-learn-body{gap:14px}.rg-cover{width:88px;min-width:88px;height:116px}.rg-cover img{width:52px;height:52px}.rg-learn-text h3,.rg-card h3{font-size:20px}.rg-copy{font-size:14px}.rg-header h2{font-size:23px}}
+@media(max-width:350px){.rg-learn-body{flex-direction:column;text-align:center}.rg-shelf{gap:3px}.rg-slot-name{font-size:9px}}
+</style>
+</head>
 <body class="on-home">
 <div class="wrap">
   <div class="statusbar" role="banner">
@@ -5741,6 +5782,69 @@ function renderHM(lvl) {
 
 /* ---------- LEVEL pages ---------- */
 var LVL_HE = {1: "ספרים", 2: "הלכות", 3: "מצוות"}, LVL_EN = {1: "Books", 2: "Topics", 3: "Commandments"};
+/* Guided learning preview: learning and immediate retrieval, without changing existing app progress. */
+var rleGuide = {i:0,phase:"learn",mode:"guide",wrong:[],answered:false,feedback:""};
+var rleGuideColors=["#2f6db5","#c0392b","#2e8b57","#d4a017","#7b4fa0","#e07b39","#1f8a8a"];
+function rleGuideReset(){rleGuide.i=0;rleGuide.phase="learn";rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";}
+function rleGuidePhase(phase){rleGuide.phase=phase;rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";}
+function rleGuideName(b){return macroPair(b.shortHebrew || b.hebrew,b.translit);}
+function rleGuideReviewIndex(i){return i%3===2 ? Math.floor(i/2) : i-1;}
+function rleGuideOptions(correct,i,phase){
+  var ids=[correct,(correct+1)%14,(correct+2)%14];
+  if(correct>=2 && phase==="review") ids=[correct,correct-1,correct-2];
+  var rot=(i+(phase==="theme"?1:phase==="review"?2:0)+1)%3;
+  return ids.slice(rot).concat(ids.slice(0,rot));
+}
+function rleGuideAdvance(){
+  var g=rleGuide;
+  if(g.phase==="learn")rleGuidePhase("name");
+  else if(g.phase==="name")rleGuidePhase("theme");
+  else if(g.phase==="theme" && g.i>0)rleGuidePhase("review");
+  else if(g.phase==="theme" || g.phase==="review"){
+    if(g.i===BOOKS.length-1){rleGuidePhase("done");}
+    else{g.i++;rleGuidePhase("learn");}
+  }
+}
+function renderGuidedSefarim(panel){
+  var g=rleGuide,b=BOOKS[g.i],phase=g.phase,complete=phase==="done";
+  var target=phase==="review"?rleGuideReviewIndex(g.i):g.i;
+  var isQuestion=phase==="name"||phase==="theme"||phase==="review";
+  var hiding=(phase==="name"||phase==="review")&&!g.answered;
+  var shelf=BOOKS.map(function(book,k){var ask=hiding&&k===target;var show=!ask&&(complete||k<=g.i);var label=ask?"Position "+(k+1)+", recall this sefer":show?"Position "+(k+1)+", "+book.translit:"Position "+(k+1)+", not introduced";return '<div class="rg-slot'+(show?' rg-filled':'')+(k===target&&!complete?' rg-current':'')+(ask?' rg-ask':'')+'" style="--rgbook:'+rleGuideColors[book.n%7]+'" aria-label="'+esc(label)+'"><span class="rg-slot-n">'+book.n+'</span>'+(show?'<span class="rg-slot-name">'+rleGuideName(book)+'</span>':'<span class="rg-slot-mark" aria-hidden="true">'+(ask?'?':'·')+'</span>')+'</div>';}).join("");
+  var head='<div class="rg-header"><div class="rg-overline">Guided learning preview</div><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>Mishneh Torah · all 14 sefarim</span><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="rg-shelf" role="group" aria-label="Your growing bookshelf">'+shelf+'</div>';
+  var card="";
+  if(complete){
+    card='<div class="rg-card"><div class="rg-step-label">The complete bookshelf</div><h3>You’ve met all 14 sefarim!</h3><p class="rg-copy">Now strengthen the whole structure: can you recall the order and subject of each book without seeing the shelf?</p><button type="button" class="primary rg-next" data-rg="test">Test the 14 sefarim →</button><button class="rg-start-again" data-rg="reset" type="button">Go through the guided learning again</button></div>';
+  }else if(phase==="learn"){
+    card='<div class="rg-card"><p class="rg-step-label">See · understand</p><div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[b.n%7]+'"><span>'+b.n+'</span><img src="'+b.img+'" alt=""><strong>'+rleGuideName(b)+'</strong></div><div class="rg-learn-text"><div class="rg-subtitle">Book '+b.n+' of 14 · '+esc(b.english)+'</div><h3>'+rleGuideName(b)+'</h3><p class="rg-copy">'+esc(b.theme)+'</p></div></div><button type="button" class="primary rg-next" data-rg="next">Try it from memory →</button></div>';
+  }else if(isQuestion){
+    var book=BOOKS[target],question=phase==="name"?'Which sefer belongs in position '+(target+1)+'?':phase==="theme"?'What is '+rleGuideName(book)+' about?':target===g.i-1?'Which sefer comes immediately before '+rleGuideName(b)+'?':'Recall an earlier book: which sefer is number '+(target+1)+'?';
+    var options=rleGuideOptions(target,g.i,phase).map(function(k){var chosen=g.wrong.indexOf(k)>=0,ok=g.answered&&k===target;var text=phase==="theme"?esc(SF_LEAD[BOOKS[k].n].replace(/:$/,"")):rleGuideName(BOOKS[k]);return '<button type="button" class="rg-choice'+(ok?' rg-correct':'')+(chosen?' rg-wrong':'')+'" data-rg-answer="'+k+'" '+(g.answered||chosen?'disabled':'')+'>'+text+'</button>';}).join("");
+    var nextText=phase==="name"?"Now connect it to its subject →":phase==="theme"&&g.i>0?"Connect it to what you already know →":g.i===13?"See your complete bookshelf →":"Add the next sefer →";
+    card='<div class="rg-card"><div class="rg-step-label">'+(phase==="review"?"Connect · recall an earlier book":"Recall · retrieve from memory")+'</div><h3>'+question+'</h3><p class="rg-copy">'+(phase==="theme"?"Choose the subject that fits.":"Try to say the name to yourself before choosing.")+'</p><div class="rg-choices">'+options+'</div><div class="rg-feedback'+(g.answered?' good':'')+'" role="status" aria-live="polite">'+esc(g.feedback)+'</div>'+(g.answered?'<button type="button" class="primary rg-next" data-rg="next">'+nextText+'</button>':'')+'</div>';
+  }
+  panel.innerHTML=head+card+'<div class="rg-footer">This preview does not change your existing study progress. '+(!complete?'<button type="button" class="rg-start-again" data-rg="reset">Start again</button>':'')+'</div>';
+  panel.onclick=function(ev){
+    var action=ev.target.closest("[data-rg]"),answer=ev.target.closest("[data-rg-answer]");
+    if(answer && !g.answered){var k=+answer.getAttribute("data-rg-answer");if(k===target){g.answered=true;g.feedback=phase==="theme"?"Correct! "+BOOKS[target].translit+" — "+SF_LEAD[BOOKS[target].n].replace(/:$/,"")+".":"Correct! "+BOOKS[target].translit+" belongs in position "+(target+1)+".";}else{g.wrong.push(k);g.feedback="Not quite. Try again.";}renderGuidedSefarim(panel);return;}
+    if(!action)return;var a=action.getAttribute("data-rg");
+    if(a==="next"){rleGuideAdvance();renderGuidedSefarim(panel);}
+    else if(a==="reset"){rleGuideReset();renderGuidedSefarim(panel);}
+    else if(a==="test"){openTest(1);}
+  };
+}
+function mountGuidedSefarim(host){
+  var browse=document.createElement("div");browse.id="rleGuideBrowse";
+  while(host.firstChild)browse.appendChild(host.firstChild);
+  var modes=document.createElement("div");modes.id="rleGuideModes";modes.setAttribute("role","group");modes.setAttribute("aria-label","Sefarim learning mode");
+  modes.innerHTML='<button type="button" data-rg-mode="guide">Guided learning</button><button type="button" data-rg-mode="browse">Explore bookshelf</button>';
+  var panel=document.createElement("section");panel.id="rleGuidePanel";panel.setAttribute("aria-label","Guided Sefarim learning preview");
+  host.appendChild(modes);host.appendChild(panel);host.appendChild(browse);
+  function selectMode(v){rleGuide.mode=v;panel.hidden=v!=="guide";browse.hidden=v!=="browse";$("#rleGuideModes button",host).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rg-mode")===v));});if(v==="guide")renderGuidedSefarim(panel);}
+  $("#rleGuideModes button",host).forEach(function(x){x.onclick=function(){selectMode(x.getAttribute("data-rg-mode"));};});
+  selectMode(rleGuide.mode);
+}
+
 function renderLevel(lvl) {
   if (lvl > 1) { renderHM(lvl); return; }
   var info = LEVEL_INFO[lvl], host = $("#lvl" + lvl), p = ipos(lvl), n = SEQ[lvl].length, done = p >= n;
@@ -5919,6 +6023,7 @@ function renderLevel(lvl) {
     renderLevel(lvl); toast("Next up: " + biteLabel(lvl, biteItems(biteFor(lvl))));
   };
   if (lvl === 2 && $("#phoneHelp", host)) { $("#phoneHelp", host).onclick = openPhone; }
+  if (lvl === 1) mountGuidedSefarim(host);
 }
 
 /* ---------- a bite: a few cards (today's goal, or 4), then a short check ---------- */
