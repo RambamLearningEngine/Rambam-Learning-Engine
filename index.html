@@ -494,13 +494,13 @@ body.on-home #page-home .hero.hero-sm h1{font-size:1.3rem!important;margin:0}
 #page-home .levels-sm .level-sm{width:min(26vw,240px,calc(100vh - 300px))!important}}
 #page-home .levels-sm .level-sm .he-word{display:block;font-size:1.2rem;opacity:.75;font-family:"Frank Ruhl Libre","SBL Hebrew","Times New Roman",serif;line-height:1.1}
 .level-sm .he-word{display:block;font-size:14px;opacity:.75}
-#homeBar{display:flex;justify-content:center;align-items:center;gap:10px;font-size:.95rem;position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5}
+#homeBar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;font-size:.95rem;position:static;width:min(100%,420px);margin:20px auto 0;padding:0 8px 8px}
 #homeBar[hidden]{display:none!important}
-#homeBar button{background:none;border:none;padding:6px 4px;color:var(--ink,#111827);font-weight:600;cursor:pointer;opacity:.8}
+#homeBar button{background:none;border:none;min-height:44px;padding:8px 4px;color:var(--ink,#111827);font-weight:600;cursor:pointer;opacity:.8}
 #homeBar button:hover{opacity:1;text-decoration:underline}
 #homeBar #hbCreate{color:var(--gold)}
 #homeBar .hb-dot{opacity:.4}
-@media (max-width:699px){#page-home .levels-sm .level-sm{width:min(60vw,225px,calc((100vh - 310px) / 3))!important}#homeBar{bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media (max-width:699px){#page-home .levels-sm .level-sm{width:min(60vw,225px,calc((100vh - 310px) / 3))!important}}
 #page-home .levels-sm .level-sm .he-word{font-size:1.65rem!important;opacity:1!important;font-weight:700;line-height:1.15}
 #page-home .levels-sm .level-sm .ls-txt b{font-size:1rem!important;font-weight:500;opacity:.7}
 #page-home .levels-sm .level-sm:hover .ls-txt b{font-weight:600}
