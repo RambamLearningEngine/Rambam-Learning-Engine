@@ -3211,6 +3211,9 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 #rleGuidePanel .rg-guide-shelf .rg-reviewing-book{outline:3px solid #fff1bb;outline-offset:-3px}
 #rleGuidePanel .rg-review-card .sf-pts{display:block;text-align:left}
 #rleGuidePanel .rg-review-card .sf-pt{display:block;margin-top:3px}
+
+/* Broad subject descriptions: one short sentence rather than a list of subtopics. */
+.sf-type-only{display:block;line-height:1.5;font-weight:700}
 </style>
 </head>
 <body class="on-home">
@@ -3724,9 +3727,10 @@ var SF_POINTS = {
  13: ["Claims", "Loans", "Deposits", "Servants", "Inheritance"],
  14: ["Courts and judges", "The Sanhedrin", "Testimony — witnesses", "Mourning", "Kings", "War"]
 };
+/* Level 1: broad subject only. The 83 titles and details belong to Level 2. */
+var SF_TYPE = {"1":"Foundations of Jewish belief and conduct.","2":"Mitzvos that express love and devotion to Hashem.","3":"Laws relating to sacred time.","4":"Laws governing marriage and family relationships.","5":"Laws governing personal holiness.","6":"Laws governing binding declarations and commitments.","7":"Laws governing agriculture and the land.","8":"Laws governing the Beis Hamikdash and its service.","9":"Laws governing sacrificial offerings.","10":"Laws of ritual purity and impurity.","11":"Laws governing harm to people and property.","12":"Laws governing acquiring and transferring property.","13":"Laws governing financial obligations and disputes.","14":"Laws governing courts, leadership and communal authority."};
 function seferPointsHTML(b) {
-  var pts = SF_POINTS[b.n] || [];
-  return '<span class="sf-pts-lead">' + esc(SF_LEAD[b.n] || "") + '</span><span class="sf-pts">' + pts.map(function (pt) { return '<span class="sf-pt">' + esc(pt) + "</span>"; }).join("") + "</span>";
+  return '<span class="sf-pts-lead sf-type-only">' + esc(SF_TYPE[b.n] || "") + '</span>';
 }
 /* Nov 27 (Josh): Fill in the Blanks — the two words taken out of each sefer's summary
    (SF_BRIEF, the summary shown in the learning section) that the learner has to supply.
@@ -5848,10 +5852,10 @@ function renderGuidedSefarim(panel){
   }else if(complete){
     card='<div class="rg-card"><div class="rg-step-label">The complete bookshelf</div><h3>You’ve met all 14 sefarim!</h3><p class="rg-copy">Now strengthen the whole structure: can you recall the order and subject of each book without seeing the shelf?</p><button type="button" class="primary rg-next" data-rg="test">Test the 14 sefarim →</button><button class="rg-start-again" data-rg="reset" type="button">Go through the guided learning again</button></div>';
   }else if(phase==="learn"){
-    card='<div class="rg-card"><p class="rg-step-label">See · understand</p><div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[b.n%7]+'"><span>'+b.n+'</span><img src="'+b.img+'" alt=""><strong>'+rleGuideName(b)+'</strong></div><div class="rg-learn-text"><div class="rg-subtitle">Book '+b.n+' of 14 · '+esc(b.english)+'</div><h3>'+rleGuideName(b)+'</h3><p class="rg-copy">'+esc(b.theme)+'</p></div></div><button type="button" class="primary rg-next" data-rg="next">Try it from memory →</button></div>';
+    card='<div class="rg-card"><p class="rg-step-label">See · understand</p><div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[b.n%7]+'"><span>'+b.n+'</span><img src="'+b.img+'" alt=""><strong>'+rleGuideName(b)+'</strong></div><div class="rg-learn-text"><div class="rg-subtitle">Book '+b.n+' of 14 · '+esc(b.english)+'</div><h3>'+rleGuideName(b)+'</h3><p class="rg-copy">'+esc(SF_TYPE[b.n])+'</p></div></div><button type="button" class="primary rg-next" data-rg="next">Try it from memory →</button></div>';
   }else if(isQuestion){
     var book=BOOKS[target],question=phase==="name"?'Which sefer belongs in position '+(target+1)+'?':phase==="theme"?'What is '+rleGuideName(book)+' about?':target===g.i-1?'Which sefer comes immediately before '+rleGuideName(b)+'?':'Recall an earlier book: which sefer is number '+(target+1)+'?';
-    var options=rleGuideOptions(target,g.i,phase).map(function(k){var chosen=g.wrong.indexOf(k)>=0,ok=g.answered&&k===target;var text=phase==="theme"?esc(SF_LEAD[BOOKS[k].n].replace(/:$/,"")):rleGuideName(BOOKS[k]);return '<button type="button" class="rg-choice'+(ok?' rg-correct':'')+(chosen?' rg-wrong':'')+'" data-rg-answer="'+k+'" '+(g.answered||chosen?'disabled':'')+'>'+text+'</button>';}).join("");
+    var options=rleGuideOptions(target,g.i,phase).map(function(k){var chosen=g.wrong.indexOf(k)>=0,ok=g.answered&&k===target;var text=phase==="theme"?esc(SF_TYPE[BOOKS[k].n]):rleGuideName(BOOKS[k]);return '<button type="button" class="rg-choice'+(ok?' rg-correct':'')+(chosen?' rg-wrong':'')+'" data-rg-answer="'+k+'" '+(g.answered||chosen?'disabled':'')+'>'+text+'</button>';}).join("");
     var nextText=phase==="name"?"Now connect it to its subject →":phase==="theme"&&g.i>0?"Connect it to what you already know →":g.i===13?"See your complete bookshelf →":"Add the next sefer →";
     card='<div class="rg-card"><div class="rg-step-label">'+(phase==="review"?"Connect · recall an earlier book":"Recall · retrieve from memory")+'</div><h3>'+question+'</h3><p class="rg-copy">'+(phase==="theme"?"Choose the subject that fits.":"Try to say the name to yourself before choosing.")+'</p><div class="rg-choices">'+options+'</div><div class="rg-feedback'+(g.answered?' good':'')+'" role="status" aria-live="polite">'+esc(g.feedback)+'</div>'+(g.answered?'<button type="button" class="primary rg-next" data-rg="next">'+nextText+'</button>':'')+'</div>';
   }
@@ -5859,7 +5863,7 @@ function renderGuidedSefarim(panel){
   panel.onclick=function(ev){
     var action=ev.target.closest("[data-rg]"),answer=ev.target.closest("[data-rg-answer]"),review=ev.target.closest("[data-rg-review]");
     if(review){var rv=+review.getAttribute("data-rg-review");g.reviewBook=g.reviewBook===rv?null:rv;renderGuidedSefarim(panel);return;}
-    if(answer && !g.answered){var k=+answer.getAttribute("data-rg-answer");if(k===target){g.answered=true;g.feedback=phase==="theme"?"Correct! "+BOOKS[target].translit+" — "+SF_LEAD[BOOKS[target].n].replace(/:$/,"")+".":"Correct! "+BOOKS[target].translit+" belongs in position "+(target+1)+".";}else{g.wrong.push(k);g.feedback="Not quite. Try again.";}renderGuidedSefarim(panel);return;}
+    if(answer && !g.answered){var k=+answer.getAttribute("data-rg-answer");if(k===target){g.answered=true;g.feedback=phase==="theme"?"Correct! "+BOOKS[target].translit+" — "+SF_TYPE[BOOKS[target].n]:"Correct! "+BOOKS[target].translit+" belongs in position "+(target+1)+".";}else{g.wrong.push(k);g.feedback="Not quite. Try again.";}renderGuidedSefarim(panel);return;}
     if(!action)return;var a=action.getAttribute("data-rg");
     if(a==="next"){rleGuideAdvance();renderGuidedSefarim(panel);}
     else if(a==="reset"){rleGuideReset();renderGuidedSefarim(panel);}
