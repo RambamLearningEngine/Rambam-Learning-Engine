@@ -3189,6 +3189,17 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 .rg-start-again{font-weight:700;font-size:12px;background:transparent;border:none;padding:7px;color:var(--muted);text-decoration:underline}
 @media(max-width:620px){.rg-shelf{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px;padding-bottom:8px}.rg-slot{min-height:60px}.rg-card{padding:17px 13px;margin-top:14px}.rg-learn-body{gap:14px}.rg-cover{width:88px;min-width:88px;height:116px}.rg-cover img{width:52px;height:52px}.rg-learn-text h3,.rg-card h3{font-size:20px}.rg-copy{font-size:14px}.rg-header h2{font-size:23px}}
 @media(max-width:350px){.rg-learn-body{flex-direction:column;text-align:center}.rg-shelf{gap:3px}.rg-slot-name{font-size:9px}}
+
+/* Reuse the original wood case, two rows, rounded spines, palette and Hebrew book labels. */
+#rleGuidePanel .rg-guide-shelf{max-width:680px;width:100%;margin:4px auto 22px}
+#rleGuidePanel .rg-shelf-label{max-width:680px;margin-left:auto;margin-right:auto}
+#rleGuidePanel .rg-guide-shelf .sh-bk{cursor:default;transition:none}
+#rleGuidePanel .rg-guide-shelf .rg-empty-book{border:1.5px dashed rgba(255,232,188,.45);border-bottom:0;background:rgba(20,11,5,.18);box-shadow:none;color:#e5c89a;justify-content:flex-start}
+#rleGuidePanel .rg-guide-shelf .rg-empty-book::before{display:none}
+#rleGuidePanel .rg-guide-shelf .rg-empty-book .sh-n{background:rgba(255,245,224,.62);box-shadow:none;border-color:transparent;color:#49341c}
+#rleGuidePanel .rg-guide-shelf .rg-current-book{outline:3px solid #e8c16d;outline-offset:-3px}
+#rleGuidePanel .rg-guide-shelf .rg-question-book{border:2px dashed #e8c16d;border-bottom:0}
+.rg-empty-question{margin:auto;font-size:24px;font-weight:900;color:#f1d39b}
 </style>
 </head>
 <body class="on-home">
@@ -5810,8 +5821,14 @@ function renderGuidedSefarim(panel){
   var target=phase==="review"?rleGuideReviewIndex(g.i):g.i;
   var isQuestion=phase==="name"||phase==="theme"||phase==="review";
   var hiding=(phase==="name"||phase==="review")&&!g.answered;
-  var shelf=BOOKS.map(function(book,k){var ask=hiding&&k===target;var show=!ask&&(complete||k<=g.i);var label=ask?"Position "+(k+1)+", recall this sefer":show?"Position "+(k+1)+", "+book.translit:"Position "+(k+1)+", not introduced";return '<div class="rg-slot'+(show?' rg-filled':'')+(k===target&&!complete?' rg-current':'')+(ask?' rg-ask':'')+'" style="--rgbook:'+rleGuideColors[book.n%7]+'" aria-label="'+esc(label)+'"><span class="rg-slot-n">'+book.n+'</span>'+(show?'<span class="rg-slot-name">'+rleGuideName(book)+'</span>':'<span class="rg-slot-mark" aria-hidden="true">'+(ask?'?':'·')+'</span>')+'</div>';}).join("");
-  var head='<div class="rg-header"><div class="rg-overline">Guided learning preview</div><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>Mishneh Torah · all 14 sefarim</span><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="rg-shelf" role="group" aria-label="Your growing bookshelf">'+shelf+'</div>';
+  var shelf=BOOKS.map(function(book,k){
+    var ask=hiding&&k===target, show=!ask&&(complete||k<=g.i);
+    var label=ask?"Position "+(k+1)+", recall this sefer":show?"Position "+(k+1)+", "+book.translit:"Position "+(k+1)+", not introduced";
+    var active=k===target&&!complete?' rg-current-book':'';
+    if(!show)return '<div class="sh-bk rg-empty-book'+active+(ask?' rg-question-book':'')+'" aria-label="'+esc(label)+'"><span class="sh-n">'+book.n+'</span>'+(ask?'<span class="rg-empty-question" aria-hidden="true">?</span>':'')+'</div>';
+    return '<div class="sh-bk sh-c'+(book.n%7)+active+'" aria-label="'+esc(label)+'"><span class="sh-n">'+book.n+'</span><span class="sh-he" lang="he" dir="rtl">'+(book.shortHebrew||book.hebrew).replace(/\s+/g,"").split("").map(function(ch){return "<i>"+esc(ch)+"</i>";}).join("")+'</span></div>';
+  }).join("");
+  var head='<div class="rg-header"><div class="rg-overline">Guided learning preview</div><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>Mishneh Torah · all 14 sefarim</span><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="sf-case rg-guide-shelf" role="group" aria-label="Your growing bookshelf"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Fill the bookshelf as you learn</div></div>';
   var card="";
   if(complete){
     card='<div class="rg-card"><div class="rg-step-label">The complete bookshelf</div><h3>You’ve met all 14 sefarim!</h3><p class="rg-copy">Now strengthen the whole structure: can you recall the order and subject of each book without seeing the shelf?</p><button type="button" class="primary rg-next" data-rg="test">Test the 14 sefarim →</button><button class="rg-start-again" data-rg="reset" type="button">Go through the guided learning again</button></div>';
