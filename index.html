@@ -3200,6 +3200,11 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 #rleGuidePanel .rg-guide-shelf .rg-current-book{outline:3px solid #e8c16d;outline-offset:-3px}
 #rleGuidePanel .rg-guide-shelf .rg-question-book{border:2px dashed #e8c16d;border-bottom:0}
 .rg-empty-question{margin:auto;font-size:24px;font-weight:900;color:#f1d39b}
+
+/* Reference browsing remains available, but is subordinate to the learning journey. */
+#rleGuideModes{justify-content:flex-end;max-width:760px;margin:0 auto 2px}
+#rleGuideModes button{background:transparent;border:none;border-radius:6px;padding:7px 4px;font-size:13px;color:#86601f;text-decoration:underline;min-height:34px;font-weight:700}
+#rleGuideModes button[hidden]{display:none!important}
 </style>
 </head>
 <body class="on-home">
@@ -5854,10 +5859,10 @@ function mountGuidedSefarim(host){
   var browse=document.createElement("div");browse.id="rleGuideBrowse";
   while(host.firstChild)browse.appendChild(host.firstChild);
   var modes=document.createElement("div");modes.id="rleGuideModes";modes.setAttribute("role","group");modes.setAttribute("aria-label","Sefarim learning mode");
-  modes.innerHTML='<button type="button" data-rg-mode="guide">Guided learning</button><button type="button" data-rg-mode="browse">Explore bookshelf</button>';
+  modes.innerHTML='<button type="button" data-rg-mode="browse">Explore all 14</button><button type="button" data-rg-mode="guide">← Return to guided learning</button>';
   var panel=document.createElement("section");panel.id="rleGuidePanel";panel.setAttribute("aria-label","Guided Sefarim learning preview");
   host.appendChild(modes);host.appendChild(panel);host.appendChild(browse);
-  function selectMode(v){rleGuide.mode=v;panel.hidden=v!=="guide";browse.hidden=v!=="browse";$$("#rleGuideModes button",host).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rg-mode")===v));});if(v==="guide")renderGuidedSefarim(panel);}
+  function selectMode(v){rleGuide.mode=v;panel.hidden=v!=="guide";browse.hidden=v!=="browse";$$("#rleGuideModes button",host).forEach(function(x){x.hidden=x.getAttribute("data-rg-mode")===v;});if(v==="guide")renderGuidedSefarim(panel);}
   $$("#rleGuideModes button",host).forEach(function(x){x.onclick=function(){selectMode(x.getAttribute("data-rg-mode"));};});
   selectMode(rleGuide.mode);
 }
