@@ -5021,23 +5021,25 @@ function rcFallSort(host) {
     '<p style="margin:14px 0 0"><b>Which sefarim?</b> <span class="trans">(' + fallSel.length + ' chosen — pick at least 2)</span></p><div class="pick-grid">' +
     BOOKS.map(function (b) { return '<button type="button" class="pick-chip' + (fallSel.indexOf(b.n) >= 0 ? " on" : "") + '" data-pick="' + b.n + '" aria-pressed="' + (fallSel.indexOf(b.n) >= 0) + '"><span class="pc-n">' + b.n + '</span><span>' + esc(b.translit) + "</span></button>"; }).join("") + '</div>' +
     '<p style="margin:12px 0 0"><b>How many hilchot?</b></p><div class="rc-opts">' + [8, 12, 20].map(function (n) { return '<button type="button" class="' + (fallCount === n ? "active" : "") + '" data-cnt="' + n + '">' + n + "</button>"; }).join("") + '</div>' +
-    '<div class="row-actions"><button type="button" class="primary" id="fallGo"' + (fallSel.length < 2 ? " disabled" : "") + '>Start — ' + fallCount + ' hilchot from ' + fallSel.length + ' sefarim</button></div></div>';
+    '<div class="row-actions"><button type="button" class="primary" id="fallPractice"' + (fallSel.length < 2 ? " disabled" : "") + '>Practice first</button><button type="button" id="fallGo"' + (fallSel.length < 2 ? " disabled" : "") + '>Start round</button></div></div>';
   $$("[data-pick]", host).forEach(function (ch) { ch.onclick = function () { var n = +ch.getAttribute("data-pick"), at = fallSel.indexOf(n); if (at >= 0) fallSel.splice(at, 1); else fallSel.push(n); fallSel.sort(function (a, b2) { return a - b2; }); rcFallSort(host); }; });
   $$("[data-cnt]", host).forEach(function (ch) { ch.onclick = function () { fallCount = +ch.getAttribute("data-cnt"); rcFallSort(host); }; });
   var goBtn = $("#fallGo", host); if (goBtn) goBtn.onclick = function () { fallPlay(host, fallSel.slice(), fallCount); };
+  var practiceBtn = $("#fallPractice", host); if (practiceBtn) practiceBtn.onclick = function () { fallPlay(host, fallSel.slice(), fallCount, null, true); };
 }
-function fallPlay(host, books, count, retry) {
+function fallPlay(host, books, count, retry, practice) {
   var poolAll = []; books.forEach(function (n) { hilOfSefer(n).forEach(function (h) { poolAll.push(h); }); });
   if (!poolAll.length) { rcFallSort(host); return; }
-  var queue = retry ? shuffle(retry) : shuffle(poolAll).slice(0, Math.min(count, poolAll.length));
-  if (!retry) while (queue.length < count) queue = queue.concat(shuffle(poolAll).slice(0, count - queue.length));
+  var queue = practice ? [pick(poolAll)] : retry ? shuffle(retry) : shuffle(poolAll).slice(0, Math.min(count, poolAll.length));
+  if (!retry && !practice) while (queue.length < count) queue = queue.concat(shuffle(poolAll).slice(0, count - queue.length));
   var i = 0, right = 0, streak = 0, busy = false, curH = null, misses = {};
-  host.innerHTML = '<div class="card" id="fallCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Falling Hilchot</h3><span class="chip" id="fallProg"></span></div><div class="fall-progress"><i id="fallBar"></i></div><p class="trans" style="margin:8px 0 0">Catch each hilchah by dragging it onto its sefer or tapping the sefer. There is no penalty for waiting.</p><div class="fall-stage" id="fallStage"></div><div class="fall-buckets" id="fallBuckets">' +
-    books.map(function (n) { var b = seferOf(n); return '<button type="button" class="fall-bucket" data-bucket="' + n + '" style="background:' + FALL_COLORS[n % 7] + '"><span class="fb-he" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="fb-en">' + n + " · " + esc(b.translit) + "</span></button>"; }).join("") + '</div><div class="rc-msg" id="fallMsg" aria-live="polite"></div><div class="row-actions"><button type="button" id="fallSkip">Not sure</button><button type="button" id="fallEnd">End round</button></div></div>';
+  host.innerHTML = '<div class="card" id="fallCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">' + (practice ? "Practice go" : "Falling Hilchot") + '</h3><span class="chip" id="fallProg"></span></div><div class="fall-progress"' + (practice ? " hidden" : "") + '><i id="fallBar"></i></div><p class="trans" style="margin:8px 0 0">' + (practice ? "Drag the hilchah onto the highlighted sefer, or tap that sefer. No score, no rush." : "Catch each hilchah by dragging it onto its sefer or tapping the sefer. There is no penalty for waiting.") + '</p><div class="fall-stage" id="fallStage"></div><div class="fall-buckets" id="fallBuckets">' +
+    books.map(function (n) { var b = seferOf(n); return '<button type="button" class="fall-bucket" data-bucket="' + n + '" style="background:' + FALL_COLORS[n % 7] + '"><span class="fb-he" lang="he" dir="rtl">' + esc(b.shortHebrew || b.hebrew) + '</span><span class="fb-en">' + n + " · " + esc(b.translit) + "</span></button>"; }).join("") + '</div><div class="rc-msg" id="fallMsg" aria-live="polite"></div><div class="row-actions"><button type="button" id="fallSkip">' + (practice ? "Skip practice" : "Not sure") + '</button><button type="button" id="fallEnd">' + (practice ? "Back" : "End round") + '</button></div></div>';
   var wrap = $("#fallCard", host), stage = $("#fallStage", host), msg = $("#fallMsg", host), prog = $("#fallProg", host);
   function active() { return wrap.isConnected && $("#fallCard", host) === wrap; }
   function finish() {
     if (!active()) return;
+    if (practice) { rcFallSort(host); return; }
     var wrong = Object.keys(misses).map(function (k) { return misses[k]; });
     rcSummary(host, right, i, function () { rcFallSort(host); }, wrong.map(function (h) { return "H.sefer." + h.a; }), wrong.length ? function () { fallPlay(host, books, wrong.length, wrong); } : null);
   }
@@ -5045,16 +5047,28 @@ function fallPlay(host, books, count, retry) {
     if (!active()) return;
     if (i >= queue.length) { finish(); return; }
     busy = false; curH = queue[i];
-    prog.textContent = (i + 1) + " of " + queue.length + " · " + right + " caught";
+    prog.textContent = practice ? "Unscored" : (i + 1) + " of " + queue.length + " · " + right + " caught";
     $("#fallBar", wrap).style.width = (i / queue.length * 100) + "%";
     msg.innerHTML = "";
-    stage.innerHTML = '<div class="fall-card" id="fallOne" role="img" aria-label="Hilchot ' + esc(curH.tr) + '"><div class="fc-he" lang="he" dir="rtl">הלכות ' + esc(curH.he) + '</div><div class="fc-en">Hilchot ' + esc(curH.tr) + '</div><div class="fc-drag">Which sefer does this belong to?</div></div>';
+    stage.innerHTML = '<div class="fall-card" id="fallOne" role="img" aria-label="Hilchot ' + esc(curH.tr) + '"><div class="fc-he" lang="he" dir="rtl">הלכות ' + esc(curH.he) + '</div><div class="fc-en">Hilchot ' + esc(curH.tr) + '</div><div class="fc-drag">' + (practice ? "Match to " + esc(seferOf(curH.s).translit) : "Which sefer does this belong to?") + '</div></div>';
     $("#fallSkip", wrap).disabled = false;
-    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = false; bk.classList.remove("hot", "answer-right", "answer-wrong"); });
+    $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = false; bk.classList.remove("hot", "answer-right", "answer-wrong"); if (practice) bk.classList.toggle("answer-right", +bk.getAttribute("data-bucket") === curH.s); });
   }
   function answer(n) {
-    if (busy || !curH || !active()) return; busy = true;
-    var h = curH, b = seferOf(h.s), ok = h.s === n; grade("H.sefer." + h.a, ok); sfx(ok);
+    if (busy || !curH || !active()) return;
+    var h = curH, b = seferOf(h.s), ok = h.s === n;
+    if (practice) {
+      if (!ok) { msg.textContent = "Try the highlighted sefer: " + b.translit + "."; return; }
+      busy = true;
+      var pc = $("#fallOne", wrap); if (pc) pc.classList.add("settled", "good");
+      $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = true; });
+      $("#fallSkip", wrap).hidden = true;
+      msg.innerHTML = '<div class="good"><strong>You’ve got it!</strong></div><div class="row-actions"><button class="primary" type="button" id="fallNext">Start round</button><button type="button" id="fallAgain">Practice again</button></div>';
+      $("#fallNext", wrap).onclick = function () { fallPlay(host, books, count); };
+      $("#fallAgain", wrap).onclick = function () { fallPlay(host, books, count, null, true); };
+      return;
+    }
+    busy = true; grade("H.sefer." + h.a, ok); sfx(ok);
     var cardEl = $("#fallOne", wrap); if (cardEl) { cardEl.classList.add("settled", ok ? "good" : "bad"); }
     $$(".fall-bucket", wrap).forEach(function (bk) { bk.disabled = true; var v = +bk.getAttribute("data-bucket"); bk.classList.toggle("answer-right", v === h.s); bk.classList.toggle("answer-wrong", !ok && v === n); });
     $("#fallSkip", wrap).disabled = true;
@@ -5066,7 +5080,7 @@ function fallPlay(host, books, count, retry) {
     $("#fallNext", wrap).onclick = render;
   }
   $$(".fall-bucket", wrap).forEach(function (bk) { bk.onclick = function () { answer(+bk.getAttribute("data-bucket")); }; });
-  $("#fallSkip", wrap).onclick = function () { answer(null); };
+  $("#fallSkip", wrap).onclick = function () { if (practice) fallPlay(host, books, count); else answer(null); };
   $("#fallEnd", wrap).onclick = function(){finish();window.scrollTo(0,0);};
   rcDrag(wrap, ".fall-card", {
     start: function (el) { el.style.animationPlayState = "paused"; },
