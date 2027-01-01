@@ -4650,10 +4650,10 @@ function practiceGames(lvl) {
 function practiceBox(lvl) {
   // Approved Dec 28: same entry at the top of each learning level.
   var cards = lvl === 1 ?
-    '<button type="button" class="game-tile" data-game="order"><span class="gi" aria-hidden="true">↕</span><span>Put the Sefarim in order</span><small>Place all 14 books</small></button>' +
-    '<button type="button" class="game-tile" data-game="theme"><span class="gi" aria-hidden="true">◎</span><span>Match Sefarim to subjects</span><small>Match all 14 to their halachic themes</small></button>' :
+    '<button type="button" class="game-tile" data-game="order"><span class="gi" aria-hidden="true">↕</span><span>' + macroPair("סידור הספרים","Put the Sefarim in order") + '</span><small>' + macroPair("סדרו את כל 14 הספרים","Place all 14 books") + '</small></button>' +
+    '<button type="button" class="game-tile" data-game="theme"><span class="gi" aria-hidden="true">◎</span><span>' + macroPair("התאמת הספרים לנושאים","Match Sefarim to subjects") + '</span><small>' + macroPair("התאימו את הספרים לנושאיהם","Match all 14 to their halachic themes") + '</small></button>' :
     GAMES.filter(function(g){return g.group===RC_GROUP[lvl];}).map(function(g){return '<button type="button" class="game-tile" data-game="'+g.id+'"><span class="gi" aria-hidden="true">'+g.icon+'</span><span>'+esc(g.title)+'</span></button>';}).join("");
-  return '<details class="level-test-entry"><summary><span class="level-test-check" aria-hidden="true">✓</span> Test Yourself <span class="level-test-arrow" aria-hidden="true">▼</span></summary><section class="lvl-practice" aria-label="Practice games"><div class="games-grid ty-grid">'+cards+'</div></section></details>';
+  return '<details class="level-test-entry"><summary><span class="level-test-check" aria-hidden="true">✓</span> ' + (lvl===1?macroPair("בחנו את עצמכם","Test Yourself"):"Test Yourself") + ' <span class="level-test-arrow" aria-hidden="true">▼</span></summary><section class="lvl-practice" aria-label="Practice games"><div class="games-grid ty-grid">'+cards+'</div></section></details>';
 }
 var testLvl = 1;
 function openTest(lvl) { testLvl = +lvl || testLvl; go("test", LEVEL_INFO[testLvl].page); }
@@ -5935,7 +5935,7 @@ function mountGuidedSefarim(host){
   modes.innerHTML='<div class="rg-lang-choice" role="group" aria-label="Language"><button type="button" data-rg-lang="he" lang="he">עברית</button><button type="button" data-rg-lang="en" lang="en">English</button></div><div class="rg-view-choice" role="group" aria-label="View"><button type="button" data-rg-mode="browse">'+macroPair("רשימה אנכית","Vertical list")+'</button><button type="button" data-rg-mode="guide">'+macroPair("מדף הספרים","Bookshelf")+'</button></div>';
   var panel=document.createElement("section");panel.id="rleGuidePanel";panel.setAttribute("aria-label","Sefarim learning");
   host.appendChild(modes);host.appendChild(panel);host.appendChild(browse);
-  function syncLang(){rgSyncPageLanguage();$$("[data-rg-lang]",modes).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rg-lang")===S.lang));});if(rleGuide.mode==="guide")renderGuidedSefarim(panel);}
+  function syncLang(){rgSyncPageLanguage();$$("[data-rg-lang]",modes).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rg-lang")===S.lang));});$$(".sf-tile",browse).forEach(function(x){var b=BOOKS[+x.getAttribute("data-k")];if(b)x.setAttribute("aria-label",rgText(b.hebrew,"Sefer "+b.n+", "+b.translit));var t=$("[data-test-sefer]",x);if(t&&b)t.setAttribute("aria-label",rgText("בחינת "+b.hebrew,"Test sefer "+b.n+", "+b.translit+" now"));});if(rleGuide.mode==="guide")renderGuidedSefarim(panel);}
   function selectMode(v){rleGuide.mode=v;panel.hidden=v!=="guide";browse.hidden=v!=="browse";$$("[data-rg-mode]",modes).forEach(function(x){x.hidden=x.getAttribute("data-rg-mode")===v;});if(v==="browse"&&host._rleShowBooksState)host._rleShowBooksState("list");syncLang();}
   $$("[data-rg-mode]",modes).forEach(function(x){x.onclick=function(){selectMode(x.getAttribute("data-rg-mode"));};});
   $$("[data-rg-lang]",modes).forEach(function(x){x.onclick=function(){setLang(x.getAttribute("data-rg-lang"));syncLang();};});
