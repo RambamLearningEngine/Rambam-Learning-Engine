@@ -5826,10 +5826,10 @@ function renderHM(lvl) {
 /* ---------- LEVEL pages ---------- */
 var LVL_HE = {1: "ספרים", 2: "הלכות", 3: "מצוות"}, LVL_EN = {1: "Books", 2: "Topics", 3: "Commandments"};
 /* Guided learning preview: learning and immediate retrieval, without changing existing app progress. */
-var rleGuide = {i:0,phase:"learn",mode:"guide",wrong:[],answered:false,feedback:"",visited:[]};
+var rleGuide = {i:0,phase:"learn",mode:"guide",wrong:[],answered:false,feedback:"",visited:[],quiz:null};
 var rleGuideColors=["#2f6db5","#c0392b","#2e8b57","#d4a017","#7b4fa0","#e07b39","#1f8a8a"];
 function rleGuideReset(){rleGuide.i=0;rleGuide.visited=[];rleGuidePhase("learn");}
-function rleGuidePhase(phase){rleGuide.phase=phase;rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";}
+function rleGuidePhase(phase){rleGuide.phase=phase;rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";if(phase!=="cumulative"&&phase!=="cumulative-done")rleGuide.quiz=null;}
 function rleGuideName(b){return macroPair(b.shortHebrew || b.hebrew,b.translit);}
 function rleGuideReviewIndex(i){var preferred=i%3===2?Math.floor(i/2):i-1;if(preferred>=0&&rleGuide.visited[preferred])return preferred;for(var k=i-1;k>=0;k--)if(rleGuide.visited[k])return k;return -1;}
 function rleGuideOptions(correct,i,phase){
@@ -5838,22 +5838,30 @@ function rleGuideOptions(correct,i,phase){
   var rot=(i+(phase==="theme"?1:phase==="review"?2:0)+1)%3;
   return ids.slice(rot).concat(ids.slice(0,rot));
 }
+function rleGuideStartCumulative(){
+  var g=rleGuide,ids=BOOKS.slice(0,g.i+1).map(function(b){return b.n-1;}),queue=[];
+  ids.forEach(function(k){["name","theme"].forEach(function(kind){var other=shuffle(ids.filter(function(id){return id!==k;})).slice(0,2);queue.push({kind:kind,target:k,opts:shuffle([k].concat(other))});});});
+  g.quiz={queue:shuffle(queue),index:0};rleGuidePhase("cumulative");
+}
 function rleGuideAdvance(){
   var g=rleGuide;
-  if(g.phase==="learn")rleGuidePhase("name");
+  if(g.phase==="cumulative"){if(++g.quiz.index>=g.quiz.queue.length)rleGuidePhase("cumulative-done");else rleGuidePhase("cumulative");}
+  else if(g.phase==="learn")rleGuidePhase("name");
   else if(g.phase==="name")rleGuidePhase("theme");
   else if(g.phase==="theme" && rleGuideReviewIndex(g.i)>=0)rleGuidePhase("review");
 }
 function renderGuidedSefarim(panel){
   var g=rleGuide,b=BOOKS[g.i],phase=g.phase;
   if(phase==="learn")g.visited[g.i]=true;
-  var target=phase==="review"?rleGuideReviewIndex(g.i):g.i;
-  var isQuestion=phase==="name"||phase==="theme"||phase==="review";
-  var hiding=(phase==="name"||phase==="review")&&!g.answered;
+  var cumulative=phase==="cumulative",q=cumulative?g.quiz.queue[g.quiz.index]:null;
+  var target=cumulative?q.target:phase==="review"?rleGuideReviewIndex(g.i):g.i;
+  var kind=cumulative?q.kind:phase;
+  var isQuestion=kind==="name"||kind==="theme"||kind==="review";
+  var hiding=(kind==="name"||kind==="review")&&!g.answered;
   var shelf=BOOKS.map(function(book,k){
-    var ask=hiding&&k===target;
+    var ask=hiding&&(cumulative?k<=g.i:k===target);
     var active=k===g.i?' rg-current-book':'';
-    if(ask)return '<button type="button" class="sh-bk rg-empty-book rg-question-book'+active+'" data-rg-select="'+k+'" aria-label="Position '+(k+1)+', reveal book"><span class="sh-n">'+book.n+'</span><span class="rg-empty-question" aria-hidden="true">?</span></button>';
+    if(ask)return '<button type="button" class="sh-bk rg-empty-book'+(k===target?' rg-question-book':'')+active+'" data-rg-select="'+k+'" aria-label="Position '+(k+1)+', reveal book"><span class="sh-n">'+book.n+'</span>'+(k===target?'<span class="rg-empty-question" aria-hidden="true">?</span>':'')+'</button>';
     return '<button type="button" class="sh-bk sh-c'+(book.n%7)+active+'" data-rg-select="'+k+'" aria-pressed="'+String(k===g.i)+'" aria-label="Open '+esc(book.translit)+' in position '+book.n+'"><span class="sh-n">'+book.n+'</span><span class="sh-he" lang="he" dir="rtl">'+(book.shortHebrew||book.hebrew).replace(/\s+/g,"").split("").map(function(ch){return "<i>"+esc(ch)+"</i>";}).join("")+'</span></button>';
   }).join("");
   var head='<div class="rg-header"><h2>Learn the 14 Sefarim</h2></div><div class="sf-case rg-guide-shelf" role="group" aria-label="All 14 sefarim"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Select a sefer.</div></div>';
@@ -5861,14 +5869,18 @@ function renderGuidedSefarim(panel){
   if(phase==="learn"){
     card='<div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[b.n%7]+'"><span>'+b.n+'</span><img src="'+b.img+'" alt=""><strong>'+rleGuideName(b)+'</strong></div><div class="rg-learn-text"><h3>'+esc(b.english)+'</h3><p class="rg-copy">'+esc(SF_TYPE[b.n])+'</p></div></div>';
     primary='<button type="button" class="primary rg-next" data-rg="next">Name the sefer →</button>';
+  }else if(phase==="cumulative-done"){
+    card='<h3>Review complete</h3><p class="rg-copy">Sefarim 1–'+(g.i+1)+'</p>';
+    primary='<button type="button" class="primary rg-next" data-rg="back">Back to book</button>';
   }else if(isQuestion){
-    var book=BOOKS[target],question=phase==="name"?'Which sefer belongs in position '+(target+1)+'?':phase==="theme"?'What is '+rleGuideName(book)+' about?':target===g.i-1?'Which sefer comes immediately before '+rleGuideName(b)+'?':'Which sefer is number '+(target+1)+'?';
-    var options=rleGuideOptions(target,g.i,phase).map(function(k){var chosen=g.wrong.indexOf(k)>=0,ok=g.answered&&k===target;var text=phase==="theme"?esc(SF_TYPE[BOOKS[k].n]):rleGuideName(BOOKS[k]);return '<button type="button" class="rg-choice'+(ok?' rg-correct':'')+(chosen?' rg-wrong':'')+'" data-rg-answer="'+k+'" '+(g.answered||chosen?'disabled':'')+'>'+text+'</button>';}).join("");
+    var book=BOOKS[target],question=kind==="name"?'Which sefer belongs in position '+(target+1)+'?':kind==="theme"?'What is '+rleGuideName(book)+' about?':target===g.i-1?'Which sefer comes immediately before '+rleGuideName(b)+'?':'Which sefer is number '+(target+1)+'?';
+    var options=(cumulative?q.opts:rleGuideOptions(target,g.i,phase)).map(function(k){var chosen=g.wrong.indexOf(k)>=0,ok=g.answered&&k===target;var text=kind==="theme"?esc(SF_TYPE[BOOKS[k].n]):rleGuideName(BOOKS[k]);return '<button type="button" class="rg-choice'+(ok?' rg-correct':'')+(chosen?' rg-wrong':'')+'" data-rg-answer="'+k+'" '+(g.answered||chosen?'disabled':'')+'>'+text+'</button>';}).join("");
     card='<h3>'+question+'</h3><div class="rg-choices">'+options+'</div><div class="rg-feedback'+(g.answered?' good':'')+'" role="status" aria-live="polite">'+esc(g.feedback)+'</div>';
-    if(g.answered&&phase==="name")primary='<button type="button" class="primary rg-next" data-rg="next">What is it about? →</button>';
-    else if(g.answered&&phase==="theme"&&rleGuideReviewIndex(g.i)>=0)primary='<button type="button" class="primary rg-next" data-rg="next">Review an earlier sefer →</button>';
+    if(g.answered&&cumulative)primary='<button type="button" class="primary rg-next" data-rg="next">'+(g.quiz.index===g.quiz.queue.length-1?'Finish →':'Next question →')+'</button>';
+    else if(g.answered&&phase==="name")primary='<button type="button" class="primary rg-next" data-rg="next">What is it about? →</button>';
+    else if(g.answered&&phase==="theme"&&g.i>0)primary='<button type="button" class="primary rg-next" data-rg="cumulative">Test sefarim 1–'+(g.i+1)+' →</button>';
   }
-  var controls='<div class="rg-nav">'+(g.i>0?'<button type="button" data-rg="prev">‹ Previous sefer</button>':'')+(isQuestion?'<button type="button" data-rg="back">Back to book</button>':'')+(g.i<BOOKS.length-1?'<button type="button" data-rg="skip">Next sefer ›</button>':'')+'</div>';
+  var controls='<div class="rg-nav">'+(phase==="learn"&&g.i>0?'<button type="button" data-rg="cumulative">Test sefarim 1–'+(g.i+1)+'</button>':'')+(g.i>0?'<button type="button" data-rg="prev">‹ Previous sefer</button>':'')+(isQuestion?'<button type="button" data-rg="back">Back to book</button>':'')+(g.i<BOOKS.length-1?'<button type="button" data-rg="skip">Next sefer ›</button>':'')+'</div>';
   panel.innerHTML=head+'<div class="rg-card">'+card+primary+controls+'</div><div class="rg-footer"><button type="button" class="rg-start-again" data-rg="test">Test all 14</button> · <button type="button" class="rg-start-again" data-rg="reset">Start again</button></div>';
   panel.onclick=function(ev){
     var action=ev.target.closest("[data-rg]"),answer=ev.target.closest("[data-rg-answer]"),select=ev.target.closest("[data-rg-select]");
@@ -5876,6 +5888,7 @@ function renderGuidedSefarim(panel){
     if(answer && !g.answered){var k=+answer.getAttribute("data-rg-answer");if(k===target){g.answered=true;g.feedback="Correct!";}else{g.wrong.push(k);g.feedback="Try again.";}renderGuidedSefarim(panel);return;}
     if(!action)return;var a=action.getAttribute("data-rg");
     if(a==="next"){rleGuideAdvance();renderGuidedSefarim(panel);}
+    else if(a==="cumulative"){rleGuideStartCumulative();renderGuidedSefarim(panel);}
     else if(a==="skip"&&g.i<BOOKS.length-1){g.i++;rleGuidePhase("learn");renderGuidedSefarim(panel);}
     else if(a==="prev"&&g.i>0){g.i--;rleGuidePhase("learn");renderGuidedSefarim(panel);}
     else if(a==="back"){rleGuidePhase("learn");renderGuidedSefarim(panel);}
