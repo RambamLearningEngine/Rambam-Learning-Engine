@@ -5861,7 +5861,7 @@ function renderGuidedSefarim(panel){
     var reviewing=g.reviewBook===k;
     return '<button type="button" class="sh-bk sh-c'+(book.n%7)+active+(reviewing?' rg-reviewing-book':'')+'" data-rg-review="'+k+'" aria-pressed="'+String(reviewing)+'" aria-label="Review '+esc(book.translit)+' in position '+book.n+'"><span class="sh-n">'+book.n+'</span><span class="sh-he" lang="he" dir="rtl">'+(book.shortHebrew||book.hebrew).replace(/\s+/g,"").split("").map(function(ch){return "<i>"+esc(ch)+"</i>";}).join("")+'</span></button>';
   }).join("");
-  var head='<div class="rg-header"><div class="rg-overline">Guided learning preview</div><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="sf-case rg-guide-shelf" role="group" aria-label="Your growing bookshelf"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Click a revealed book to recheck it.</div></div>';
+  var head='<div class="rg-header"><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="sf-case rg-guide-shelf" role="group" aria-label="Your growing bookshelf"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Click a revealed book to recheck it.</div></div>';
   var card="";
   if(g.reviewBook!==null){
     var viewed=BOOKS[g.reviewBook];
