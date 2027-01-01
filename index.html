@@ -3179,7 +3179,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 .rg-subtitle{font-size:15px;color:#86601f;font-weight:800;margin-bottom:7px}
 .rg-copy{font-size:16px;line-height:1.5;color:#374151;margin:0}
 .rg-next{display:block;width:min(100%,330px);margin:19px auto 0;padding:13px 16px;border-radius:12px;min-height:46px}
-.rg-choices{display:grid;gap:9px;max-width:540px;margin:15px auto 0}
+.rg-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.rg-nav button{min-height:40px;padding:8px 12px;border-radius:10px;font-size:14px}.rg-choices{display:grid;gap:9px;max-width:540px;margin:15px auto 0}
 .rg-choice{padding:12px 15px;text-align:left;min-height:48px;line-height:1.3;border-radius:11px}
 .rg-choice.rg-correct{background:var(--good-bg);border-color:var(--good-border);color:var(--good-ink)}
 .rg-choice.rg-wrong{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad-ink);opacity:.8}
@@ -5826,12 +5826,12 @@ function renderHM(lvl) {
 /* ---------- LEVEL pages ---------- */
 var LVL_HE = {1: "ספרים", 2: "הלכות", 3: "מצוות"}, LVL_EN = {1: "Books", 2: "Topics", 3: "Commandments"};
 /* Guided learning preview: learning and immediate retrieval, without changing existing app progress. */
-var rleGuide = {i:0,phase:"learn",mode:"guide",wrong:[],answered:false,feedback:"",reviewBook:null};
+var rleGuide = {i:0,phase:"learn",mode:"guide",wrong:[],answered:false,feedback:"",visited:[]};
 var rleGuideColors=["#2f6db5","#c0392b","#2e8b57","#d4a017","#7b4fa0","#e07b39","#1f8a8a"];
-function rleGuideReset(){rleGuide.i=0;rleGuide.phase="learn";rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";rleGuide.reviewBook=null;}
-function rleGuidePhase(phase){rleGuide.phase=phase;rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";rleGuide.reviewBook=null;}
+function rleGuideReset(){rleGuide.i=0;rleGuide.visited=[];rleGuidePhase("learn");}
+function rleGuidePhase(phase){rleGuide.phase=phase;rleGuide.wrong=[];rleGuide.answered=false;rleGuide.feedback="";}
 function rleGuideName(b){return macroPair(b.shortHebrew || b.hebrew,b.translit);}
-function rleGuideReviewIndex(i){return i%3===2 ? Math.floor(i/2) : i-1;}
+function rleGuideReviewIndex(i){var preferred=i%3===2?Math.floor(i/2):i-1;if(preferred>=0&&rleGuide.visited[preferred])return preferred;for(var k=i-1;k>=0;k--)if(rleGuide.visited[k])return k;return -1;}
 function rleGuideOptions(correct,i,phase){
   var ids=[correct,(correct+1)%14,(correct+2)%14];
   if(correct>=2 && phase==="review") ids=[correct,correct-1,correct-2];
@@ -5842,50 +5842,45 @@ function rleGuideAdvance(){
   var g=rleGuide;
   if(g.phase==="learn")rleGuidePhase("name");
   else if(g.phase==="name")rleGuidePhase("theme");
-  else if(g.phase==="theme" && g.i>0)rleGuidePhase("review");
-  else if(g.phase==="theme" || g.phase==="review"){
-    if(g.i===BOOKS.length-1){rleGuidePhase("done");}
-    else{g.i++;rleGuidePhase("learn");}
-  }
+  else if(g.phase==="theme" && rleGuideReviewIndex(g.i)>=0)rleGuidePhase("review");
 }
 function renderGuidedSefarim(panel){
-  var g=rleGuide,b=BOOKS[g.i],phase=g.phase,complete=phase==="done";
+  var g=rleGuide,b=BOOKS[g.i],phase=g.phase;
+  if(phase==="learn")g.visited[g.i]=true;
   var target=phase==="review"?rleGuideReviewIndex(g.i):g.i;
   var isQuestion=phase==="name"||phase==="theme"||phase==="review";
   var hiding=(phase==="name"||phase==="review")&&!g.answered;
   var shelf=BOOKS.map(function(book,k){
-    var ask=hiding&&k===target, show=!ask&&(complete||k<=g.i);
-    var label=ask?"Position "+(k+1)+", recall this sefer":show?"Position "+(k+1)+", "+book.translit:"Position "+(k+1)+", not introduced";
-    var active=k===target&&!complete?' rg-current-book':'';
-    if(!show)return '<div class="sh-bk rg-empty-book'+active+(ask?' rg-question-book':'')+'" aria-label="'+esc(label)+'"><span class="sh-n">'+book.n+'</span>'+(ask?'<span class="rg-empty-question" aria-hidden="true">?</span>':'')+'</div>';
-    var reviewing=g.reviewBook===k;
-    return '<button type="button" class="sh-bk sh-c'+(book.n%7)+active+(reviewing?' rg-reviewing-book':'')+'" data-rg-review="'+k+'" aria-pressed="'+String(reviewing)+'" aria-label="Review '+esc(book.translit)+' in position '+book.n+'"><span class="sh-n">'+book.n+'</span><span class="sh-he" lang="he" dir="rtl">'+(book.shortHebrew||book.hebrew).replace(/\s+/g,"").split("").map(function(ch){return "<i>"+esc(ch)+"</i>";}).join("")+'</span></button>';
+    var ask=hiding&&k===target;
+    var active=k===g.i?' rg-current-book':'';
+    if(ask)return '<button type="button" class="sh-bk rg-empty-book rg-question-book'+active+'" data-rg-select="'+k+'" aria-label="Position '+(k+1)+', reveal book"><span class="sh-n">'+book.n+'</span><span class="rg-empty-question" aria-hidden="true">?</span></button>';
+    return '<button type="button" class="sh-bk sh-c'+(book.n%7)+active+'" data-rg-select="'+k+'" aria-pressed="'+String(k===g.i)+'" aria-label="Open '+esc(book.translit)+' in position '+book.n+'"><span class="sh-n">'+book.n+'</span><span class="sh-he" lang="he" dir="rtl">'+(book.shortHebrew||book.hebrew).replace(/\s+/g,"").split("").map(function(ch){return "<i>"+esc(ch)+"</i>";}).join("")+'</span></button>';
   }).join("");
-  var head='<div class="rg-header"><h2>Learn the 14 Sefarim</h2></div><div class="sf-case rg-guide-shelf" role="group" aria-label="Your growing bookshelf"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Select a book to review.</div></div>';
-  var card="";
-  if(g.reviewBook!==null){
-    var viewed=BOOKS[g.reviewBook];
-    card='<div class="rg-card rg-review-card"><div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[viewed.n%7]+'"><span>'+viewed.n+'</span><img src="'+viewed.img+'" alt=""><strong>'+rleGuideName(viewed)+'</strong></div><div class="rg-learn-text"><h3>'+esc(viewed.english)+'</h3><div class="rg-copy">'+seferPointsHTML(viewed)+'</div></div></div><button type="button" class="primary rg-next" data-rg="return">← Return to lesson</button></div>';
-  }else if(complete){
-    card='<div class="rg-card"><h3>All 14 sefarim introduced</h3><button type="button" class="primary rg-next" data-rg="test">Test yourself →</button><button class="rg-start-again" data-rg="reset" type="button">Start again</button></div>';
-  }else if(phase==="learn"){
-    card='<div class="rg-card"><div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[b.n%7]+'"><span>'+b.n+'</span><img src="'+b.img+'" alt=""><strong>'+rleGuideName(b)+'</strong></div><div class="rg-learn-text"><h3>'+esc(b.english)+'</h3><p class="rg-copy">'+esc(SF_TYPE[b.n])+'</p></div></div><button type="button" class="primary rg-next" data-rg="next">Name the sefer →</button></div>';
+  var head='<div class="rg-header"><h2>Learn the 14 Sefarim</h2></div><div class="sf-case rg-guide-shelf" role="group" aria-label="All 14 sefarim"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Select a sefer.</div></div>';
+  var primary="",card="";
+  if(phase==="learn"){
+    card='<div class="rg-learn-body"><div class="rg-cover" style="--rgbook:'+rleGuideColors[b.n%7]+'"><span>'+b.n+'</span><img src="'+b.img+'" alt=""><strong>'+rleGuideName(b)+'</strong></div><div class="rg-learn-text"><h3>'+esc(b.english)+'</h3><p class="rg-copy">'+esc(SF_TYPE[b.n])+'</p></div></div>';
+    primary='<button type="button" class="primary rg-next" data-rg="next">Name the sefer →</button>';
   }else if(isQuestion){
     var book=BOOKS[target],question=phase==="name"?'Which sefer belongs in position '+(target+1)+'?':phase==="theme"?'What is '+rleGuideName(book)+' about?':target===g.i-1?'Which sefer comes immediately before '+rleGuideName(b)+'?':'Which sefer is number '+(target+1)+'?';
     var options=rleGuideOptions(target,g.i,phase).map(function(k){var chosen=g.wrong.indexOf(k)>=0,ok=g.answered&&k===target;var text=phase==="theme"?esc(SF_TYPE[BOOKS[k].n]):rleGuideName(BOOKS[k]);return '<button type="button" class="rg-choice'+(ok?' rg-correct':'')+(chosen?' rg-wrong':'')+'" data-rg-answer="'+k+'" '+(g.answered||chosen?'disabled':'')+'>'+text+'</button>';}).join("");
-    var nextText=phase==="name"?"Recall its subject →":phase==="theme"&&g.i>0?"Review an earlier sefer →":g.i===13?"Finish →":"Next sefer →";
-    card='<div class="rg-card"><h3>'+question+'</h3>'+(phase==="theme"?'':'<p class="rg-copy">Recall before choosing.</p>')+'<div class="rg-choices">'+options+'</div><div class="rg-feedback'+(g.answered?' good':'')+'" role="status" aria-live="polite">'+esc(g.feedback)+'</div>'+(g.answered?'<button type="button" class="primary rg-next" data-rg="next">'+nextText+'</button>':'')+'</div>';
+    card='<h3>'+question+'</h3><div class="rg-choices">'+options+'</div><div class="rg-feedback'+(g.answered?' good':'')+'" role="status" aria-live="polite">'+esc(g.feedback)+'</div>';
+    if(g.answered&&phase==="name")primary='<button type="button" class="primary rg-next" data-rg="next">What is it about? →</button>';
+    else if(g.answered&&phase==="theme"&&rleGuideReviewIndex(g.i)>=0)primary='<button type="button" class="primary rg-next" data-rg="next">Review an earlier sefer →</button>';
   }
-  panel.innerHTML=head+card+'<div class="rg-footer">Practice only; progress unchanged. '+(!complete?'<button type="button" class="rg-start-again" data-rg="reset">Start again</button>':'')+'</div>';
+  var controls='<div class="rg-nav">'+(g.i>0?'<button type="button" data-rg="prev">‹ Previous sefer</button>':'')+(isQuestion?'<button type="button" data-rg="back">Back to book</button>':'')+(g.i<BOOKS.length-1?'<button type="button" data-rg="skip">Next sefer ›</button>':'')+'</div>';
+  panel.innerHTML=head+'<div class="rg-card">'+card+primary+controls+'</div><div class="rg-footer"><button type="button" class="rg-start-again" data-rg="test">Test all 14</button> · <button type="button" class="rg-start-again" data-rg="reset">Start again</button></div>';
   panel.onclick=function(ev){
-    var action=ev.target.closest("[data-rg]"),answer=ev.target.closest("[data-rg-answer]"),review=ev.target.closest("[data-rg-review]");
-    if(review){var rv=+review.getAttribute("data-rg-review");g.reviewBook=g.reviewBook===rv?null:rv;renderGuidedSefarim(panel);return;}
+    var action=ev.target.closest("[data-rg]"),answer=ev.target.closest("[data-rg-answer]"),select=ev.target.closest("[data-rg-select]");
+    if(select){g.i=+select.getAttribute("data-rg-select");rleGuidePhase("learn");renderGuidedSefarim(panel);return;}
     if(answer && !g.answered){var k=+answer.getAttribute("data-rg-answer");if(k===target){g.answered=true;g.feedback="Correct!";}else{g.wrong.push(k);g.feedback="Try again.";}renderGuidedSefarim(panel);return;}
     if(!action)return;var a=action.getAttribute("data-rg");
     if(a==="next"){rleGuideAdvance();renderGuidedSefarim(panel);}
+    else if(a==="skip"&&g.i<BOOKS.length-1){g.i++;rleGuidePhase("learn");renderGuidedSefarim(panel);}
+    else if(a==="prev"&&g.i>0){g.i--;rleGuidePhase("learn");renderGuidedSefarim(panel);}
+    else if(a==="back"){rleGuidePhase("learn");renderGuidedSefarim(panel);}
     else if(a==="reset"){rleGuideReset();renderGuidedSefarim(panel);}
     else if(a==="test"){openTest(1);}
-    else if(a==="return"){g.reviewBook=null;renderGuidedSefarim(panel);}
   };
 }
 function mountGuidedSefarim(host){
