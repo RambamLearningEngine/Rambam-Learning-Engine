@@ -3160,7 +3160,7 @@ html:not(.lng-en) #page-home .levels-sm .level-sm .mz-lng-en,html:not(.lng-en) .
 .rg-overline{color:#86601f;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.09em}
 .rg-header h2{margin:5px 0 4px;font-size:26px;line-height:1.12}
 .rg-header p{font-size:14px;color:var(--muted);margin:0;line-height:1.45}
-.rg-shelf-label{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;color:#86601f;font-size:13px;font-weight:800;margin:0 0 9px}
+.rg-shelf-label{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;color:#86601f;font-size:13px;font-weight:800;margin:0 0 9px}
 .rg-shelf{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;padding:0 4px 8px;border-bottom:5px solid #c2a272;border-radius:0 0 8px 8px}
 .rg-slot{min-width:0;min-height:76px;border:1px dashed #cdbda0;background:rgba(241,234,223,.5);border-radius:6px 6px 3px 3px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:7px 2px 8px;text-align:center;color:#8e816e;position:relative}
 .rg-slot.rg-filled{background:var(--rgbook);border:1px solid rgba(16,24,39,.3);box-shadow:inset 4px 0 rgba(16,24,39,.15);color:#fff}
@@ -5861,7 +5861,7 @@ function renderGuidedSefarim(panel){
     var reviewing=g.reviewBook===k;
     return '<button type="button" class="sh-bk sh-c'+(book.n%7)+active+(reviewing?' rg-reviewing-book':'')+'" data-rg-review="'+k+'" aria-pressed="'+String(reviewing)+'" aria-label="Review '+esc(book.translit)+' in position '+book.n+'"><span class="sh-n">'+book.n+'</span><span class="sh-he" lang="he" dir="rtl">'+(book.shortHebrew||book.hebrew).replace(/\s+/g,"").split("").map(function(ch){return "<i>"+esc(ch)+"</i>";}).join("")+'</span></button>';
   }).join("");
-  var head='<div class="rg-header"><div class="rg-overline">Guided learning preview</div><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>Mishneh Torah · all 14 sefarim</span><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="sf-case rg-guide-shelf" role="group" aria-label="Your growing bookshelf"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Click a revealed book to recheck it.</div></div>';
+  var head='<div class="rg-header"><div class="rg-overline">Guided learning preview</div><h2>Learn the 14 Sefarim</h2><p>Meet each sefer, recall its place and connect it to its subject.</p></div><div class="rg-shelf-label"><span>'+(complete?'14 of 14 introduced':(g.i+1)+' of 14 · '+(phase==="learn"?"Learn":phase==="review"?"Connect":"Recall"))+'</span></div><div class="sf-case rg-guide-shelf" role="group" aria-label="Your growing bookshelf"><div class="sh-row">'+shelf+'</div><div class="sh-board"></div><div class="sh-cap">Click a revealed book to recheck it.</div></div>';
   var card="";
   if(g.reviewBook!==null){
     var viewed=BOOKS[g.reviewBook];
